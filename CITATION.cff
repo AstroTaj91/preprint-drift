@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use preprint-drift, please cite it as below."
+title: "preprint-drift: flags headline claims that change between preprint versions"
+version: 0.1.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/AstroTaj91/preprint-drift"
+authors:
+  - family-names: Sarin
+    given-names: Taj
+    affiliation: "Tempus Innovation Corp."
+    orcid: "https://orcid.org/0009-0007-4277-7204"
+keywords: [arXiv, preprints, version control, research integrity, meta-science, AI agents]

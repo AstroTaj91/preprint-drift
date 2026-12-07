@@ -45,3 +45,17 @@ filter was applied before shuffling (pool order = API order); 184 negative-pool 
 positive-word variants (e.g. "errors") were removed with a word-start regex. Pools: 13,245 positive, 9,510 negative;
 sample 40 + 40. Labellers see items in a separate shuffled order (seed 777) with no pool or comment information.
 Labeller models: Sonnet 5.5 (L1) and Haiku 5.5 (L2); tie-breaker Opus 5.5 (L3).
+
+## Outcome (7 Dec 2026)
+- **E0:** PASSED (see A1).
+- **E1: KILLED.** Recall 15/21 = 0.71 (Wilson 95% 0.50–0.86), below the 0.80 pass mark. False-alarm rate 3/59 = 0.05
+  (0.02–0.14), within the 0.20 limit. Labels: 21 yes, 59 no after relabelling (pools: positive 9 yes / 31 no,
+  negative 12 yes / 28 no). Run on commit 574f619 (code identical to tag v0.1.0-eval). Files: eval/results/.
+- **E2:** kappa L1–L2 = 0.97 (agreement 79/80); no withdrawal stubs among label-yes papers; false alarms 3/17 on
+  label-no papers whose abstract changed and 0/42 on identical abstracts; bootstrap: recall below 0.80 in 76% of 1,000
+  resamples, false-alarm above 0.20 in 0%; all 6 misses were scope narrowings or qualifications that raised only
+  medium flags. Cleared-cache determinism rerun (24 h later) not yet done.
+- **Exploratory, chosen after seeing the data, NOT a result:** counting medium abstract-level flags (title, abstract
+  terms, numbers, sentences, negation) as drift gives recall 18/21 = 0.86 and false-alarm 12/59 = 0.20 on this same
+  sample. Any such rule needs a new pre-registration and a fresh sample.
+- Kill Swarm: p1-m13-drift-eval resolved killed (cause: other), kill-swarm 193d5c9.

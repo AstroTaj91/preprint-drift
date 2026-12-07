@@ -1,0 +1,8 @@
+{
+  "title": "preprint-drift: flags headline claims that change between preprint versions",
+  "upload_type": "software",
+  "description": "Open-source, deterministic tool that fetches every version of an arXiv preprint and flags changes to its headline: removed or reworded abstract sentences, key terms dropped from abstract and body text, changed numbers, titles, section headings, display equations, the comments field and AI-assistance disclosures. JSON output for agents, Markdown for people. Written with Claude (Anthropic) under the author's direction.",
+  "creators": [{"name": "Sarin, Taj", "affiliation": "Tempus Innovation Corp.", "orcid": "0009-0007-4277-7204"}],
+  "license": "MIT",
+  "keywords": ["arXiv", "preprints", "research integrity", "meta-science", "AI agents"]
+}
