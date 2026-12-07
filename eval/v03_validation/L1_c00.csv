@@ -1,0 +1,121 @@
+item,label,reason
+1,yes,Formula counts changed; three new quiver polynomial formulas and CSM data dropped
+2,yes,"Disparity numbers changed 1.65x to 1.84x, 0.72x to 0.68x"
+3,no,Identical or only wording/detail changes; claims stand
+4,no,Identical or only wording/detail changes; claims stand
+5,no,Identical or only wording/detail changes; claims stand
+6,no,Identical or only wording/detail changes; claims stand
+7,yes,Scope narrowed to symmetry-preserving deformations; non-applicable cases specified
+8,yes,Non-unitarity claim sharpened; unitary recovery with AdS2 boundary added
+9,no,Identical or only wording/detail changes; claims stand
+10,no,Identical or only wording/detail changes; claims stand
+11,no,Identical or only wording/detail changes; claims stand
+12,no,Identical or only wording/detail changes; claims stand
+13,no,Identical or only wording/detail changes; claims stand
+14,yes,Abstract's central claims replaced: now avoids U(1)_A and strong CP problems
+15,no,Identical or only wording/detail changes; claims stand
+16,no,Identical or only wording/detail changes; claims stand
+17,no,Identical or only wording/detail changes; claims stand
+18,yes,Vague finding replaced by four specific results
+19,no,Identical or only wording/detail changes; claims stand
+20,no,Identical or only wording/detail changes; claims stand
+21,no,Identical or only wording/detail changes; claims stand
+22,no,Identical or only wording/detail changes; claims stand
+23,no,Identical or only wording/detail changes; claims stand
+24,no,Identical or only wording/detail changes; claims stand
+25,no,Identical or only wording/detail changes; claims stand
+26,no,Identical or only wording/detail changes; claims stand
+27,no,Identical or only wording/detail changes; claims stand
+28,no,Identical or only wording/detail changes; claims stand
+29,no,Identical or only wording/detail changes; claims stand
+30,no,Identical or only wording/detail changes; claims stand
+31,no,Identical or only wording/detail changes; claims stand
+32,no,Identical or only wording/detail changes; claims stand
+33,no,Identical or only wording/detail changes; claims stand
+34,no,Identical or only wording/detail changes; claims stand
+35,no,Identical or only wording/detail changes; claims stand
+36,yes,Lecture-notes description replaced by survey with proofs of two theorems
+37,no,Identical or only wording/detail changes; claims stand
+38,yes,Language model LLaMA changed to Mistral; 'on par' became 'superior'
+39,no,Identical or only wording/detail changes; claims stand
+40,yes,Results and framing replaced; four elliptic integrals claim removed
+41,yes,Regularity for very soft potentials now specified; scope changed to angular cutoff
+42,no,Identical or only wording/detail changes; claims stand
+43,yes,Decay claim changed from k^(zeta+o(1)) to Theta(k^zeta); error term sharpened
+44,no,Identical or only wording/detail changes; claims stand
+45,no,Identical or only wording/detail changes; claims stand
+46,no,Identical or only wording/detail changes; claims stand
+47,no,Identical or only wording/detail changes; claims stand
+48,no,Identical or only wording/detail changes; claims stand
+49,no,Identical or only wording/detail changes; claims stand
+50,no,Identical or only wording/detail changes; claims stand
+51,no,Identical or only wording/detail changes; claims stand
+52,no,Identical or only wording/detail changes; claims stand
+53,yes,"Result entirely replaced: general anticommuting mechanism, spin liquids"
+54,no,Identical or only wording/detail changes; claims stand
+55,no,Identical or only wording/detail changes; claims stand
+56,no,Identical or only wording/detail changes; claims stand
+57,no,Identical or only wording/detail changes; claims stand
+58,yes,Twisted L-function conductor formula result removed
+59,no,Identical or only wording/detail changes; claims stand
+60,no,Identical or only wording/detail changes; claims stand
+61,no,Identical or only wording/detail changes; claims stand
+62,no,Identical or only wording/detail changes; claims stand
+63,yes,"Main results narrowed; rank any, c2>1 condition; very irreducible result removed"
+64,no,Identical or only wording/detail changes; claims stand
+65,yes,"Results entirely replaced: FAR criterion, five versus seven masks"
+66,yes,Total order replaced partial-order setting; new results on partial orders added
+67,no,Identical or only wording/detail changes; claims stand
+68,no,Identical or only wording/detail changes; claims stand
+69,no,Identical or only wording/detail changes; claims stand
+70,no,Identical or only wording/detail changes; claims stand
+71,no,Identical or only wording/detail changes; claims stand
+72,no,Identical or only wording/detail changes; claims stand
+73,no,Identical or only wording/detail changes; claims stand
+74,no,Identical or only wording/detail changes; claims stand
+75,yes,Explicit r-matrix claim replaced by Cauchy kernel and dynamical Poisson algebra
+76,no,Identical or only wording/detail changes; claims stand
+77,no,Identical or only wording/detail changes; claims stand
+78,yes,Query interface restricted to rule-based router; weakened natural-language claim
+79,no,Identical or only wording/detail changes; claims stand
+80,no,Identical or only wording/detail changes; claims stand
+81,yes,Discussion of theory parameter and local/nonlocal limits removed
+82,no,Identical or only wording/detail changes; claims stand
+83,yes,Roles of x and y swapped in bound statement
+84,no,Identical or only wording/detail changes; claims stand
+85,yes,Three model-structure examples and Quillen equivalence results removed
+86,no,Identical or only wording/detail changes; claims stand
+87,no,Identical or only wording/detail changes; claims stand
+88,no,Identical or only wording/detail changes; claims stand
+89,no,Identical or only wording/detail changes; claims stand
+90,no,Identical or only wording/detail changes; claims stand
+91,no,Identical or only wording/detail changes; claims stand
+92,no,Identical or only wording/detail changes; claims stand
+93,no,Identical or only wording/detail changes; claims stand
+94,no,Identical or only wording/detail changes; claims stand
+95,no,Identical or only wording/detail changes; claims stand
+96,yes,"Coupling limits, mass ranges and mechanism changed"
+97,no,Identical or only wording/detail changes; claims stand
+98,yes,Symmetry assumption weakened to linearized transverse diffeomorphisms
+99,no,Identical or only wording/detail changes; claims stand
+100,no,Identical or only wording/detail changes; claims stand
+101,no,Identical or only wording/detail changes; claims stand
+102,no,Identical or only wording/detail changes; claims stand
+103,no,Identical or only wording/detail changes; claims stand
+104,yes,Correlation variable changed from accreted mass to donor transfer rate
+105,no,Identical or only wording/detail changes; claims stand
+106,no,Identical or only wording/detail changes; claims stand
+107,no,Identical or only wording/detail changes; claims stand
+108,no,Identical or only wording/detail changes; claims stand
+109,no,Identical or only wording/detail changes; claims stand
+110,no,Identical or only wording/detail changes; claims stand
+111,no,Identical or only wording/detail changes; claims stand
+112,no,Identical or only wording/detail changes; claims stand
+113,no,Identical or only wording/detail changes; claims stand
+114,no,Identical or only wording/detail changes; claims stand
+115,no,Identical or only wording/detail changes; claims stand
+116,yes,Final results about surfaces and Dehn fillings replaced; new example added
+117,no,Identical or only wording/detail changes; claims stand
+118,no,Identical or only wording/detail changes; claims stand
+119,no,Identical or only wording/detail changes; claims stand
+120,no,Identical or only wording/detail changes; claims stand

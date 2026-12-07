@@ -1,0 +1,121 @@
+item,label,reason
+121,yes,Abstract rewritten; different results and bounds stated.
+122,no,Identical.
+123,no,Only adds explanation sentence; earlier claims stand.
+124,yes,Scope changed from smooth projective to smooth proper varieties.
+125,no,Identical.
+126,no,Identical.
+127,no,Identical.
+128,no,Identical.
+129,no,Identical.
+130,no,Identical.
+131,no,Identical.
+132,no,Identical.
+133,no,Intro context trimmed; main claims unchanged.
+134,no,Citation replaced by author attribution; claims unchanged.
+135,no,Identical.
+136,no,Identical.
+137,no,Identical.
+138,yes,Results list changed; zeta(3) result dropped, Catalan gap and new claims added.
+139,no,Identical.
+140,no,Identical.
+141,no,Identical.
+142,no,Identical.
+143,no,Identical.
+144,no,Identical.
+145,no,Adds name quasi-banana only; claims unchanged.
+146,no,Identical.
+147,no,Identical.
+148,no,Wording and emphasis changes; same results.
+149,no,Identical.
+150,yes,Conclusion condition changed and L1 estimate added.
+151,no,Rewording and clarified conditions; same main results.
+152,no,Notation removed; claims unchanged.
+153,no,Identical.
+154,yes,Essential commutativity and compactness results removed.
+155,no,Identical.
+156,yes,2-CSP and k-colouring scope narrowed to 3-colouring; oracularizable claim removed.
+157,yes,Scope changed; D mesons dropped; new conclusion on wave function width.
+158,no,Identical.
+159,no,Identical.
+160,yes,Conclusion on stability conditions changed; spin tensor specification added.
+161,no,Identical.
+162,no,Identical.
+163,no,Only adds supplementary remark; earlier claims stand.
+164,no,Identical.
+165,no,Identical.
+166,no,Identical.
+167,no,Identical.
+168,no,Identical.
+169,no,Adds t to infinity clarification only.
+170,yes,OTOC and degeneracy results changed; time-independence at leading order stated.
+171,no,Identical.
+172,yes,Rectifiability statement changed to Borel subsets; hypotheses altered.
+173,yes,Added linear independence condition; claim scope changed.
+174,no,Identical.
+175,no,Identical.
+176,no,Identical.
+177,no,Identical.
+178,no,Identical.
+179,no,Only adds a consequence; earlier claims stand.
+180,no,Identical.
+181,no,Identical.
+182,no,Identical.
+183,no,Identical.
+184,no,Identical.
+185,no,Identical.
+186,no,Identical.
+187,no,Identical.
+188,yes,Proof now relies on additional external duality argument by Liu.
+189,yes,"P-values, agreement result and conclusion strength changed."
+190,no,Identical.
+191,no,Identical.
+192,no,Identical.
+193,no,Thesis to paper wording only.
+194,no,Identical.
+195,no,Identical.
+196,no,Identical.
+197,yes,Mass range changed from 120-240 to 100-350 GeV.
+198,no,Identical.
+199,no,Quote style only.
+200,no,Identical.
+201,yes,Added 2024 falsification results and changed conclusions.
+202,no,Identical.
+203,no,Identical.
+204,no,Identical.
+205,no,Rewording; same claims.
+206,no,Identical.
+207,no,Identical.
+208,yes,Different numerical results and conclusions (12.4e-11 total).
+209,no,Identical.
+210,no,Minor grammar fix.
+211,no,Identical.
+212,yes,Added compact support and beta range hypotheses.
+213,yes,Update time exponent changed from 1/16 to 1/31.
+214,no,Grammar plus added detail on multimomentum maps.
+215,no,Identical.
+216,no,Trivial wording.
+217,no,Identical.
+218,no,Identical.
+219,yes,"Dimension range, estimate form and Weyl law scope changed."
+220,no,Identical.
+221,no,Identical.
+222,no,Identical.
+223,yes,Entire abstract and claims changed.
+224,no,Identical.
+225,yes,Claims weakened from demonstrates to suggests; first-design claim removed.
+226,no,Identical.
+227,no,Wording and added detail only.
+228,no,Identical.
+229,no,Identical.
+230,yes,Removed Braginskii coefficient claim; added 13-moment recovery and cases.
+231,no,Identical.
+232,no,Identical.
+233,yes,"Claims rewritten; new CP restoration conclusion, vortex description changed."
+234,no,Wording only.
+235,no,Identical.
+236,no,Identical.
+237,no,Identical.
+238,yes,Framework and conclusions changed; GW170817 constraint added.
+239,no,Spelling only.
+240,no,Identical.

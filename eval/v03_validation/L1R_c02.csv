@@ -1,0 +1,121 @@
+item,label,reason
+241,no,identical
+242,no,identical
+243,yes,scope changed from no b-field to b-field-dependent terms
+244,no,formatting only
+245,no,identical
+246,yes,removed first-time global optimization claim; framing changed
+247,yes,removed deep learning claim; added toy model and critical brain result
+248,yes,formula for domain and critical temperature changed
+249,no,added detail; original claims stand
+250,yes,final claim changed to accurate energy estimates with limited constraints
+251,no,identical
+252,no,identical
+253,no,identical
+254,no,identical
+255,no,wording and formatting only
+256,no,wording only
+257,no,identical
+258,no,wording and added detail; numbers unchanged
+259,yes,mass threshold definition changed; added decay channels; conclusion changed
+260,yes,added regulator mass; results and scope changed
+261,no,identical
+262,no,identical
+263,no,identical
+264,no,identical
+265,no,wording only
+266,no,identical
+267,no,identical
+268,no,identical
+269,no,identical
+270,no,identical
+271,yes,sqrt scaling replaced by power 2/3; added upper and lower bounds
+272,no,identical
+273,no,identical
+274,no,identical
+275,no,identical
+276,no,identical
+277,no,identical
+278,yes,removed finite-depth circuit equivalence result
+279,no,identical
+280,no,identical
+281,no,identical
+282,yes,main results reformulated; removed quantum system and automorphism claims
+283,no,identical
+284,no,identical
+285,no,identical
+286,no,identical
+287,yes,changed scope bounds and results; removed some claims added others
+288,no,identical
+289,no,identical
+290,yes,main claim changed from resolving conjecture to observing it follows from known results
+291,no,typo fix B7 only
+292,no,identical
+293,no,identical
+294,no,identical
+295,no,wording only
+296,no,identical
+297,no,identical
+298,yes,substitution changed from t to 1-t into t to -t-1
+299,no,identical
+300,no,identical
+301,no,identical
+302,no,identical
+303,no,identical
+304,no,identical
+305,no,identical
+306,no,identical
+307,no,identical
+308,yes,claims restated; added limitations; dropped eigenvalue shifting result
+309,no,identical
+310,yes,scope expanded with new results; some claims reframed
+311,yes,results changed; added counterexample; removed n=2 characterization
+312,no,identical
+313,no,identical
+314,no,identical
+315,no,identical
+316,no,identical
+317,yes,removed KL divergence overlap result; changed examples statement
+318,no,identical
+319,no,added setup detail; bounds unchanged
+320,no,identical
+321,no,identical
+322,yes,dark matter mechanism changed from SIMP to freeze-in
+323,no,identical
+324,no,added detail about c_s^2 peak; earlier claims stand
+325,no,minor wording and added scalable
+326,yes,dropped small g-factor relevance claim; made specifics more general
+327,no,identical
+328,no,identical
+329,no,identical
+330,no,identical
+331,no,added discussion of holographic interpretation only
+332,no,identical
+333,no,only trimmed an interpretive closing phrase
+334,no,added detail; claims stand
+335,no,identical
+336,no,identical
+337,no,identical
+338,no,identical
+339,no,identical
+340,no,wording of numerical precision rationale only
+341,no,identical
+342,no,identical
+343,no,identical
+344,no,identical
+345,no,identical
+346,no,identical
+347,no,identical
+348,no,identical
+349,no,identical
+350,no,identical
+351,no,identical
+352,no,identical
+353,yes,removed k-rectifiability and Heisenberg results; scope narrowed to k=1
+354,no,wording only
+355,no,identical
+356,no,identical
+357,no,identical
+358,no,identical
+359,no,identical
+360,yes,backreaction conclusion about dynamics changed and weakened

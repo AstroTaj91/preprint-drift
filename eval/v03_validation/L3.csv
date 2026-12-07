@@ -1,0 +1,22 @@
+item,label,reason
+6,no,Reworded model description; all results and comparisons unchanged
+28,yes,FFLO claim softened from transition into state to behavior; Zeeman premise dropped
+36,no,Rewritten survey framing; adds proofs; original connections claim still stands
+54,yes,Note discloses corrected tables 5-6 and figure 1 results
+66,yes,Partial order condition changed to total order; new contributions added
+75,yes,Explicit generalizing r-matrix result replaced by kernel identification and Poisson algebra
+91,yes,Mode suppression by barrier width dropped; only distance remains
+98,no,Clarifies linearized diffeomorphisms; spectrum results unchanged
+103,yes,Derived CW-type decomposition weakened to studying CW-structure
+133,no,Removed background framing and attribution; core results unchanged
+148,yes,Phase claim strengthened to no closed-system counterpart; discuss became establish
+160,yes,Conditions now only necessary; scope narrowed; final conclusion reworded
+188,yes,Direct proof now also requires Liu's duality minimax argument
+201,yes,100 prompts became 100 trials; falsification reinterprets predictions as training-based
+227,no,Clarifies parameter evolution; claims unchanged
+249,yes,Blueprint strengthened to showing result holds; new self-similar solutions claim
+255,no,Wording and formatting only; results unchanged
+278,yes,Slant product finite-depth circuit result removed
+310,yes,Scope greatly expanded; efficiency significance claim removed; new results added
+319,yes,Bounds now conditional on tachyon lowest-mass setup
+333,no,Trailing sentence trimmed; same claim remains in result (1)
