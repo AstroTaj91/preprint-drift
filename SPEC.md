@@ -225,3 +225,12 @@ quotes, dashes, case. (All 7 v0.2 false alarms came from such tokens read as dro
   (list each such test and why).
 - Same prohibitions as v0.2: never read /home/claude/drift/v03_validation/; no git; no network beyond the tool's own
   polite fetcher on a cache miss.
+
+## Builder's disclosure (fix round 1, 7 Dec 2026): deviations in v0.3.0 from this amendment
+- R4 reads claim atoms in **every abstract sentence**, not only claim sentences: on the development papers the
+  claim-cue filter missed number changes in result sentences without a cue word ("we forecast a 5.8% ...").
+  The claim-sentence version is still computed (`claim_atoms_*`) and was a candidate set before the audit.
+- After the Fable 5.2 audit: R4 is split into atoms lost/changed, inserted into an existing sentence, and in new
+  sentences (detail; computed and shown, not in the model); an abstract unchanged after cleaning scores 0 even
+  when the title changed; the honest development estimate is a fully nested cross-validation. Details in
+  dev/dev_results_v03.md.

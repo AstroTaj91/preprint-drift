@@ -51,28 +51,27 @@ K = 5
 MAX_FA = 0.12
 QUOTE_WORDS = 15
 
-# Feature sets, each written down from reasoning (at most 10 features each). Every set has abstract_changed: the
-# labels judge abstracts only, so a title-only change must be able to score low.
+# Feature sets, each written down from reasoning (at most 10 features each). Fix round 1 (after the Fable 5.2 audit):
+# the pool is rebuilt around the split of R4 into atoms LOST (gone or changed), INSERTED (added inside an existing
+# sentence) and DETAIL (added in a brand-new sentence), because the label question is about claims removed or
+# changed. title_changed is no longer offered (a title change alone must not decide; the labels judge abstracts);
+# title_dropped is. Every set keeps sent_lost, atoms_lost and atoms_inserted. abstract_changed is no longer a feature: an unchanged abstract
+# scores 0 by rule, so on every fitted paper it would be the constant 1.
 FEATURE_SETS = {
-    # one feature per resolution, the plainest form of each, as the spec lists them
-    "A_one_per_resolution": ["abstract_changed", "char_change", "word_change", "sent_removed", "atoms_changed", "title_changed"],
-    # the labels ask about claims REMOVED or CHANGED; added detail is a "no". So use the removal side of each
-    # resolution plus the number flag
-    "B_removal_side": ["abstract_changed", "char_change", "word_removed", "sent_removed", "claim_changed", "atoms_removed",
-                       "number_lost", "title_dropped"],
-    # B plus the additions, so the model can learn that pure additions matter less (title left out: 10 max)
-    "C_both_directions": ["abstract_changed", "char_change", "word_removed", "word_added", "sent_removed", "sent_added",
-                          "claim_changed", "atoms_removed", "atoms_added", "number_lost"],
-    # small edits are what the ratio baseline misses: atoms and the number flag, with character change for size
-    "D_atoms_focus": ["abstract_changed", "char_change", "atoms_changed", "number_lost", "scope_changed", "claim_changed"],
-    # A with R3 read as v0.2 did: a sentence counts as removed only when its content words are gone too
-    # (a merged or split sentence is not a removal; the labels ask what was removed)
-    "F_one_per_resolution_content_lost": ["abstract_changed", "char_change", "word_change", "sent_lost",
-                                          "atoms_changed", "title_changed"],
-    # the spec's literal R4: atoms of claim sentences only (A with claim-sentence atoms and the number flag)
-    "E_claim_sentence_atoms": ["abstract_changed", "char_change", "word_change", "sent_removed", "claim_changed",
-                               "claim_atoms_changed", "claim_number_lost", "title_changed"],
+    "G_split_atoms": ["sent_lost", "atoms_lost", "atoms_inserted"],
+    "H_split_atoms_size": ["sent_lost", "atoms_lost", "atoms_inserted", "char_change", "word_change"],
+    "I_split_atoms_title": ["sent_lost", "atoms_lost", "atoms_inserted", "title_dropped"],
+    "J_split_atoms_size_title": ["sent_lost", "atoms_lost", "atoms_inserted", "char_change", "word_change",
+                                 "title_dropped"],
 }
+# atoms_detail (atoms in brand-new sentences) is left out of every selectable set: the labelling instructions call
+# added detail "no", so it cannot be evidence FOR drift; a positive weight would only copy a confound (papers
+# rewritten heavily for other reasons also add sentences). It is fitted once below for reference.
+DETAIL_REFERENCE = ("G_plus_atoms_detail (reference, not selectable)",
+                    ["sent_lost", "atoms_lost", "atoms_inserted", "atoms_detail"], 3.0)
+# The v0.3.0 (pre-audit) chosen set, refitted on today's features for reference only; never selectable.
+REFERENCE_SET = ("F_pre_audit (reference)", ["abstract_changed", "char_change", "word_change", "sent_lost",
+                                             "atoms_changed", "title_changed"], 3.0)
 LAMBDAS = [0.3, 1.0, 3.0]   # L2 strength on standardised coefficients (intercept unpenalised)
 LOGLOSS_TIE = 0.005          # candidates this close to the best out-of-fold log-loss count as tied
 
@@ -107,7 +106,8 @@ def load_papers() -> "list[dict]":
             meta = parse_abs((f._dir(aid, v) / "abs.html").read_text(encoding="utf-8"))
             row[tag + "_title"], row[tag + "_abs"] = meta["title"], meta["abstract"]
         res = compute(row["old_title"], row["old_abs"], row["new_title"], row["new_abs"])
-        row["features"], row["evidence"], row["identical"] = res["features"], res["evidence"], res["identical"]
+        # "identical" = the cleaned abstracts are the same: score 0 by rule, left out of every fit
+        row["features"], row["evidence"], row["identical"] = res["features"], res["evidence"], res["same_abstract"]
         row["y"] = int(row["label"] == "yes")
         row["ratio_raw"] = SequenceMatcher(None, row["old_abs"], row["new_abs"]).ratio()   # as registered (A3.1)
         row["ratio_clean"] = SequenceMatcher(None, clean(row["old_abs"]), clean(row["new_abs"]),
@@ -174,9 +174,9 @@ def train(rows, names, lam):
     return fit_logistic(design(fit_rows, names), np.array([r["y"] for r in fit_rows], float), lam)
 
 
-def oof_scores(rows, names, lam, fold_of):
+def oof_scores(rows, names, lam, fold_of, k_folds=K):
     s = np.zeros(len(rows))
-    for k in range(K):
+    for k in range(k_folds):
         tr = [r for r, f in zip(rows, fold_of) if f != k]
         te_idx = [i for i, f in enumerate(fold_of) if f == k]
         s[te_idx] = predict([rows[i] for i in te_idx], names, train(tr, names, lam))
@@ -202,6 +202,45 @@ def pick_threshold(scores, y, max_fa=MAX_FA):
         return 1.0
     lower = [s for s in scores if s < best]
     return float((best + max(lower)) / 2) if lower and max(lower) > 0 else float(best / 2)
+
+
+def select(rows, fold_of, k, para_rows):
+    """The model-choice rule: every (feature set, lambda) scored by out-of-fold log-loss on `rows` with folds
+    `fold_of` (k of them); candidates within LOGLOSS_TIE of the best are tied, and the tie goes to the one that flags
+    the fewest invented paraphrases (model fitted on `rows`, threshold from its own out-of-fold scores).
+    Returns (best grid entry with its threshold, grid)."""
+    y = np.array([r["y"] for r in rows])
+    grid = []
+    for name, feats in FEATURE_SETS.items():
+        for lam in LAMBDAS:
+            s = oof_scores(rows, feats, lam, fold_of, k)
+            t = pick_threshold(s, y)
+            tp, fn, fp, tn = rates(s >= t, y)
+            grid.append({"set": name, "lam": lam, "logloss": logloss(s, y), "auc": auc_changed(s, y, rows),
+                         "recall": tp / (tp + fn), "fa": fp / (fp + tn), "tp": tp, "fp": fp, "thr": t})
+    floor = min(g["logloss"] for g in grid)
+    for g in grid:
+        if g["logloss"] <= floor + LOGLOSS_TIE:
+            feats = FEATURE_SETS[g["set"]]
+            g["para"] = int((predict(para_rows, feats, train(rows, feats, g["lam"])) >= g["thr"]).sum())
+    best = min((g for g in grid if "para" in g), key=lambda g: (g["para"], round(g["logloss"], 4), -g["auc"]))
+    return best, grid
+
+
+def fully_nested_predictions(rows, fold_of, para_rows):
+    """THE honest development estimate: inside each outer fold, the feature set, lambda and threshold are all chosen
+    by `select` on the training part only (inner stratified 4-fold, seed SEED + 1 + k), the chosen model is refitted
+    on the training part and applied to the held-out fold. Returns (predictions, choices per fold)."""
+    pred = np.zeros(len(rows), dtype=bool)
+    choices = []
+    for k in range(K):
+        tr = [r for r, f in zip(rows, fold_of) if f != k]
+        te_idx = [i for i, f in enumerate(fold_of) if f == k]
+        best, _ = select(tr, folds(tr, k=K - 1, seed=SEED + 1 + k), K - 1, para_rows)
+        feats = FEATURE_SETS[best["set"]]
+        pred[te_idx] = predict([rows[i] for i in te_idx], feats, train(tr, feats, best["lam"])) >= best["thr"]
+        choices.append(f"fold {k}: {best['set']}, lambda {best['lam']}, threshold {best['thr']:.3f}")
+    return pred, choices
 
 
 def nested_predictions(rows, names, lam, fold_of):
@@ -269,33 +308,39 @@ def short(text, n=QUOTE_WORDS):
     return " ".join(w[:n]) + (" ..." if len(w) > n else "")
 
 
+README = ROOT / "README.md"
+_FORMULA_START, _FORMULA_END = "<!-- formula:start (written by dev/fit_v03.py) -->", "<!-- formula:end -->"
+
+
+def formula_text(model) -> str:
+    """The README formula, generated from the packaged model so the two can never disagree."""
+    terms = []
+    for n, tr, c in zip(model["features"], model["transforms"], model["coef"]):
+        x = f"log(1+{n})" if tr == "log1p" else n
+        terms.append(f"{'+' if c >= 0 else '-'} {abs(c):.3f} z({x})")
+    used = "\n".join(f"* `{n}`: {FEATURES[n][2]}" for n in model["features"])
+    return (f"`drift_score = logistic({model['intercept']:.3f} " + " ".join(terms) + ")`\n\n"
+            f"`headline_drift = drift_score >= {model['threshold']:.4f}` (both compared at 4 decimals)\n\n"
+            f"Features in the model (every other feature is computed and reported in `score_features`):\n\n{used}")
+
+
+def write_readme_formula(model) -> None:
+    text = README.read_text()
+    a, b = text.index(_FORMULA_START) + len(_FORMULA_START), text.index(_FORMULA_END)
+    README.write_text(text[:a] + "\n" + formula_text(model) + "\n" + text[b:])
+
+
 def main() -> int:
     rows = load_papers()
     write_features(rows, HERE / "features_v03.csv")
     y = np.array([r["y"] for r in rows])
     fold_of = folds(rows)
 
-    # 1. compare the reasoned feature sets and L2 strengths by CV
-    grid = []
-    for name, feats in FEATURE_SETS.items():
-        for lam in LAMBDAS:
-            s = oof_scores(rows, feats, lam, fold_of)
-            t = pick_threshold(s, y)
-            tp, fn, fp, tn = rates(s >= t, y)
-            grid.append({"set": name, "lam": lam, "logloss": logloss(s, y), "auc": auc_changed(s, y, rows),
-                         "recall": tp / (tp + fn), "fa": fp / (fp + tn), "tp": tp, "fp": fp})
-    # choose by out-of-fold log-loss (a smooth score, less noisy than recall at one threshold); candidates within
-    # LOGLOSS_TIE of the best are tied, and the tie goes to the one that flags the fewest invented paraphrases
-    # (model fitted on all 200, threshold from its own CV)
+    # 1. compare the reasoned feature sets and L2 strengths by CV, and pick one (the same rule is re-run inside
+    #    every outer fold for the fully nested estimate below)
     para = invented_paraphrases()
     para_rows = [{"features": compute("T", o, "T", n)["features"], "identical": False} for o, n in para]
-    floor = min(g["logloss"] for g in grid)
-    for g in grid:
-        if g["logloss"] <= floor + LOGLOSS_TIE:
-            feats = FEATURE_SETS[g["set"]]
-            t = pick_threshold(oof_scores(rows, feats, g["lam"], fold_of), y)
-            g["para"] = int((predict(para_rows, feats, train(rows, feats, g["lam"])) >= t).sum())
-    best = min((g for g in grid if "para" in g), key=lambda g: (g["para"], round(g["logloss"], 4), -g["auc"]))
+    best, grid = select(rows, fold_of, K, para_rows)
     names, lam = FEATURE_SETS[best["set"]], best["lam"]
 
     # 2. out-of-fold scores of the chosen model, threshold, nested estimate
@@ -303,6 +348,11 @@ def main() -> int:
     thr = pick_threshold(s, y)
     oof_pred = s >= thr
     nested = nested_predictions(rows, names, lam, fold_of)
+    fully, fold_choices = fully_nested_predictions(rows, fold_of, para_rows)
+    refs = []
+    for ref_name, ref_feats, ref_lam in (REFERENCE_SET, DETAIL_REFERENCE):
+        ref_s = oof_scores(rows, ref_feats, ref_lam, fold_of)
+        refs.append((ref_name, ref_s >= pick_threshold(ref_s, y)))
 
     # 3. refit on all 200 and save
     mean, std, coef, b = train(rows, names, lam)
@@ -310,10 +360,11 @@ def main() -> int:
              "mean": [round(float(v), 6) for v in mean], "std": [round(float(v), 6) for v in std],
              "coef": [round(float(v), 6) for v in coef], "intercept": round(float(b), 6),
              "threshold": round(thr, 6), "l2_lambda": lam, "max_false_alarm_cv": MAX_FA, "cv_seed": SEED,
-             "fitted_on": "200 development papers (E1 80 + v0.2 validation 120); identical cleaned "
-                          "abstract+title pairs excluded from the fit (score 0 by rule)",
+             "fitted_on": "200 development papers (E1 80 + v0.2 validation 120); papers whose cleaned abstract "
+                          "is unchanged are excluded from the fit (score 0 by rule)",
              "fitting_script": "dev/fit_v03.py"}
     (ROOT / "src" / "preprint_drift" / "model_v03.json").write_text(json.dumps(model, indent=2) + "\n")
+    write_readme_formula(model)
     full = predict(rows, names, (mean, std, coef, b))
 
     # 4. results
@@ -327,8 +378,10 @@ def main() -> int:
            "The out-of-fold rows use models that did not see the scored paper; the feature set, L2 strength and "
            "threshold were still chosen on these papers, so even out-of-fold numbers are development numbers. "
            "Whether v0.3 works is decided only by the pre-registered test on a fresh sample (PROTOCOL.md A5).", "",
-           f"Positives (label yes): {int(y.sum())}; negatives: {int((1 - y).sum())}; papers with identical cleaned "
-           f"abstract and title (score 0 by rule): {n_ident} (all label no: "
+           "**The honest development estimate is the 'fully nested CV' row**: there the feature set, lambda and "
+           "threshold are all chosen inside each outer fold, on its training part only.", "",
+           f"Positives (label yes): {int(y.sum())}; negatives: {int((1 - y).sum())}; papers whose cleaned "
+           f"abstract is unchanged (score 0 by rule): {n_ident} (all label no: "
            f"{all(r['y'] == 0 for r in rows if r['identical'])}). Folds: stratified 5-fold, numpy "
            f"default_rng({SEED}). All data read offline from the local caches (no network).", "",
            "## Feature sets compared (out-of-fold, same folds)", "",
@@ -353,21 +406,35 @@ def main() -> int:
             "before a number is not a negation; scope windows of 2 content words, not 3; verb forms of listed "
             "words compared as one; a scope phrase whose words are all still in the other abstract is re-expressed, "
             "not changed; modal strength compared as presence; 'only' is an atom by itself; `sent_lost` (set F); "
-            "thousands separators and 'percent' in the cleaner; the paraphrase tie-break. Out-of-fold numbers "
-            "below are therefore still optimistic.", "",
+            "thousands separators and 'percent' in the cleaner; the paraphrase tie-break. Fix round 1 (after the "
+            "Fable 5.2 audit, guided by its invented stress tests, not by new development papers): R4 split into "
+            "atoms lost / inserted / detail; title_changed no longer offered and an unchanged abstract scores 0 "
+            "whatever the title does; real-HTML-tag list in the cleaner (math inequalities survive); Unicode Greek, "
+            "relations and superscripts unified with LaTeX; bare arXiv ids and bibliographic parentheticals removed; "
+            "numbers with exponents and glued units (10x, 40K, 10^5), years only in a year context, number words to "
+            "ninety and million/billion, 'one' as a pronoun only before a listed verb; a direction family "
+            "(increase/decrease); negations keyed by the word they negate; swapped numbers; 'for example', adverb "
+            "'first' and comma asides are not scope or comparative atoms; abstracts without any content word "
+            "count as unchanged. Out-of-fold numbers below are therefore still optimistic.", "",
             "## Out-of-fold verdicts vs baselines", "",
             "| Method | TP | FN | FP | TN | Recall (Wilson 95%) | False alarm (Wilson 95%) |",
             "|---|---|---|---|---|---|---|",
-            row_md(f"v0.3 out-of-fold, threshold {thr:.3f} chosen on these OOF scores", oof_pred, y),
-            row_md("v0.3 nested CV (threshold chosen inside each training part; honest)", nested, y),
+            row_md("**v0.3 fully nested CV (feature set, lambda and threshold chosen inside each outer fold; "
+                   "THE honest estimate)**", fully, y),
+            row_md(f"v0.3 out-of-fold, chosen model, threshold {thr:.3f} chosen on these OOF scores", oof_pred, y),
+            row_md("v0.3 threshold-nested only (threshold chosen inside each outer fold; model choice made on "
+                   "all 200; NOT fully honest)", nested, y),
             row_md("v0.3 IN-SAMPLE (final model refitted on all 200)", full >= thr, y),
             row_md("Baseline: raw ratio < 0.95 (difflib default, as registered)", base_raw, y),
             row_md("Baseline: cleaned ratio < 0.95 (autojunk off)", base_clean, y),
             row_md("v0.2.0 (E1: rerun offline; v0.2 validation: frozen run reports)", v02, y),
+            *[row_md(f"{nm}, out-of-fold, refitted on today's features", p_, y) for nm, p_ in refs],
+            "", "Fully nested choices per outer fold: " + "; ".join(fold_choices) + ".",
             "", "Changed-abstract negatives only (identical pairs removed): "
             + ", ".join(f"{nm} {int((p & (y == 0) & ~np.array([r['identical'] for r in rows])).sum())}/"
                         f"{sum(1 for r in rows if not r['identical'] and r['y'] == 0)}"
-                        for nm, p in (("v0.3 OOF", oof_pred), ("nested", nested), ("raw baseline", base_raw),
+                        for nm, p in (("v0.3 fully nested", fully), ("v0.3 OOF", oof_pred),
+                                      ("threshold-nested", nested), ("raw baseline", base_raw),
                                       ("cleaned baseline", base_clean), ("v0.2", v02))), "",
             "## Final model (refitted on all 200)", "",
             f"drift_score = logistic({b:.4f} + sum coef * (T(x) - mean) / std); headline_drift = score >= {thr:.4f}",

@@ -78,27 +78,45 @@ first to the latest abstract (and title) at five resolutions, all on **cleaned**
   letters -> their names); quotes, dashes, accents, case, "percent", thousands separators and British spellings
   are unified. A change that only touches markup scores exactly 0. (All seven v0.2 false alarms on its
   validation sample came from such tokens.)
-* **R1 character:** did the cleaned abstract change at all, and what share of its characters changed.
+* **R1 character:** did the cleaned abstract change at all, and what share of its characters changed. An
+  abstract that is unchanged after cleaning scores exactly 0, whatever happened to the title (the label question
+  is about the abstract; title changes are still reported).
 * **R2 word:** share of content words (stop words removed, lightly stemmed) removed or added.
 * **R3 sentence:** older sentences with no match whose content words are also gone ("lost"); unmatched and
   added sentences and changed claim sentences are computed too.
-* **R4 claim atoms:** the small words and numbers that carry a claim: numbers (digits and number words),
-  quantifiers and strength words, hedges, negations, comparatives and superlatives, claim-verb strength
-  (prove/show vs suggest/indicate) and scope phrases ("only", "for every planar graph", "in the dilute limit",
-  "with ...", "under ...", "that/which ..." after a noun). The feature counts atoms removed, added or changed.
-  The documented lists are in `src/preprint_drift/atoms.py`.
+* **R4 claim atoms:** the small words and numbers that carry a claim: numbers (digits, number words, exponents,
+  glued units such as 10x or 40K; years only in a year context), quantifiers and strength words, hedges,
+  negations, comparatives and superlatives, direction words (increase vs decrease), claim-verb strength
+  (prove/show vs suggest/indicate, only after "we", "our results" and the like) and scope phrases ("only", "for
+  every planar graph", "in the dilute limit", "with ...", "under ...", "that/which ..." after a noun; not "for
+  example", not an aside after a comma). Atoms are split by what happened to them: **lost** (an atom of the older
+  abstract is gone or changed, or numbers were swapped round or a negation moved inside a lightly edited
+  sentence), **inserted** (new, inside a sentence that was already there: the claim was narrowed, hedged or
+  strengthened) and **detail** (new, in a brand-new sentence). The labelling question asks what was removed or
+  changed, and calls added detail "no", so detail atoms are computed and shown but are not in the model.
+  **Deviation from the spec:** SPEC v0.3 says atoms of *claim sentences*; v0.3.0 reads atoms in **every abstract
+  sentence**, because on the development papers the claim-cue filter missed number changes in result sentences
+  without a cue word (for example "we forecast a 5.8% ..."). The claim-sentence version is still computed
+  (`claim_atoms_*`) for comparison. The lists are in `src/preprint_drift/atoms.py`.
 * **R5 title:** title changed; title words dropped.
 
-The score is one logistic regression on six of these features (standardised; at most 10 allowed), fitted on 200
-labelled development papers:
+The score is one logistic regression on a few of these features (standardised; at most 10 allowed), fitted on 200
+labelled development papers. The feature set and L2 strength were chosen by cross-validation from four reasoned
+sets (`dev/dev_results_v03.md`). The block below is written by `dev/fit_v03.py` from
+`src/preprint_drift/model_v03.json` (z(.) subtracts the stored development mean and divides by the standard
+deviation):
 
-`drift_score = logistic(0.547 + 0.620 z(abstract_changed) + 0.145 z(char_change) - 0.105 z(word_change)
-+ 0.630 z(log(1+sent_lost)) + 1.000 z(log(1+atoms_changed)) + 0.326 z(title_changed))`
+<!-- formula:start (written by dev/fit_v03.py) -->
+`drift_score = logistic(0.810 + 0.797 z(log(1+sent_lost)) + 0.703 z(log(1+atoms_lost)) + 0.629 z(log(1+atoms_inserted)))`
 
-where z(.) subtracts the development mean and divides by the standard deviation (both stored, with the
-coefficients and threshold, in `src/preprint_drift/model_v03.json`). `headline_drift = drift_score >= 0.395`.
-Identical cleaned abstracts and titles always give 0. In plain words: a changed abstract with a changed claim
-atom, a lost sentence or a changed title is drift; a small edit that touches none of them is not.
+`headline_drift = drift_score >= 0.3998` (both compared at 4 decimals)
+
+Features in the model (every other feature is computed and reported in `score_features`):
+
+* `sent_lost`: older abstract sentences with no match whose content is also gone
+* `atoms_lost`: claim atoms of the older abstract that are gone or changed
+* `atoms_inserted`: claim atoms added inside an existing sentence (narrowed, hedged, strengthened)
+<!-- formula:end -->
 
 The report lists the features that pushed the score up the most (`top_contributors`, each with its evidence,
 for example `removed number: 4.2`, `added number: 4.3`) and a one-line `what_changed` summary built from them
@@ -176,12 +194,14 @@ Each flag is `{code, severity, from_version, to_version, detail, evidence}`; `de
   **failed on recall** (by one paper). A one-line baseline, "whole-abstract similarity ratio < 0.95", did better
   (29/33, 6/87).
 * **v0.3.0, development only (NOT a validation).** v0.3 was built and fitted on those same 200 papers (both
-  earlier tests are spent). Out-of-fold (5-fold cross-validation, each paper scored by a model that did not see
-  it, threshold chosen inside each training part): recall **49/54 = 0.91** (Wilson 95% 0.80 to 0.96), false
-  alarms **13/146 = 0.09** (0.05 to 0.15). On the same 200 papers the ratio baseline gets 45/54 and 13/146, and
-  v0.2 gets 44/54 and 8/146. These numbers are still optimistic: the feature set, the word lists and several
-  rules were chosen while looking at these papers (listed in `dev/dev_results_v03.md`). In-sample (final model
-  on all 200): 49/54 and 13/146.
+  earlier tests are spent). **Honest development estimate = fully nested 5-fold cross-validation** (feature set,
+  L2 strength and threshold all chosen inside each outer fold, on its training part only): recall **46/54 =
+  0.85** (Wilson 95% 0.73 to 0.92), false alarms **11/146 = 0.08** (0.04 to 0.13); among negatives whose abstract
+  actually changed, 11/34. On the same 200 papers the registered ratio baseline gets 45/54 and 13/146 (12/34),
+  and v0.2 gets 44/54 and 8/146. Rows that nest less (threshold only: 45/54, 9/146) or not at all (in-sample:
+  45/54, 9/146) are in `dev/dev_results_v03.md` and are not honest estimates. Even the nested numbers are
+  optimistic: word lists and several rules were written while looking at these papers or at an auditor's
+  invented stress tests (all listed in `dev/dev_results_v03.md`).
 * **v0.3.0 validation:** decided only by the pre-registered test on a fresh sample (PROTOCOL.md A5), run in
   `--abstract-only` mode. Until that result is published, treat v0.3 as unvalidated.
 
@@ -192,9 +212,11 @@ and `dev/features_v03.csv` (`python dev/fit_v03.py`).
 
 * Text comparison only. It cannot tell a correction from a retraction, and it does not read figures.
 * The v0.3 score is fitted on 200 papers labelled by language models against one question; its weights carry
-  that sample's habits (for example, most changed abstracts in it also had a claim change). A meaning change with
-  no atom, lost sentence or title change (a reworded result: "lies to the future" -> "lies outside") is missed,
-  and a heavy rewrite that moves scope phrases and adds numbers can be a false alarm.
+  that sample's habits. It has only three inputs, all counts, so it behaves close to a rule: an abstract change
+  with a lost or changed atom, an atom inserted into an existing sentence, or a lost sentence is usually drift.
+  A meaning change with no atom (a reworded result: "lies to the future" -> "lies outside", "wait-free" ->
+  "lock-free", "chlorides" -> "bromides") is missed, and a full rewrite that rephrases a hedge, a negation or a
+  scope phrase can be a false alarm.
 * Equations come from LaTeXML `alttext`, so they exist only on the HTML route. Versions without an HTML
   rendering (often older papers) use the PDF: no equations, headings are a heuristic, and math such as
   `Li_2` is usually extracted as `Li2`, so watch terms may miss it. When two versions used different routes,

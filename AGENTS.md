@@ -28,10 +28,13 @@ Exit 1 is a normal result, not a failure.
 ## Read the JSON in this order
 
 1. `headline_drift` (bool), `drift_score` (0 to 1) and `threshold`: the v0.3 verdict, first -> latest, from
-   titles and abstracts only (`headline_drift` is `drift_score >= threshold`; identical cleaned texts give 0).
+   titles and abstracts only (`headline_drift` is `drift_score >= threshold`, both at 4 decimals; an abstract that
+   is unchanged after cleaning gives 0 even if the title changed).
    Then `what_changed` (one plain-English line; quote it) and `top_contributors` (list, largest first:
    `{feature, resolution R1..R5, description, value, contribution, evidence}`; `contribution` is on the
    log-odds scale; `evidence` holds atoms such as `removed number: 4.2` or removed sentences, cut to 12 words).
+   Claim atoms are split into `atoms_lost` (gone or changed), `atoms_inserted` (added inside an existing
+   sentence) and `atoms_detail` (in new sentences; shown but not scored).
    `score_features` has every feature value. `flag_score` is the old 0 to 100 weighted flag sum and decides
    nothing. The score is fitted on 200 development papers and is **not yet validated** (README, "Measured
    accuracy"); say so when you report it.

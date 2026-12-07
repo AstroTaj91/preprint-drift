@@ -75,7 +75,8 @@ def test_number_changed_digit_and_word():
 
 def test_numbers_that_are_not_results():
     assert ("number", "2021") not in atoms("As shown by Toy (2021), the gap closes.")
-    assert not [a for a in atoms("We compute N^2LO terms and H_2 lines in 3D.") if a[0] == "number"]
+    assert not [a for a in atoms("We compute N^2LO terms and H_2 lines.") if a[0] == "number"]
+    assert ("number", "3d") in atoms("We solve the model in 3D.")      # fix round: 3D -> 2D is a real change
     assert not [a for a in atoms("One can show that one obtains the toy bound.") if a[0] == "number"]
     assert ("number", "1") in atoms("We give one toy example.")
 
@@ -170,7 +171,7 @@ def test_one_word_narrowings_raise_the_score():
 def test_score_explains_itself():
     v = sc.score(T, "We find a toy gap of 4.2 units.", T, "We find a toy gap of 4.3 units.")
     assert "'4.2' became '4.3'" in v["summary"]
-    top = [c for c in v["top_contributors"] if c["feature"] == "atoms_changed"][0]
+    top = [c for c in v["top_contributors"] if c["feature"] == "atoms_lost"][0]   # fix round: atoms split
     assert any("4.2" in e for e in top["evidence"]) and top["resolution"] == "R4"
 
 
@@ -216,3 +217,52 @@ def test_abstract_only_offline_needs_only_abs_pages(run_cli, web3, tmp_path):
     code, out, err = run_cli(["2601.00001", "--json", "-", "--quiet", "--abstract-only", "--offline"], web3,
                              cache=cache)
     assert code in (0, 1) and json.loads(out)["abstract_only"] is True
+
+
+# ---------------------------------------------------------------------------- fix round 1 (after the audit)
+def test_atoms_split_lost_inserted_detail():
+    base = "We prove a toy bound for graphs. The toy constant is 4.2."
+    f = feats(base, "We prove a toy bound for graphs. The toy constant is 4.3.")
+    assert f["atoms_lost"] == 1 and f["atoms_inserted"] == 1 and f["atoms_detail"] == 0
+    f = feats(base, "We prove a toy bound for graphs that are planar. The toy constant is 4.2.")
+    assert f["atoms_lost"] == 0 and f["atoms_inserted"] >= 1 and f["atoms_detail"] == 0
+    f = feats(base, base + " The toy code runs with a small cache on all machines.")
+    assert f["atoms_lost"] == 0 and f["atoms_inserted"] == 0 and f["atoms_detail"] >= 1
+
+
+def test_swapped_numbers_and_moved_negation_in_a_lightly_edited_sentence():
+    assert feats("The toy stay fell from 9 to 7 days here.", "The toy stay fell from 7 to 9 days here.")["atoms_lost"] == 1
+    assert feats("The toy A is large and the toy B is not.", "The toy A is not large and the toy B is.")["atoms_lost"] == 1
+
+
+def test_title_only_change_scores_zero():
+    v = sc.score("Toy foams in two dimensions", "Same toy text here.", "Toy foams", "Same toy text here.")
+    assert v["drift_score"] == 0 and v["headline_drift"] is False and "only the title changed" in v["summary"]
+
+
+def test_verdict_matches_the_displayed_numbers():
+    for old, new in [("We find a toy gap of 4.2 units.", "We find a toy gap of 4.3 units."),
+                     ("We find a toy gap.", "We find a toy gap here."),
+                     ("Toy foams are dry. They age.", "Toy foams are dry.")]:
+        v = sc.score(T, old, T, new)
+        assert v["headline_drift"] == (v["drift_score"] >= v["threshold"])
+        assert v["drift_score"] == round(v["drift_score"], 4) and v["threshold"] == round(v["threshold"], 4)
+
+
+def test_cleaner_keeps_math_inequalities_and_removes_citations():
+    assert "gain is 5" in clean("For $n<m$ the gain is 5 dB and for $k>j$ it vanishes.")
+    assert clean("as in earlier work (2501.01234).") == clean("as in earlier work (J. Toy Phys. 12, 345).")
+    assert clean("as in earlier work (Toy et al. 2020).") == clean("as in earlier work.")
+
+
+def test_numbers_glued_exponents_and_counts():
+    assert diff("A 10x toy speedup.", "A 3x toy speedup.")["number_lost"]
+    assert diff("A toy rate of 2 x 10^5 per second.", "A toy rate of 2 x 10^3 per second.")["number_lost"]
+    assert diff("A toy cohort of 2,000 patients.", "A toy cohort of 1,900 patients.")["number_lost"]
+    assert not [a for a in atoms("Toy data from 1998 to 2019 (Toy 2020).") if a[0] == "number"]
+    assert diff("We enrolled fifty toy patients.", "We enrolled thirty toy patients.")["number_lost"]
+
+
+def test_direction_family():
+    assert diff("The toy rate increases by 3%.", "The toy rate decreases by 3%.")["n_changes"] >= 1
+    assert diff("The toy rate increases by 3%.", "The toy rate rises by 3%.")["n_changes"] == 0

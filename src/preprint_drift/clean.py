@@ -6,10 +6,13 @@ reference replacing an arXiv id. The cleaner removes or unifies all of that befo
 change that survives cleaning is a change in words, numbers or symbols.
 
 Steps, in order (all general rules, no per-paper entries):
- 1. Unicode NFKC; accents removed (Schrödinger = Schr\\"odinger = Schrodinger); typographic quotes and dashes
+ 1. Unicode superscripts/subscripts -> ^n/_n, then NFKC; Unicode Greek letters and relation signs -> the same
+    names and ASCII forms as their LaTeX spellings; accents removed (Schrödinger = Schr\\"odinger = Schrodinger); typographic quotes and dashes
     unified; LaTeX dashes (`--`, `---`) become a hyphen.
  2. Removed outright: URLs and arXiv's "this http(s) URL" placeholder, DOIs, arXiv identifiers, e-mail
-    addresses, HTML tags, LaTeX comments, citation/reference commands with their argument (\\cite, \\ref, ...).
+    addresses (also bare new-style ids), real HTML tags (a known tag list, so "$n<m$ ... $k>j$" survives),
+    bibliographic parentheticals ("(J. Toy Phys. 12, 345)", "(Toy et al. 2020)"), LaTeX comments,
+    citation/reference commands with their argument (\\cite, \\ref, ...), and brackets left empty.
  3. Thousands separators removed (1,200 -> 1200). LaTeX unwrapped: `\\frac{a}{b}` -> `a/b`; any `\\command{X}` -> `X` (\\emph, \\textit, \\mathrm, \\mathbb ...);
     `{\\it X}` -> `X`; Greek letters -> their names; relation symbols -> a short ASCII form (`\\le` -> `<=`);
     every other command is a macro fragment and is dropped; `$`, braces, `~` and spacing commands go.
@@ -40,9 +43,26 @@ _POINTERS = r"cite[tp]?|citep|citet|ref|eqref|label|url|footnote|thanks"
 _URL = re.compile(r"\bthis\s+https?\s+url\b|\bhttps?://\S+|\bwww\.\S+|\\url\{[^{}]*\}", re.IGNORECASE)
 _DOI = re.compile(r"\b(?:doi:\s*|https?://(?:dx\.)?doi\.org/)?10\.\d{4,9}/[^\s,;]+", re.IGNORECASE)
 _ARXIV = re.compile(r"\barxiv:\s*(?:\d{4}\.\d{4,5}|[a-z\-]+(?:\.[a-z]{2})?/\d{7})(?:v\d+)?"
-                    r"|\b\d{4}\.\d{4,5}v\d+\b", re.IGNORECASE)
+                    r"|(?<![\d.])\b\d{4}\.\d{4,5}(?:v\d+)?\b(?![.\d])", re.IGNORECASE)   # also a bare 2501.01234
 _EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
-_TAG = re.compile(r"</?[a-zA-Z][^<>]{0,200}>")
+# only real HTML tags; "$n<m$ ... $k>j$" is math and must survive
+_TAG = re.compile(r"</?(?:p|b|i|u|a|em|strong|sup|sub|br|span|div|small|big|tt|code|li|ul|ol|h[1-6])\b[^<>]{0,200}>",
+                  re.IGNORECASE)
+# a bibliographic parenthetical: brackets holding a number and an abbreviation with a period ("J. Toy Phys. 12,
+# 345", "Toy et al. 2020"); it points to another paper like \cite does, so it is not content
+_CITATION = re.compile(r"\((?=[^()]*\d)(?=[^()]*(?:\b[A-Z][a-z]{0,6}\.\s|\bet\s+al\.))[^()]*\)")
+_UNICODE_GREEK = {chr(c): n for c, n in zip(range(0x3B1, 0x3CA), "alpha beta gamma delta epsilon zeta eta theta "
+                  "iota kappa lambda mu nu xi omicron pi rho sigma sigma tau upsilon phi chi psi omega".split())}
+_UNICODE_GREEK.update({chr(c): n for c, n in zip(range(0x391, 0x3AA), "alpha beta gamma delta epsilon zeta eta "
+                       "theta iota kappa lambda mu nu xi omicron pi rho - sigma tau upsilon phi chi psi omega".split())
+                       if n != "-"})
+_UNICODE_REL = {"\u2264": "<=", "\u2265": ">=", "\u2260": "!=", "\u00b1": "+-", "\u00d7": "x", "\u2192": "->",
+                "\u221e": "infinity", "\u223c": "~", "\u2248": "~", "\u2243": "~", "\u226a": "<<", "\u226b": ">>",
+                "\u221d": "~", "\u2261": "=", "\u22c5": " ", "\u00b7": " ", "\u2026": "..."}
+_SUP = str.maketrans({"\u00b2": "^2", "\u00b3": "^3", "\u00b9": "^1", "\u2070": "^0", "\u2074": "^4",
+                      "\u2075": "^5", "\u2076": "^6", "\u2077": "^7", "\u2078": "^8", "\u2079": "^9",
+                      "\u207b": "^-", "\u2080": "_0", "\u2081": "_1", "\u2082": "_2", "\u2083": "_3",
+                      "\u2084": "_4"})
 _COMMENT = re.compile(r"(?<![\\\d])%[A-Za-z][^\n]*?(?=\s[A-Z]|$)")
 # a LaTeX comment left in by the authors ("%We further show ..."): % glued to a word, never after a digit
 _POINTER = re.compile(r"\\(?:" + _POINTERS + r")\*?(?:\[[^\]]*\])?\{[^{}]*\}")
@@ -76,7 +96,11 @@ def _command(m: "re.Match[str]") -> str:
 @lru_cache(maxsize=4096)
 def clean(text: str) -> str:
     """Cleaned, lower-case text used by every v0.3 resolution."""
-    s = unicodedata.normalize("NFKC", text or "").translate(_QUOTES)
+    s = (text or "").translate(_SUP)                                   # km\u00b2 = km$^2$ (before NFKC)
+    s = unicodedata.normalize("NFKC", s).translate(_QUOTES)
+    s = "".join(f" {_UNICODE_GREEK[c]} " if c in _UNICODE_GREEK else
+                f" {_UNICODE_REL[c]} " if c in _UNICODE_REL else c for c in s)   # \u03b1 = $\\alpha$
+    s = _CITATION.sub(" ", s)
     s = _COMMENT.sub(" ", s)                     # before \% is un-escaped
     s = _ACCENT.sub(lambda m: m.group(1) or m.group(2), s)
     s = _ESCAPED.sub(r"\1", s).replace("\\$", " ")
@@ -85,6 +109,7 @@ def clean(text: str) -> str:
     s = _DASHES.sub("-", s)
     for rx in (_URL, _DOI, _ARXIV, _EMAIL, _TAG, _POINTER):
         s = rx.sub(" ", s)
+    s = re.sub(r"[(\[]\s*[,;]?\s*[)\]]", " ", s)          # brackets left empty by the removals
     s = _SPACING.sub(" ", s)
     s = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", s)    # thousands separators: 1,200 = 1200
     for _ in range(4):                           # nested wrappers, innermost first
@@ -103,5 +128,6 @@ def clean(text: str) -> str:
 
 
 def clean_sentences(abstract: str) -> "list[str]":
-    """Split the raw abstract (v0.2 splitter: protects math, abbreviations and decimals), then clean each part."""
-    return [c for c in (clean(s) for s in split_sentences(abstract)) if c]
+    """Split the raw abstract (v0.2 splitter: protects math, abbreviations and decimals), then clean each part.
+    Bibliographic parentheticals are removed first, so their abbreviation periods cannot split a sentence."""
+    return [c for c in (clean(s) for s in split_sentences(_CITATION.sub(" ", abstract or ""))) if c]

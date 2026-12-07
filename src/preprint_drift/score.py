@@ -35,6 +35,9 @@ from .extract import stem
 
 MODEL_PATH = Path(__file__).with_name("model_v03.json")
 TITLE_CHANGED_BELOW = 0.98
+# a matched sentence pair at least this similar is the same sentence lightly edited: in it, numbers swapped round
+# ("from 9 to 7" -> "from 7 to 9") or a negation moved to another word count as a changed claim
+REARRANGED_MIN = 0.9
 
 # name -> (resolution, transform, plain-English description)
 FEATURES = {
@@ -50,6 +53,9 @@ FEATURES = {
     "atoms_changed": ("R4", "log1p", "claim atoms added, removed or changed"),
     "atoms_removed": ("R4", "log1p", "claim atoms of the older abstract that are gone"),
     "atoms_added": ("R4", "log1p", "claim atoms that are new"),
+    "atoms_lost": ("R4", "log1p", "claim atoms of the older abstract that are gone or changed"),
+    "atoms_inserted": ("R4", "log1p", "claim atoms added inside an existing sentence (narrowed, hedged, strengthened)"),
+    "atoms_detail": ("R4", "log1p", "claim atoms in brand-new sentences (added detail)"),
     "number_lost": ("R4", "none", "a number of the older abstract is gone or changed"),
     "scope_changed": ("R4", "log1p", "scope phrases added or removed"),
     "claim_atoms_changed": ("R4", "log1p", "atoms of claim sentences added, removed or changed"),
@@ -81,11 +87,13 @@ def compute(old_title: str, old_abstract: str, new_title: str, new_abstract: str
     f: dict = {}
     ev: dict = {}
 
+    wa, wb = _stems(ca), _stems(cb)
+    # an abstract without a single content word ("." -> "!", "x" -> "y") cannot carry a claim: unchanged
+    same_abstract = ca == cb or (not wa and not wb)
     # R1
-    f["abstract_changed"] = float(ca != cb)
+    f["abstract_changed"] = float(not same_abstract)
     f["char_change"] = 1.0 - _ratio(ca, cb)
     # R2
-    wa, wb = _stems(ca), _stems(cb)
     rem, add = sum((wa - wb).values()), sum((wb - wa).values())
     na, nb = sum(wa.values()), sum(wb.values())
     f["word_change"] = (rem + add) / (na + nb) if na + nb else 0.0
@@ -111,6 +119,32 @@ def compute(old_title: str, old_abstract: str, new_title: str, new_abstract: str
     f["number_lost"] = float(d["number_lost"])
     f["scope_changed"] = sum(x[0] == "scope" for x in d["removed"] + d["added"])
     ev["atoms_removed"], ev["atoms_added"] = d["removed"], d["added"]
+    # ... split by what kind of change it is (fix round 1). The label question is about claims REMOVED or
+    # CHANGED, so: atoms_lost = atoms of the older abstract that are gone or changed (plus numbers of a sentence
+    # that were swapped round, or a negation that moved to another word, inside a lightly edited sentence); atoms_inserted = atoms new to the abstract that
+    # sit in a sentence matched to an older one (a claim was narrowed, hedged or strengthened in place);
+    # atoms_detail = atoms new to the abstract that sit in a brand-new sentence (added detail or context).
+    old_by_s = [sentence_atoms(x) for x in sa]
+    new_by_s = [sentence_atoms(x) for x in sb]
+    added_c = Counter((fam, key) for fam, key, _ in d["added"])
+    inserted = Counter()
+    swaps = 0
+    for i, j, ratio in pairs:
+        here = Counter((a.family, a.key) for a in new_by_s[j]) - Counter((a.family, a.key) for a in old_by_s[i])
+        inserted += here
+        if ratio < REARRANGED_MIN:
+            continue          # a rewritten sentence may legitimately reorder its numbers or negations
+        for fam, attr in (("number", "key"), ("negation", "target")):
+            xa = [getattr(a, attr) for a in old_by_s[i] if a.family == fam]
+            xb = [getattr(a, attr) for a in new_by_s[j] if a.family == fam]
+            swaps += int(len(xa) == len(xb) and xa != xb and
+                         (fam == "negation" or sorted(xa) == sorted(xb)))
+    inserted &= added_c
+    f["atoms_lost"] = len(d["removed"]) + swaps
+    f["atoms_inserted"] = sum(inserted.values())
+    f["atoms_detail"] = len(d["added"]) - f["atoms_inserted"]
+    ev["atoms_inserted"] = [(fam, key, t) for fam, key, t in d["added"] if inserted[(fam, key)] > 0]
+    ev["number_order_swapped"] = swaps     # numbers swapped or a negation moved
     # ... and of claim sentences only (a matched pair counts on both sides when either side is a claim sentence)
     keep_a = {i for i, c in enumerate(claim_a) if c} | {i for i, j, _ in pairs if claim_b[j]}
     keep_b = {j for j, c in enumerate(claim_b) if c} | {j for i, j, _ in pairs if claim_a[i]}
@@ -123,7 +157,9 @@ def compute(old_title: str, old_abstract: str, new_title: str, new_abstract: str
     title_gone = sorted(set(_stems(ta)) - set(_stems(tb)))
     f["title_dropped"] = len(title_gone)
     ev["title_words_dropped"] = title_gone
-    return {"features": f, "evidence": ev, "identical": ca == cb and ta == tb}
+    if same_abstract:     # the label question is about the abstract: an unchanged abstract has nothing to score
+        f = {k: 0.0 if k not in ("title_changed", "title_dropped") else v for k, v in f.items()}
+    return {"features": f, "evidence": ev, "identical": same_abstract and ta == tb, "same_abstract": same_abstract}
 
 
 # --------------------------------------------------------------------------
@@ -159,18 +195,20 @@ def score(old_title: str, old_abstract: str, new_title: str, new_abstract: str, 
     model = model or load_model()
     res = compute(old_title, old_abstract, new_title, new_abstract)
     feats, ev = res["features"], res["evidence"]
-    if res["identical"]:
+    if res["same_abstract"]:    # identical (cleaned) abstracts score 0, whatever the title did
         prob, contrib = 0.0, [(n, 0.0) for n in model["features"]]
     else:
         prob, contrib = raw_score(feats, model)
+    # the verdict compares exactly the numbers that are shown (4 decimals), so they can never disagree
+    shown, threshold = round(prob, 4), round(model["threshold"], 4)
     top = sorted((c for c in contrib if c[1] > 0), key=lambda c: (-c[1], c[0]))
     contributors = [{"feature": n, "resolution": FEATURES[n][0], "description": FEATURES[n][2],
                      "value": round(feats[n], 4), "contribution": round(c, 4), "evidence": _evidence(n, ev)}
                     for n, c in top]
     return {
-        "drift_score": round(prob, 4),
-        "headline_drift": (not res["identical"]) and prob >= model["threshold"],
-        "threshold": model["threshold"],
+        "drift_score": shown,
+        "headline_drift": (not res["same_abstract"]) and shown >= threshold,
+        "threshold": threshold,
         "features": {n: round(v, 4) for n, v in feats.items()},
         "top_contributors": contributors,
         "summary": summary(res, contributors),
@@ -198,6 +236,15 @@ def _evidence(name: str, ev: dict) -> "list[str]":
         rem = [a for a in ev["atoms_removed"] if fam in (None, a[0])]
         add = [a for a in ev["atoms_added"] if fam in (None, a[0])]
         return (["removed " + t for t in _atom_text(rem[:5])] + ["added " + t for t in _atom_text(add[:5])])
+    if name == "atoms_lost":
+        out = ["removed " + t for t in _atom_text(ev["atoms_removed"][:5])]
+        return out + (["numbers swapped round or a negation moved in a sentence"]
+                      if ev.get("number_order_swapped") else [])
+    if name == "atoms_inserted":
+        return ["added " + t for t in _atom_text(ev["atoms_inserted"][:5])]
+    if name == "atoms_detail":
+        ins = set(ev["atoms_inserted"])
+        return ["added " + t for t in _atom_text([a for a in ev["atoms_added"] if a not in ins][:5])]
     if name in ("atoms_removed", "claim_atoms_removed"):
         return ["removed " + t for t in _atom_text(ev["atoms_removed"][:5])]
     if name == "atoms_added":
@@ -213,13 +260,24 @@ def summary(res: dict, contributors: "list[dict]") -> str:
     """One plain-English line built from the features that pushed the score up the most (no LLM)."""
     if res["identical"]:
         return "No change: the abstract and title are the same once markup is removed."
+    if res["same_abstract"]:
+        return ("No change to the abstract once markup is removed; only the title changed"
+                + (f" (dropped: {', '.join(res['evidence']['title_words_dropped'][:3])})."
+                   if res["evidence"]["title_words_dropped"] else "."))
     f, ev = res["features"], res["evidence"]
     parts = []
     MIN_SHOWN = 0.1   # contributions below this (log-odds) are too small to mention
     for c in [c for c in contributors if c["feature"] != "abstract_changed" and c["contribution"] >= MIN_SHOWN][:3]:
         n = c["feature"]
-        if n in ("atoms_changed", "atoms_removed", "atoms_added", "number_lost", "scope_changed",
-                 "claim_atoms_changed", "claim_atoms_removed", "claim_number_lost"):
+        if n == "atoms_detail":
+            ins = set(ev["atoms_inserted"])
+            new = [f"{fam} '{t}'" for fam, _, t in ev["atoms_added"] if (fam, _, t) not in ins]
+            parts.append("new detail added (" + ", ".join(new[:2]) + ")")
+        elif n == "atoms_inserted":
+            parts.append("added to an existing sentence: " + ", ".join(f"{fam} '{t}'" for fam, _, t
+                                                                         in ev["atoms_inserted"][:2]))
+        elif n in ("atoms_changed", "atoms_removed", "atoms_added", "number_lost", "scope_changed",
+                   "claim_atoms_changed", "claim_atoms_removed", "claim_number_lost", "atoms_lost"):
             nums_r = [t for fam, _, t in ev["atoms_removed"] if fam == "number"]
             nums_a = [t for fam, _, t in ev["atoms_added"] if fam == "number"]
             if nums_r and nums_a:
@@ -228,9 +286,11 @@ def summary(res: dict, contributors: "list[dict]") -> str:
                 parts.append(f"number '{nums_r[0]}' removed")
             other_r = [f"{fam} '{t}'" for fam, _, t in ev["atoms_removed"] if fam != "number"]
             other_a = [f"{fam} '{t}'" for fam, _, t in ev["atoms_added"] if fam != "number"]
+            if ev.get("number_order_swapped"):
+                parts.append("numbers swapped round or a negation moved")
             if other_r:
                 parts.append("lost " + ", ".join(other_r[:2]))
-            if other_a:
+            if other_a and n != "atoms_lost":
                 parts.append("gained " + ", ".join(other_a[:2]))
         elif n in ("sent_removed", "sent_lost"):
             parts.append(f"{int(f[n])} abstract sentence{'s' if f[n] != 1 else ''} removed")

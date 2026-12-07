@@ -93,7 +93,7 @@ def _plural(n: int, one: str, many: str) -> str:
 def verdict(report: dict) -> str:
     """One line: the v0.3 verdict and its plain-English summary."""
     head = "Headline drift: YES" if report["headline_drift"] else "No headline drift"
-    return f"{head} (drift score {report['drift_score']:.2f}, threshold {report['threshold']:.2f}). " \
+    return f"{head} (drift score {report['drift_score']:.4f}, threshold {report['threshold']:.4f}). " \
            f"{report['what_changed']}"
 
 
