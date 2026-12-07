@@ -37,3 +37,11 @@ abstract number is a headline change). Fixers were barred from the eval/ folder.
 commit tagged `v0.1.0-eval`. E0 on that build (7 Dec 2026): headline_drift true on arXiv:2611.34924 v1->v3;
 HEADLINE_TERM_DROPPED 'finite closed form' and 'graviton pair creation' (high); watch terms Li_2 and "closed form"
 2 -> 0 -> 0 (body only 2 -> 0 -> 0). E0 PASSED.
+
+### A2 (7 Dec 2026, after the sample was drawn, before labelling or any tool run on it)
+Sample built by a separate agent that never ran or read the tool (log: eval/sample_log.md). Deviations from E1.1, all
+before labelling: the arXiv API was queried in 47 monthly windows to get past its result cap; the at-least-two-versions
+filter was applied before shuffling (pool order = API order); 184 negative-pool papers whose comments contained
+positive-word variants (e.g. "errors") were removed with a word-start regex. Pools: 13,245 positive, 9,510 negative;
+sample 40 + 40. Labellers see items in a separate shuffled order (seed 777) with no pool or comment information.
+Labeller models: Sonnet 5.5 (L1) and Haiku 5.5 (L2); tie-breaker Opus 5.5 (L3).
