@@ -258,7 +258,8 @@ class Fetcher:
             raise FetchError(f"no versions found in the cached listing for {aid.base}")
         return versions
 
-    def get_version(self, aid: ArxivId, info: VersionInfo) -> RawVersion:
+    def get_version(self, aid: ArxivId, info: VersionInfo, abstract_only: bool = False) -> RawVersion:
+        """abstract_only: fetch (or read from cache) only the abs page; the full text is never requested."""
         n, d = info.version, self._dir(aid, info.version)
         vid = f"{aid.base}v{n}"
 
@@ -272,6 +273,8 @@ class Fetcher:
             data = text.encode("utf-8")
             self._write(d / "abs.html", data)
         abs_html = data.decode("utf-8", errors="replace")
+        if abstract_only:
+            return RawVersion(info, abs_html, "abs-only", None)
 
         # 2. full text: cache first, then HTML, then PDF, else abs-only
         for name, route in (("full.html", "html"), ("full.pdf", "pdf")):

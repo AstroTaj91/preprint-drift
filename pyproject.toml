@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "preprint-drift"
-version = "0.2.0"
+version = "0.3.0"
 description = "Report what changed in the headline of an arXiv paper between versions."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,6 +20,9 @@ preprint-drift = "preprint_drift.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+preprint_drift = ["model_v03.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

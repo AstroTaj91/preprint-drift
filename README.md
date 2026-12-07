@@ -11,6 +11,11 @@ No LLM calls, no paid APIs. MIT licensed.
 first one. In arXiv:2611.34924 a closed-form "Li_2" graviton-pair amplitude was in the v1 abstract and body;
 v2 and v3 removed it. This tool flags that kind of change automatically.
 
+**The verdict (v0.3).** `headline_drift` answers one question: *was a substantive claim, result or number of
+the first abstract removed or changed in the latest one?* It is decided by a small, transparent score that reads
+the change at several resolutions at once (see "How the verdict works"). The flags explain what changed; they
+no longer decide the verdict.
+
 > A flag means *text changed*, not that anything was wrong. Revisions are normal. Read the authors' comments
 > field before drawing conclusions.
 
@@ -29,10 +34,14 @@ preprint-drift 2611.34924 --watch "Li_2,closed form"       # also count these te
 preprint-drift https://arxiv.org/abs/2611.34924v2 --json report.json --md report.md
 preprint-drift hep-th/9901001 --from 1 --to 3 --json -     # JSON on stdout, versions 1..3 only
 preprint-drift 2611.34924 --offline                        # cache only; fails cleanly if something is missing
+preprint-drift 2611.34924 --abstract-only                  # fetch only the abstract pages (same verdict)
 ```
 
 Options: `--watch TERM` (repeatable or comma-separated), `--json PATH`, `--md PATH` (`-` means stdout),
-`--from N`, `--to M`, `--cache-dir DIR`, `--no-cache`, `--offline`, `--quiet`.
+`--from N`, `--to M`, `--cache-dir DIR`, `--no-cache`, `--offline`, `--abstract-only`, `--quiet`.
+`--abstract-only` never requests full texts: the verdict, score and summary are identical to full mode (checked
+on all 200 development papers, `dev/abstract_only_check.md`); only the body-level flags (sections, equations,
+full-text term counts) are skipped.
 With neither `--json` nor `--md`, Markdown goes to stdout.
 
 **Exit codes:** `0` no headline drift, `1` headline drift found, `2` error (bad id, fetch failure, offline
@@ -58,7 +67,46 @@ cache miss), `3` only one version exists (nothing to compare; a report is still 
 * Accepts ids, URLs and scheme-less URLs (`arxiv.org/abs/2611.34924v2`). If the report cannot be written the
   exit code is 2.
 
-## Flags
+## How the verdict works (v0.3, multi-resolution)
+
+A one-word edit can change a claim ("two examples" -> "an example", "4.2" -> "4.3", "for every graph" -> "for
+every planar graph") while a full rewrite can leave every claim standing. So v0.3 looks at the change from the
+first to the latest abstract (and title) at five resolutions, all on **cleaned** text:
+
+* **Cleaning first.** LaTeX commands and macro fragments, `$` signs, braces, URLs (and arXiv's "this http URL"),
+  DOIs, arXiv ids, e-mails and HTML tags are removed or unwrapped (`\emph{X}` -> X, `\frac{1}{2}` -> 1/2, Greek
+  letters -> their names); quotes, dashes, accents, case, "percent", thousands separators and British spellings
+  are unified. A change that only touches markup scores exactly 0. (All seven v0.2 false alarms on its
+  validation sample came from such tokens.)
+* **R1 character:** did the cleaned abstract change at all, and what share of its characters changed.
+* **R2 word:** share of content words (stop words removed, lightly stemmed) removed or added.
+* **R3 sentence:** older sentences with no match whose content words are also gone ("lost"); unmatched and
+  added sentences and changed claim sentences are computed too.
+* **R4 claim atoms:** the small words and numbers that carry a claim: numbers (digits and number words),
+  quantifiers and strength words, hedges, negations, comparatives and superlatives, claim-verb strength
+  (prove/show vs suggest/indicate) and scope phrases ("only", "for every planar graph", "in the dilute limit",
+  "with ...", "under ...", "that/which ..." after a noun). The feature counts atoms removed, added or changed.
+  The documented lists are in `src/preprint_drift/atoms.py`.
+* **R5 title:** title changed; title words dropped.
+
+The score is one logistic regression on six of these features (standardised; at most 10 allowed), fitted on 200
+labelled development papers:
+
+`drift_score = logistic(0.547 + 0.620 z(abstract_changed) + 0.145 z(char_change) - 0.105 z(word_change)
++ 0.630 z(log(1+sent_lost)) + 1.000 z(log(1+atoms_changed)) + 0.326 z(title_changed))`
+
+where z(.) subtracts the development mean and divides by the standard deviation (both stored, with the
+coefficients and threshold, in `src/preprint_drift/model_v03.json`). `headline_drift = drift_score >= 0.395`.
+Identical cleaned abstracts and titles always give 0. In plain words: a changed abstract with a changed claim
+atom, a lost sentence or a changed title is drift; a small edit that touches none of them is not.
+
+The report lists the features that pushed the score up the most (`top_contributors`, each with its evidence,
+for example `removed number: 4.2`, `added number: 4.3`) and a one-line `what_changed` summary built from them
+without any language model ("What changed: number '4.2' became '4.3'.").
+
+## Flags (explanations)
+
+The flags below are kept from v0.1/v0.2. They explain what changed; since v0.3 they never change the verdict.
 
 | Code | Severity | Meaning |
 |---|---|---|
@@ -110,28 +158,43 @@ plus first to latest.
 
 Validated by [`schema/report.schema.json`](schema/report.schema.json). Top level: `tool`, `generated_at`,
 `arxiv_id`, `versions` (title, abstract, comments, date, size, route, `n_headings`, `n_equations`,
-`ai_disclosure`; never the full text), `pairs` (`{from, to, flags}`), `first_to_latest`, `headline_drift`
-(any high flag in `first_to_latest`), `drift_score` (0 to 100: high 10, medium 4, low 1, info 0, summed over
-`first_to_latest` and capped), `watch_terms` (term to a count per version), `notes`, `disclaimer`.
+`ai_disclosure`; never the full text), `pairs` (`{from, to, flags}`), `first_to_latest`, **`headline_drift`**
+(v0.3 verdict), **`drift_score`** (0 to 1), `threshold`, **`what_changed`** (one line), `top_contributors`
+(`{feature, resolution, description, value, contribution, evidence}`, largest first), `score_features` (every
+v0.3 feature value), `abstract_only`, `flag_score` (the old 0 to 100 weighted flag sum: high 10, medium 4, low 1;
+informative only), `watch_terms`, `watch_terms_body_only`, `notes`, `disclaimer`.
 Each flag is `{code, severity, from_version, to_version, detail, evidence}`; `detail.summary` is always present,
 `evidence` is a list of quoted strings. See [AGENTS.md](AGENTS.md) for how an agent should read it.
 
-## Measured accuracy (pre-registered test, v0.1.0)
+## Measured accuracy
 
-On 80 multi-version arXiv preprints with blind labels (PROTOCOL.md, eval/), the headline verdict caught
-**15 of 21** papers with a substantive abstract change (recall 0.71, Wilson 95% 0.50 to 0.86) and raised
-**3 false alarms in 59** papers without one (0.05, 0.02 to 0.14). The registered pass marks were recall at least
-0.80 and false alarms at most 0.20, so **the accuracy claim failed on recall**. All six misses were narrowings of
-scope that the tool flags only at medium severity; read medium flags before concluding "no drift".
+**Read this section carefully: in-sample, cross-validated and validation numbers are different things.**
 
-v0.2 adds the scope, alternative and weakening flags for those cases. Its numbers on the same 80 papers are in
-`dev/dev_results.md` (run `python dev/score_dev.py`); they are **in-sample development results, not a
-validation**, because the v0.2 rules were built on those papers. The v0.2 accuracy claim is decided by a
-separate pre-registered test on a fresh sample.
+* **v0.1.0, pre-registered test (validation).** 80 papers, blind labels: recall 15/21 = 0.71, false alarms
+  3/59 = 0.05. The registered pass marks were recall >= 0.80 and false alarms <= 0.20: **failed on recall**.
+* **v0.2.0, pre-registered test (validation).** 120 fresh papers: recall 26/33 = 0.79, false alarms 7/87 = 0.08:
+  **failed on recall** (by one paper). A one-line baseline, "whole-abstract similarity ratio < 0.95", did better
+  (29/33, 6/87).
+* **v0.3.0, development only (NOT a validation).** v0.3 was built and fitted on those same 200 papers (both
+  earlier tests are spent). Out-of-fold (5-fold cross-validation, each paper scored by a model that did not see
+  it, threshold chosen inside each training part): recall **49/54 = 0.91** (Wilson 95% 0.80 to 0.96), false
+  alarms **13/146 = 0.09** (0.05 to 0.15). On the same 200 papers the ratio baseline gets 45/54 and 13/146, and
+  v0.2 gets 44/54 and 8/146. These numbers are still optimistic: the feature set, the word lists and several
+  rules were chosen while looking at these papers (listed in `dev/dev_results_v03.md`). In-sample (final model
+  on all 200): 49/54 and 13/146.
+* **v0.3.0 validation:** decided only by the pre-registered test on a fresh sample (PROTOCOL.md A5), run in
+  `--abstract-only` mode. Until that result is published, treat v0.3 as unvalidated.
+
+Older development tables: `dev/dev_results.md` (v0.2, `python dev/score_dev.py`). v0.3: `dev/dev_results_v03.md`
+and `dev/features_v03.csv` (`python dev/fit_v03.py`).
 
 ## Limits
 
 * Text comparison only. It cannot tell a correction from a retraction, and it does not read figures.
+* The v0.3 score is fitted on 200 papers labelled by language models against one question; its weights carry
+  that sample's habits (for example, most changed abstracts in it also had a claim change). A meaning change with
+  no atom, lost sentence or title change (a reworded result: "lies to the future" -> "lies outside") is missed,
+  and a heavy rewrite that moves scope phrases and adds numbers can be a false alarm.
 * Equations come from LaTeXML `alttext`, so they exist only on the HTML route. Versions without an HTML
   rendering (often older papers) use the PDF: no equations, headings are a heuristic, and math such as
   `Li_2` is usually extracted as `Li2`, so watch terms may miss it. When two versions used different routes,
@@ -147,6 +210,8 @@ separate pre-registered test on a fresh sample.
 ```bash
 pip install -e ".[test]"
 python -m pytest -q                              # offline suite, no network, synthetic fixtures only
+python dev/fit_v03.py                            # refit the v0.3 scorer on the 200 development papers (local caches)
+python dev/check_abstract_only.py                # --abstract-only vs full mode on the same papers
 python -m pytest -q -m network tests/test_live.py   # one live check of arXiv:2611.34924 (about 30 s)
 ```
 

@@ -228,4 +228,6 @@ def test_end_to_end_report_json_matches_flags(run_cli, web3):   # passes: verdic
     code, out, _ = run_cli(["2601.00001", "--json", "-", "--quiet", "--watch", "Li_2"], web3)
     rep = json.loads(out)
     assert code == (1 if rep["headline_drift"] else 0)
-    assert rep["headline_drift"] == any(f["severity"] == "high" for f in rep["first_to_latest"]["flags"])
+    # v0.3: the verdict is the fitted score, not "any high flag" (SPEC v0.3); the consistency check is now
+    # verdict <-> score/threshold
+    assert rep["headline_drift"] == (rep["drift_score"] >= rep["threshold"])

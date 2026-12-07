@@ -110,4 +110,4 @@ def test_help_and_version(capsys):
     from preprint_drift.cli import main
     with pytest.raises(SystemExit) as e:
         main(["--version"])
-    assert e.value.code == 0 and "0.2.0" in capsys.readouterr().out   # v0.2: version bumped (was "0.1.0")
+    assert e.value.code == 0 and "0.3.0" in capsys.readouterr().out   # v0.3: version bumped (was "0.2.0")

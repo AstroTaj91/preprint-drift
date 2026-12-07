@@ -561,11 +561,12 @@ def compare(old: VersionRecord, new: VersionRecord, watch=()) -> "list[Flag]":
     return flags
 
 
-def version_flags(records: "list[VersionRecord]") -> "list[Flag]":
-    """Flags about single versions: missing full text, and AI disclosure (once per report)."""
+def version_flags(records: "list[VersionRecord]", abstract_only: bool = False) -> "list[Flag]":
+    """Flags about single versions: missing full text (not in --abstract-only mode, where it is a choice), and
+    AI disclosure (once per report)."""
     out = []
     for r in records:
-        if r.route == "abs-only":
+        if r.route == "abs-only" and not abstract_only:
             out.append(Flag("FULLTEXT_UNAVAILABLE", INFO, r.version, r.version,
                             {"summary": f"v{r.version}: no full text could be read; abstract page only"}))
     with_ai = [r for r in records if r.ai_disclosure]

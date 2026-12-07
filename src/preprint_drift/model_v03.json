@@ -1,0 +1,50 @@
+{
+  "version": "0.3.0",
+  "features": [
+    "abstract_changed",
+    "char_change",
+    "word_change",
+    "sent_lost",
+    "atoms_changed",
+    "title_changed"
+  ],
+  "transforms": [
+    "none",
+    "none",
+    "none",
+    "log1p",
+    "log1p",
+    "none"
+  ],
+  "mean": [
+    0.926316,
+    0.193345,
+    0.170876,
+    0.197012,
+    0.97184,
+    0.284211
+  ],
+  "std": [
+    0.261256,
+    0.241099,
+    0.202399,
+    0.445953,
+    0.978241,
+    0.451038
+  ],
+  "coef": [
+    0.622249,
+    0.143752,
+    -0.109067,
+    0.638986,
+    0.984878,
+    0.328029
+  ],
+  "intercept": 0.542983,
+  "threshold": 0.394875,
+  "l2_lambda": 3.0,
+  "max_false_alarm_cv": 0.12,
+  "cv_seed": 20261207,
+  "fitted_on": "200 development papers (E1 80 + v0.2 validation 120); identical cleaned abstract+title pairs excluded from the fit (score 0 by rule)",
+  "fitting_script": "dev/fit_v03.py"
+}

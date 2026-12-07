@@ -47,9 +47,12 @@ def test_watch_terms_counts_per_version(report):
 
 
 def test_drift_score_is_weighted_first_to_latest_and_capped(report):
+    # v0.3: the weighted flag sum moved from `drift_score` to `flag_score`; drift_score is now the fitted
+    # 0-1 score (SPEC v0.3). The flag-sum checks are unchanged, on the new field.
     weights = {"high": 10, "medium": 4, "low": 1, "info": 0}
     expect = sum(weights[f["severity"]] for f in report["first_to_latest"]["flags"])
-    assert report["drift_score"] == min(100, expect) and 0 < report["drift_score"] <= 100
+    assert report["flag_score"] == min(100, expect) and 0 < report["flag_score"] <= 100
+    assert 0 < report["drift_score"] <= 1
     # pile on many flags: score must stay capped at 100
     many = [dict(f) for f in report["first_to_latest"]["flags"] if f["severity"] == "high"] * 20
     from preprint_drift import report as rp
@@ -61,7 +64,9 @@ def test_no_drift_report_for_identical_versions(records3):
     twin = dataclasses.replace(records3[1], version=3)
     rep = build_report("2601.00001", [records3[1], twin])
     validate(rep)
-    assert rep["headline_drift"] is False and verdict(rep) == "No headline drift"
+    # v0.3: the verdict line now carries the score and the one-line summary after "No headline drift"
+    assert rep["headline_drift"] is False and verdict(rep).startswith("No headline drift")
+    assert rep["drift_score"] == 0
     assert "No headline drift" in render_markdown(rep)
 
 
@@ -82,8 +87,11 @@ def test_markdown_structure(report):
     md = render_markdown(report)
     lines = md.splitlines()
     assert lines[0].startswith("# preprint-drift: arXiv:2601.00001")
-    assert "**Headline drift: YES — 1 abstract sentence removed, 3 headline terms dropped, " in md
-    assert "2 watch terms vanished**" in md
+    # v0.3: the verdict line is the fitted score plus "What changed"; the v0.2 high-flag list is kept as an
+    # explanation line below it (same wording, it no longer decides the verdict)
+    assert "**Headline drift: YES (drift score " in md and "What changed:" in md
+    assert "1 abstract sentence removed, 3 headline terms dropped, " in md
+    assert "2 watch terms vanished" in md
     assert "| Version | Date | Route | Title changed? |" in md
     assert "| v3 | 2026-11-16 | html | yes |" in md and "| v2 | 2026-11-09 | html | no |" in md
     assert md.index("## Flags v1 -> v2") < md.index("## Flags v2 -> v3") < md.index("## Flags first -> latest")

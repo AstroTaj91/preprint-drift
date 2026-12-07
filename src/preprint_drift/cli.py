@@ -32,6 +32,8 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--cache-dir", metavar="DIR", help="cache directory (default ~/.cache/preprint-drift)")
     p.add_argument("--no-cache", action="store_true", help="do not read or write the cache")
     p.add_argument("--offline", action="store_true", help="use only the cache; fail if something is missing")
+    p.add_argument("--abstract-only", action="store_true",
+                   help="fetch only the abstract pages (no full text); same verdict and score, fewer flags")
     p.add_argument("--quiet", action="store_true", help="no progress messages on stderr")
     p.add_argument("--version", action="version", version=f"preprint-drift {__version__}")
     return p
@@ -72,15 +74,16 @@ def main(argv=None, *, http_get=None, sleep=None, clock=None) -> int:
 
         records, notes = [], []
         for info in chosen:
-            raw = fetcher.get_version(aid, info)
+            raw = fetcher.get_version(aid, info, abstract_only=args.abstract_only)
             rec = build_record(raw)
             if raw.route == "pdf" and rec.route == "abs-only":
                 fetcher.events.append(f"v{info.version}: the PDF could not be parsed; abstract page only")
-            notes.append(f"v{info.version}: full text via {rec.route}")
+            notes.append(f"v{info.version}: " + ("abstract page only (--abstract-only)" if args.abstract_only
+                                                  else f"full text via {rec.route}"))
             records.append(rec)
         notes += fetcher.events
         notes.append(f"cache hits: {fetcher.cache_hits}; network requests: {fetcher.requests}")
-        report = build_report(aid.base, records, watch, notes)
+        report = build_report(aid.base, records, watch, notes, abstract_only=args.abstract_only)
     except (ValueError, FetchError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_ERROR

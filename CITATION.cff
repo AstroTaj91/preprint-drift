@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use preprint-drift, please cite it as below."
 title: "preprint-drift: flags headline claims that change between preprint versions"
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-07
 license: MIT
 repository-code: "https://github.com/AstroTaj91/preprint-drift"

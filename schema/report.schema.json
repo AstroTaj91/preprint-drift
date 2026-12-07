@@ -4,7 +4,8 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["tool", "generated_at", "arxiv_id", "versions", "pairs", "first_to_latest",
-               "headline_drift", "drift_score", "watch_terms", "notes", "disclaimer"],
+               "headline_drift", "drift_score", "threshold", "what_changed", "top_contributors",
+               "score_features", "abstract_only", "flag_score", "watch_terms", "notes", "disclaimer"],
   "properties": {
     "tool": {
       "type": "object",
@@ -21,8 +22,34 @@
     "versions": {"type": "array", "items": {"$ref": "#/$defs/version"}},
     "pairs": {"type": "array", "items": {"$ref": "#/$defs/flagset"}},
     "first_to_latest": {"$ref": "#/$defs/flagset"},
-    "headline_drift": {"type": "boolean", "description": "True if any high-severity flag is in first_to_latest"},
-    "drift_score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "headline_drift": {"type": "boolean",
+                       "description": "v0.3 verdict: drift_score >= threshold (first -> latest; titles and abstracts only)"},
+    "drift_score": {"type": "number", "minimum": 0, "maximum": 1,
+                    "description": "v0.3 multi-resolution score: fitted logistic model (src/preprint_drift/model_v03.json); 0 for identical cleaned abstracts and titles"},
+    "threshold": {"type": "number", "minimum": 0, "maximum": 1, "description": "headline_drift cut-off"},
+    "what_changed": {"type": "string", "description": "one-line plain-English summary built from top_contributors (no LLM)"},
+    "top_contributors": {
+      "type": "array",
+      "description": "features that pushed drift_score up, largest first",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["feature", "resolution", "description", "value", "contribution", "evidence"],
+        "properties": {
+          "feature": {"type": "string"},
+          "resolution": {"enum": ["R1", "R2", "R3", "R4", "R5"]},
+          "description": {"type": "string"},
+          "value": {"type": "number"},
+          "contribution": {"type": "number", "description": "coef * (T(value) - T(0)) / std, on the log-odds scale"},
+          "evidence": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "score_features": {"type": "object", "additionalProperties": {"type": "number"},
+                       "description": "every v0.3 feature value (raw, before transform), used or not by the model"},
+    "abstract_only": {"type": "boolean", "description": "true when run with --abstract-only (no full text fetched)"},
+    "flag_score": {"type": "integer", "minimum": 0, "maximum": 100,
+                   "description": "v0.1/v0.2 weighted flag sum (high 10, medium 4, low 1); informative only"},
     "watch_terms": {
       "type": "object",
       "description": "term -> occurrence count per version, in the order of `versions`",
