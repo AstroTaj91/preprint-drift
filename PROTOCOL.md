@@ -196,3 +196,21 @@ recall >= 0.80 and false-alarm <= 0.20 for substantive first-to-latest abstract 
 - **Plain reading:** v0.3 meets the pre-registered bar on a fresh sample and beats both ratio baselines on both rates,
   but the bar itself is weak on samples where most abstracts never change; the informative comparison is precision
   among changed abstracts, where v0.3 is far better than "any change" and modestly better than the ratio baseline.
+
+### v0.3 trace audit and flags (7 Dec 2026, after the result)
+- **Trace audit (fresh Fable 5.2): REPORT WITH FLAGS.** PASSED reproduces exactly; all 360 reports reproduce offline with
+  zero differences; the sample redraws exactly from the seed with no overlap with the 200 development papers. Report:
+  eval/v03_validation/results/trace_audit_fable.md.
+- **Slips:** the run started 52 s before the scoring-script commit (scoring script unchanged since); run_v03.sh was edited
+  between restarts (log line `>` to `>>`, logging only) and the resumed copy is saved as run_v03_as_resumed.sh.
+- **Not checkable:** the final refit (07:24:49 UTC) and the cleaner fix (07:34:52 UTC) happened after the labels were
+  committed (07:16:58 UTC); the builder was instructed never to read the validation folder, and no trace of validation ids
+  or text exists in builder commits, but the isolation rests on instruction.
+- **What the pass means:** the false-alarm bar is nearly free on this sample (230 of 360 abstracts identical). Among the
+  130 changed abstracts: v0.3 false alarms 20/54 vs raw ratio baseline 25/54 and any-change 54/54; precision 0.77 vs
+  0.72 vs 0.58; AUC 0.838 vs 0.787. v0.3 vs the raw baseline is not significant (McNemar p = 0.61 on positives, 0.36 on
+  negatives). The scorer acts as an OR rule: on all 360 papers the verdict equals "any sentence lost or any claim atom
+  lost or inserted"; all 9 misses have every feature zero (score 0.3722), so they are blind spots, not threshold misses.
+  The raw and cleaned baselines differ only through difflib's autojunk setting.
+- **Not run:** the frozen v0.2.0 comparison (A5.5, "if time allows"); it needs full-text fetches for 360 papers.
+- Labels are LLM-only; no human relabel yet.
