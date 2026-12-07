@@ -98,6 +98,14 @@ Validated by [`schema/report.schema.json`](schema/report.schema.json). Top level
 Each flag is `{code, severity, from_version, to_version, detail, evidence}`; `detail.summary` is always present,
 `evidence` is a list of quoted strings. See [AGENTS.md](AGENTS.md) for how an agent should read it.
 
+## Measured accuracy (pre-registered test, v0.1.0)
+
+On 80 multi-version arXiv preprints with blind labels (PROTOCOL.md, eval/), the headline verdict caught
+**15 of 21** papers with a substantive abstract change (recall 0.71, Wilson 95% 0.50 to 0.86) and raised
+**3 false alarms in 59** papers without one (0.05, 0.02 to 0.14). The registered pass marks were recall at least
+0.80 and false alarms at most 0.20, so **the accuracy claim failed on recall**. All six misses were narrowings of
+scope that the tool flags only at medium severity; read medium flags before concluding "no drift".
+
 ## Limits
 
 * Text comparison only. It cannot tell a correction from a retraction, and it does not read figures.
@@ -126,6 +134,10 @@ licence does not allow redistribution.
 
 This tool was written with the help of Claude (Anthropic), working from a specification by the author. The
 author is responsible for the code and its use.
+
+## Citation
+
+See CITATION.cff. Paper: "Preprint Drift: tracking how headline claims change between preprint versions" (Sarin 2026, Zenodo).
 
 ## Licence
 
