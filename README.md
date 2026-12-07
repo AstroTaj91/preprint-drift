@@ -137,7 +137,7 @@ author is responsible for the code and its use.
 
 ## Citation
 
-See CITATION.cff. Paper: "Preprint Drift: tracking how headline claims change between preprint versions" (Sarin 2026, Zenodo).
+See CITATION.cff. Paper: Sarin, T. (2026). "Preprint Drift: tracking how headline claims change between preprint versions." Zenodo preprint, doi:10.5281/zenodo.24911958. Software: doi:10.5281/zenodo.24911941 (v0.1.0; all versions doi:10.5281/zenodo.24911940).
 
 ## Licence
 
