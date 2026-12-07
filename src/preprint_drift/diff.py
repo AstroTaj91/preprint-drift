@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass, field
 from difflib import SequenceMatcher
 
 from . import claims
-from .extract import _THOUSANDS, VersionRecord, count_term, norm_text, stem
+from .extract import _THOUSANDS, VersionRecord, count_term, latex_dashes, norm_text, stem
 
 HIGH, MEDIUM, LOW, INFO = "high", "medium", "low", "info"
 
@@ -83,7 +83,7 @@ STOP = frozenset(_STOP.split())
 
 # v0.2: single words that are general academic verbs or adjectives in any field. They stay key terms (so a
 # multi-word phrase such as "minimum latency" is unchanged), but a single one of them alone never makes a HIGH
-# HEADLINE_TERM_DROPPED. The spec named construct, employing, applicable, evaluate, distinct and minimum (seen
+# HEADLINE_TERM_DROPPED. The spec named construct, employ(ing), applicable, evaluate, distinct and minimum (seen
 # as development false alarms); the rest are the same kind of word, added so the rule is not tied to those six.
 _GENERIC_SINGLE = """
 construct constructs constructed employ employs employed utilize utilizes utilized utilise exploit exploits
@@ -150,6 +150,7 @@ def _words(text: str) -> "list[str]":
 
 _MATH_NUM = re.compile(r"(?<![\w.\\])-?\d+(?:\.\d+)?")
 _SUBSCRIPT = re.compile(r"_(?:\{[^{}]*\}|\\?[a-z0-9])")
+_LATEX_CMD = re.compile(r"\\[a-z]+")    # \approx, \geq, \sim: a number right after one is still a number
 
 
 def canon_num(num: str) -> str:
@@ -164,7 +165,8 @@ def _numbers(sentence: str) -> "list[str]":
     n = norm_text(drop_asymptotic(sentence))
     out = [canon_num(m.group(1)) for m in _NUM_UNIT.finditer(_MATH.sub(" ", n))]
     for m in _MATH.finditer(n):
-        out += [canon_num(x.group(0)) for x in _MATH_NUM.finditer(_SUBSCRIPT.sub("", m.group(0)))]
+        math = _LATEX_CMD.sub(" ", _SUBSCRIPT.sub("", m.group(0)))   # "r\approx0.5" -> "r 0.5"
+        out += [canon_num(x.group(0)) for x in _MATH_NUM.finditer(math)]
     return out
 
 
@@ -235,7 +237,7 @@ def key_terms(abstract: str) -> "list[Term]":
             add(tok, "math", key)
 
     # numbers keep the author's case in the label; asymptotic notation such as O(1) is not a number
-    shown = _MATH.sub(" | ", _ASYM.sub(" | ", _THOUSANDS.sub("", abstract)))
+    shown = _MATH.sub(" | ", _ASYM.sub(" | ", latex_dashes(_THOUSANDS.sub("", abstract))))
     for m in _NUM_UNIT.finditer(shown):                        # (c)
         num, unit = m.group(1), m.group(2)
         label = num if (not unit or unit.lower() in STOP) else f"{num} {unit}"
@@ -271,9 +273,45 @@ def term_present(t: Term, text: str, tokens: "list[str] | None" = None, abstract
     stems = [stem(w) for w in t.text.split()]
     if _near(toks, stems):
         return True
+    if abstract and _respelled(t.text.split(), toks):
+        return True
     # In an abstract a 2-3 word phrase also counts as kept when at least half of its words survive
     # ("turbulence spectra come" -> "turbulence spectra"): the topic is still there, a verb changed.
     return abstract and len(stems) > 1 and sum(w in set(toks) for w in stems) / len(stems) >= 0.5
+
+
+def _one_edit(a: str, b: str) -> bool:
+    """One substitution, insertion, deletion or swap of neighbouring letters (a spelling fix)."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diff = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1
+                                  and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    short, long_ = sorted((a, b), key=len)
+    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
+
+
+def _respelled(words: "list[str]", toks: "list[str]") -> bool:
+    """Is the phrase still in the (stemmed) abstract tokens after a spelling or hyphenation fix? Words written
+    apart may be joined ("non linear" -> "nonlinear"), and a word of 6+ letters may differ by one edit
+    ("recieves" -> "receives"); a fix of that size is not a change of content."""
+    have = set(toks)
+    for i in range(len(words) - 1):              # joined spelling of two neighbouring words
+        joined = words[:i] + [words[i] + words[i + 1]] + words[i + 2:]
+        if _near(toks, [stem(w) for w in joined]):
+            return True
+    fixed = []
+    for w in words:
+        sw = stem(w)
+        if sw in have:
+            fixed.append(sw)
+            continue
+        alt = [u for u in have if len(w) >= 6 and _one_edit(sw, u)] if len(w) >= 6 else []
+        if not alt:
+            return False
+        fixed.append(sorted(alt)[0])
+    return _near(toks, fixed)
 
 
 def _dropped_terms(old_abs: str, new_abs: str) -> "list[Term]":
@@ -429,7 +467,7 @@ def compare(old: VersionRecord, new: VersionRecord, watch=()) -> "list[Flag]":
             flag("ABSTRACT_SENTENCE_ADDED", LOW, "abstract sentence is new", [t],
                  best_match_ratio=round(ratio, 2))
 
-    # consistent renames ("integration" -> "composition" in every matched sentence): low, not a dropped term
+    # consistent renames ("buffer" -> "queue" in every matched sentence): low, not a dropped term
     paired_text = [(old_s[i], new_s[j]) for i, j, _ in pairs]
     renamed = claims.renames(paired_text, old.abstract, new.abstract)
 

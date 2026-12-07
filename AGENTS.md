@@ -36,7 +36,8 @@ Exit 1 is a normal result, not a failure.
    * `evidence` is a list of quoted strings: the removed sentence, old and new title, the new comments, etc.
    * v0.2 sentence flags (`ABSTRACT_SCOPE_NARROWED`, `ABSTRACT_ALTERNATIVE_DROPPED`, `ABSTRACT_CLAIM_WEAKENED`)
      have `evidence` = [older sentence, newer sentence] and `detail.claim_sentence` (true makes them high),
-     `detail.loose_pair` (true caps them at medium), plus `inserted`, `dropped`, or `removed_words` and
+     `detail.loose_pair` (true caps them at medium), `detail.strong_evidence` for scope (false: only a "with"
+     phrase or a modifier in a definite noun phrase, always medium), plus `inserted`, `dropped`, or `removed_words` and
      `hedges_added`. Quote the inserted or dropped words when you report them.
    * `TERM_RENAMED` (low) has `term` and `renamed` (old word -> new word): a consistent rename, not a loss.
    * `ABSTRACT_NEGATION_CHANGED` has `polarity_flip`; only a flip is high.

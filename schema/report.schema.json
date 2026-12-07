@@ -89,7 +89,7 @@
         "to_version": {"type": "integer", "minimum": 1},
         "detail": {
           "type": "object",
-          "description": "Always has a human-readable `summary`; other keys depend on `code` (v0.2 sentence flags: `claim_sentence`, `loose_pair`, and `inserted` / `dropped` / `removed_words` + `hedges_added`; TERM_RENAMED: `term`, `renamed`; ABSTRACT_NEGATION_CHANGED: `polarity_flip`).",
+          "description": "Always has a human-readable `summary`; other keys depend on `code` (v0.2 sentence flags: `claim_sentence`, `loose_pair`, `strong_evidence` (scope only), and `inserted` / `dropped` / `removed_words` + `hedges_added`; TERM_RENAMED: `term`, `renamed`; ABSTRACT_NEGATION_CHANGED: `polarity_flip`).",
           "required": ["summary"],
           "properties": {"summary": {"type": "string"}}
         },

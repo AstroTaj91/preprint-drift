@@ -70,10 +70,18 @@ def test_scope_restricting_word_added():
 
 
 def test_scope_restrictive_with_phrase_added():
+    # fix round 1 (audit item b): a "with" phrase may only name a method, so it is reported at MEDIUM
     f = one("We find that the toy entropy equals twice the area term in flat space.",
             "We find that the toy entropy equals twice the area term with a rigid boundary wall in flat space.",
             "ABSTRACT_SCOPE_NARROWED")
-    assert f.severity == HIGH and any(x.startswith("with") for x in f.detail["inserted"])
+    assert f.severity == MEDIUM and any(x.startswith("with") for x in f.detail["inserted"])
+
+
+def test_scope_restrictive_when_clause_added_is_high():
+    f = one("We find that the toy film superconducts down to 4 nm.",
+            "We find that the toy film superconducts down to 4 nm when the substrate is strained.",
+            "ABSTRACT_SCOPE_NARROWED")
+    assert f.severity == HIGH
 
 
 def test_scope_assumption_added_in_non_claim_sentence_is_medium():
@@ -217,14 +225,14 @@ def test_single_technical_noun_and_multiword_terms_stay_high():
 
 
 def test_consistent_rename_is_term_renamed_not_high():
-    old = ("Toy services exchange state through a broker. We present a state centric broker. "
-           "Brokers keep state across calls.")
-    new = ("Toy services exchange data through a broker. We present a data centric broker. "
-           "Brokers keep data across calls.")
+    old = ("Toy routers hold packets in a buffer. We present a buffer aware router. "
+           "Routers drain the buffer at a fixed rate.")
+    new = ("Toy routers hold packets in a queue. We present a queue aware router. "
+           "Routers drain the queue at a fixed rate.")
     fl = flags(old, new)
     assert not [f for f in fl if f.severity == HIGH]
     ren = [f for f in fl if f.code == "TERM_RENAMED"]
-    assert ren and ren[0].severity == LOW and ren[0].detail["renamed"] == {"state": "data"}
+    assert ren and ren[0].severity == LOW and ren[0].detail["renamed"] == {"buffer": "queue"}
 
 
 def test_single_replacement_is_not_a_rename():

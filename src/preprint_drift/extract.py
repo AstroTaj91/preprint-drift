@@ -179,6 +179,11 @@ _WORD = re.compile(r"[a-z]+")
 _PERCENT = re.compile(r"\s*\b(?:per\s*cent|percent)\b|\s+%", re.IGNORECASE)
 
 
+def latex_dashes(s: str) -> str:
+    """LaTeX '---' and '--' in prose are an em dash and an en dash."""
+    return (s or "").replace("---", "\u2014").replace("--", "\u2013")
+
+
 @lru_cache(maxsize=256)
 def norm_text(s: str) -> str:
     """The one normalisation used for every comparison (sentences, terms, watch terms, numbers).
@@ -196,6 +201,7 @@ def norm_text(s: str) -> str:
     s = _SCRIPT_BRACES.sub(r"\1\2", s)                   # _{2} -> _2
 
     def prose(seg: str) -> str:
+        seg = latex_dashes(seg)                                               # "3--5%" is the range 3-5%
         seg = re.sub(r"(?<![\w.])[" + _DASHES + r"](?=\d)", "-", seg)          # en dash / minus before a number
         seg = re.sub("[" + _DASHES[:-1] + "]", " ", seg)                      # dashes -> space
         seg = _PERCENT.sub("%", seg)                                          # per cent / percent -> %

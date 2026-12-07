@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from preprint_drift import __version__  # noqa: E402
+from preprint_drift import __version__, claims  # noqa: E402
 from preprint_drift.cli import main  # noqa: E402
 
 DRIFT = "/home/claude/drift"
@@ -97,7 +97,14 @@ def main_dev(argv=None) -> int:
         new = run_v02(aid, lat, args.cache_dir)
         net += sum(int(n.split("network requests: ")[1]) for n in new["notes"] if "network requests: " in n)
         rows.append({"id": aid, "label": labels[aid], "v01": old["headline_drift"], "v02": new["headline_drift"],
-                     "v01_high": high_codes(old), "v02_high": high_codes(new), "new": new})
+                     "v01_high": high_codes(old), "v02_high": high_codes(new), "new": new, "lat": lat})
+    # the same run without the POST-REVIEW list entries (added after the development misses were reviewed)
+    claims.configure(post_review=False)
+    try:
+        for r in rows:
+            r["v02_base"] = run_v02(r["id"], r["lat"], args.cache_dir)["headline_drift"]
+    finally:
+        claims.configure(post_review=True)
 
     out = ["# IN-SAMPLE DEVELOPMENT RESULTS - not a validation", "",
            f"preprint-drift {__version__}. These 80 papers (E1) are the development set the v0.2 rules were built "
@@ -109,11 +116,18 @@ def main_dev(argv=None) -> int:
            "## Confusion tables", "",
            "| Version | TP | FN | FP | TN | Recall (Wilson 95%) | False-alarm rate (Wilson 95%) |",
            "|---|---|---|---|---|---|---|"]
-    for name, key in (("v0.1", "v01"), ("v0.2", "v02")):
+    for name, key in (("v0.1", "v01"), ("v0.2 without post-review entries", "v02_base"),
+                      ("v0.2 as shipped (with post-review entries)", "v02")):
         tp, fn, fp, tn, rec, (rl, rh), fa, (fl, fh) = table(rows, key)
         out.append(f"| {name} | {tp} | {fn} | {fp} | {tn} | {tp}/{tp + fn} = {rec:.2f} ({rl:.2f} to {rh:.2f}) "
                    f"| {fp}/{fp + tn} = {fa:.2f} ({fl:.2f} to {fh:.2f}) |")
-    out += ["", "Targets for the later held-out test: recall >= 0.80 and false-alarm rate <= 0.20.", ""]
+    out += ["", "Targets for the later held-out test: recall >= 0.80 and false-alarm rate <= 0.20.", "",
+            "**Post-review entries.** These list entries were added by the lead AFTER the development misses had "
+            "been reviewed, so they are informed by this development set: hedges "
+            + ", ".join(f"`{h}`" for h in claims.POST_REVIEW_HEDGES) + "; claim cues "
+            + ", ".join(f"`{c.split('|')[0]}`" for c in claims.POST_REVIEW_CUES)
+            + " (all inflections; `characterise` is normalised to `characterize`). The row 'without post-review "
+            "entries' leaves them out. Every other section below uses the shipped lists.", ""]
 
     # per-flag counts: papers where the flag is HIGH first -> latest, split by label
     e0 = run_v02("2611.34924", 3, args.cache_dir)

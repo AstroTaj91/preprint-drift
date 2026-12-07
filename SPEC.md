@@ -143,8 +143,8 @@ documented list. Severity of each new flag: HIGH in a claim sentence, MEDIUM oth
   (a) a restricting phrase (only, solely, provided, assuming, under the assumption, unless, except, restricted to,
       limited to, in the case of, whenever, if and only if, where/when/with + a new clause or phrase that was not
       in the older sentence); or
-  (b) modifier words inserted directly before a kept noun phrase (word-level alignment, e.g. "a regular ring" ->
-      "a complete local regular ring").
+  (b) modifier words inserted directly before a kept noun phrase (word-level alignment, e.g. "every lattice" ->
+      "every cubic lattice"; invented example).
   Evidence: both sentences plus the inserted words.
 - `ABSTRACT_ALTERNATIVE_DROPPED`: the older sentence has a coordinated list ("X or Y", "X and Y", "X, Y and Z",
   "X/Y") and one item's content words are absent from the newer sentence AND from the newer abstract.
@@ -155,11 +155,11 @@ documented list. Severity of each new flag: HIGH in a claim sentence, MEDIUM oth
   documented list and may trim it if it causes false alarms on the development set, stating which words and why.
 
 ## Precision fixes
-- Single generic words (verbs, gerunds, adjectives such as construct, employing, applicable, evaluate, distinct,
+- Single generic words (verbs, gerunds, adjectives such as construct, employ, applicable, evaluate, distinct,
   minimum) never give a HIGH `HEADLINE_TERM_DROPPED`; extend the generic list and/or require that a single-word
   high term is a technical token or noun-like. Multi-word technical terms keep current behaviour.
 - Consistent renaming: when an old term is replaced by the same new term in every matched sentence that held it
-  (e.g. "integration" -> "composition" throughout), emit `TERM_RENAMED` (low) instead of a dropped-term flag.
+  (e.g. "buffer" -> "queue" throughout; invented example), emit `TERM_RENAMED` (low) instead of a dropped-term flag.
 - Asymptotic notation (O(1), O(n log n), Theta(...)) is math, not a number; "O(1)" <-> "constant" is equivalent.
 - `ABSTRACT_NEGATION_CHANGED` stays HIGH only for a polarity flip: the negated clause's content words are still
   present in the newer sentence. A negated clause deleted outright is left to the other flags.
