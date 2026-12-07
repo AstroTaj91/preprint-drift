@@ -119,3 +119,18 @@ Secondary analyses added from the objections. None changes the pass rule in A3.4
   commit eb71353 carries Taj's name as git author, though an agent made it.
 - Run: frozen v0.2.0 on the 120, first vs pinned latest version, fresh empty cache directory; then v0.1 (574f619) on
   the same cache, offline, for comparison. Scoring script committed with the results.
+
+### Outcome of the v0.2 validation test (7 Dec 2026, ~11:00 Da Nang)
+- **KILLED on recall.** Frozen v0.2.0 (0fee673; code = 4a43bd0): recall 26/33 = 0.79 (Wilson 95% 0.62–0.89), one paper
+  short of the 0.80 pass mark; false-alarm 7/87 = 0.08 (0.04–0.16), passed. Run 03:08–03:55 UTC, fresh cache, 120/120
+  reports, no errors.
+- Secondary (A3.1): v0.1 on the same papers 25/33 recall, 7/87 false alarms. **Baseline (whole-abstract ratio < 0.95)
+  29/33 recall, 6/87 false alarms, so it beats both tool versions on both rates: the rule set adds nothing over it on
+  this sample.** False alarms by pool: error pool 4/40, typo pool 3/47; on label-no papers whose abstract changed 7/20.
+  Kappa L1–L2 0.92; L1 rerun flipped 4 labels, verdict unchanged with them. Bootstrap: recall below 0.80 in 55% of
+  1,000 resamples (the test cannot separate 0.79 from 0.80); false-alarm above 0.20 in 0%.
+- HIGH flags on false alarms: all 7 include HEADLINE_TERM_DROPPED (LaTeX command names, URLs, arXiv ids and macro
+  fragments read as terms), 2 also NUMBER_CHANGED, 1 ABSTRACT_SCOPE_NARROWED. Misses (looked at after scoring, post
+  hoc): a word-number change ("two examples" -> "an example"), a strengthened claim, a prepositional narrowing ("in the
+  ... limit of"), and others with only medium flags.
+- Files: eval/v02_validation/results/.

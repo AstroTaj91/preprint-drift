@@ -1,0 +1,119 @@
+{
+ "v0.2": {
+  "recall": "26/33",
+  "recall_v": 0.788,
+  "recall_ci": [
+   0.622,
+   0.893
+  ],
+  "fa": "7/87",
+  "fa_v": 0.08,
+  "fa_ci": [
+   0.04,
+   0.157
+  ],
+  "passed": false,
+  "missing_reports": [],
+  "fa_positive_pool": "4/40",
+  "fa_negative_pool": "3/47",
+  "fa_on_changed_no": "7/20",
+  "with_L1_rerun_labels": {
+   "recall": "26/33",
+   "recall_v": 0.788,
+   "recall_ci": [
+    0.622,
+    0.893
+   ],
+   "fa": "7/87",
+   "fa_v": 0.08,
+   "fa_ci": [
+    0.04,
+    0.157
+   ],
+   "passed": false
+  },
+  "bootstrap_recall_below_0.80": 0.55,
+  "bootstrap_fa_above_0.20": 0.0,
+  "high_flag_breakdown": {
+   "ABSTRACT_ALTERNATIVE_DROPPED": {
+    "on_yes": 1,
+    "on_no": 0
+   },
+   "ABSTRACT_CLAIM_WEAKENED": {
+    "on_yes": 2,
+    "on_no": 0
+   },
+   "ABSTRACT_NEGATION_CHANGED": {
+    "on_yes": 4,
+    "on_no": 0
+   },
+   "ABSTRACT_SCOPE_NARROWED": {
+    "on_yes": 3,
+    "on_no": 1
+   },
+   "ABSTRACT_SENTENCE_REMOVED": {
+    "on_yes": 10,
+    "on_no": 0
+   },
+   "HEADLINE_TERM_DROPPED": {
+    "on_yes": 22,
+    "on_no": 7
+   },
+   "NUMBER_CHANGED": {
+    "on_yes": 5,
+    "on_no": 2
+   }
+  },
+  "misses": [
+   "2304.05467",
+   "2510.13588",
+   "2311.14066",
+   "2406.05176",
+   "2506.23526",
+   "2410.00219",
+   "2402.13689"
+  ],
+  "false_alarms": [
+   "2409.17965",
+   "2305.03876",
+   "2505.15319",
+   "2402.06327",
+   "2606.18329",
+   "2512.04726",
+   "2305.09033"
+  ]
+ },
+ "v0.1": {
+  "recall": "25/33",
+  "recall_v": 0.758,
+  "recall_ci": [
+   0.59,
+   0.872
+  ],
+  "fa": "7/87",
+  "fa_v": 0.08,
+  "fa_ci": [
+   0.04,
+   0.157
+  ],
+  "passed": false,
+  "missing_reports": []
+ },
+ "baseline_ratio_lt_0.95": {
+  "recall": "29/33",
+  "recall_v": 0.879,
+  "recall_ci": [
+   0.727,
+   0.952
+  ],
+  "fa": "6/87",
+  "fa_v": 0.069,
+  "fa_ci": [
+   0.032,
+   0.142
+  ],
+  "passed": true
+ },
+ "kappa_L1_L2": 0.915,
+ "L1_rerun_flips": 4
+}
