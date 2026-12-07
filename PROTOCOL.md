@@ -1,0 +1,39 @@
+# preprint-drift evaluation protocol (Mission 13)
+
+Committed before the labelled sample exists and before the tool has run on any paper in it.
+Kill Swarm card: AstroTaj91/kill-swarm cards/p1/p1-m13-drift-eval.json (forecast p_kill 0.50, ledger 8f02ce0, 7 Dec 2026 00:01 UTC). Zeus p_hold 0.45 (logged 7 Dec 2026, before any test).
+
+## E0. Method proof (before E1)
+The tool, frozen at a tagged commit, must flag headline drift on arXiv:2611.34924 between v1 and v3:
+at least one ABSTRACT_SENTENCE_REMOVED or HEADLINE_TERM_DROPPED flag naming the closed-form amplitude, and
+watch-term counts for "Li_2" (or the HTML's rendering of it) above zero in v1 and zero in v3. If E0 fails, fix the
+tool and rerun E0 before E1; E1 never runs on an unfrozen tool.
+
+## E1. Primary test (pass/kill exactly as the card states)
+1. **Candidate pools** (arXiv API, export.arxiv.org, 3 s between calls; posted 2023-01-01 to 2026-11-30; at least 2 versions):
+   - Positive pool: comments field matches any of: error, erratum, withdrawn, retracted, removed, corrected, incorrect, mistake, flaw.
+   - Negative pool: comments field matches any of: typo, typos, references added, reference added, minor changes, minor revision, formatting, updated affiliation; and none of the positive-pool words.
+   - Shuffle each pool with numpy seed 20261207; take the first 40 of each that have at least two versions.
+2. **Labels** (frozen and committed before the tool runs on the sample): two labellers (fresh model subagents of different models, no tools, never shown tool output or flags) read only the v1 abstract and the latest abstract of each paper and answer: "Was a substantive claim, result or number removed or changed? yes/no". Disagreements go to a third labeller of a third model. Papers move between classes by label, not by pool.
+3. **Run**: the frozen tool on all 80 papers, first vs latest version; record headline_drift.
+4. **Pass**: recall >= 0.80 on label-yes papers AND false-alarm rate <= 0.20 on label-no papers. Otherwise KILLED. Point estimates decide; Wilson 95% intervals are reported.
+
+## E2. Secondary analyses (reported, never change the E1 verdict)
+Added from the unregistered Kill Swarm objections (run 47719739215):
+- Final class counts after relabelling; Wilson intervals; a bootstrap over 1,000 resamples of how often each threshold flips.
+- Recall excluding papers whose latest abstract is a withdrawal stub.
+- False-alarm rate on the label-no papers whose abstract text changed at all.
+- Cohen's kappa between the two labellers (below 0.6 is reported as a weakness of the labels).
+- Determinism: a second full run with a cleared cache at least 24 hours later; every changed headline_drift value is listed.
+- Per-flag breakdown: which flag codes produced the hits and the false alarms.
+
+## Amendments
+None yet. Any change after this commit is dated and justified here before the data it governs.
+
+### A1 (7 Dec 2026, before the sample was labelled or the tool run on it)
+The tool went through two independent audit rounds (Opus auditor, Sonnet fixer): 18 then 17 proven defects, all fixed;
+round 1 found a 95% false-alarm rate on synthetic paraphrases. The lead amended SPEC: NUMBER_CHANGED is high (a changed
+abstract number is a headline change). Fixers were barred from the eval/ folder. The frozen release for E0 and E1 is the
+commit tagged `v0.1.0-eval`. E0 on that build (7 Dec 2026): headline_drift true on arXiv:2611.34924 v1->v3;
+HEADLINE_TERM_DROPPED 'finite closed form' and 'graviton pair creation' (high); watch terms Li_2 and "closed form"
+2 -> 0 -> 0 (body only 2 -> 0 -> 0). E0 PASSED.

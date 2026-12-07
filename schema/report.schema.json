@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "preprint-drift report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tool", "generated_at", "arxiv_id", "versions", "pairs", "first_to_latest",
+               "headline_drift", "drift_score", "watch_terms", "notes", "disclaimer"],
+  "properties": {
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "url"],
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"},
+        "url": {"type": "string"}
+      }
+    },
+    "generated_at": {"type": "string", "description": "UTC ISO 8601 timestamp"},
+    "arxiv_id": {"type": "string", "description": "Base id without vN"},
+    "versions": {"type": "array", "items": {"$ref": "#/$defs/version"}},
+    "pairs": {"type": "array", "items": {"$ref": "#/$defs/flagset"}},
+    "first_to_latest": {"$ref": "#/$defs/flagset"},
+    "headline_drift": {"type": "boolean", "description": "True if any high-severity flag is in first_to_latest"},
+    "drift_score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "watch_terms": {
+      "type": "object",
+      "description": "term -> occurrence count per version, in the order of `versions`",
+      "additionalProperties": {"type": "array", "items": {"type": "integer", "minimum": 0}}
+    },
+    "watch_terms_body_only": {
+      "type": "object",
+      "description": "Same as watch_terms but without the references/bibliography and acknowledgments; severity uses these counts",
+      "additionalProperties": {"type": "array", "items": {"type": "integer", "minimum": 0}}
+    },
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "disclaimer": {"type": "string"}
+  },
+  "$defs": {
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "date", "size", "route", "title", "abstract", "comments",
+                   "n_headings", "n_equations", "ai_disclosure"],
+      "properties": {
+        "version": {"type": "integer", "minimum": 1},
+        "date": {"type": "string"},
+        "size": {"type": "string"},
+        "route": {"enum": ["html", "pdf", "abs-only"]},
+        "title": {"type": "string"},
+        "abstract": {"type": "string"},
+        "comments": {"type": "string"},
+        "n_headings": {"type": "integer", "minimum": 0},
+        "n_equations": {"type": "integer", "minimum": 0},
+        "ai_disclosure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["phrase", "context"],
+            "properties": {"phrase": {"type": "string"}, "context": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "flagset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "flags"],
+      "properties": {
+        "from": {"type": "integer", "minimum": 1},
+        "to": {"type": "integer", "minimum": 1},
+        "flags": {"type": "array", "items": {"$ref": "#/$defs/flag"}}
+      }
+    },
+    "flag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "severity", "from_version", "to_version", "detail", "evidence"],
+      "properties": {
+        "code": {"enum": ["TITLE_CHANGED", "ABSTRACT_SENTENCE_REMOVED", "ABSTRACT_SENTENCE_ADDED",
+                          "ABSTRACT_SENTENCE_REWORDED", "ABSTRACT_SENTENCE_RESTRUCTURED", "HEADLINE_TERM_DROPPED", "WATCH_TERM_CHANGED",
+                          "NUMBER_CHANGED", "ABSTRACT_NEGATION_CHANGED", "SECTION_REMOVED", "SECTION_ADDED", "EQUATIONS_REMOVED",
+                          "COMMENTS_CHANGED", "AI_DISCLOSURE_PRESENT", "AI_DISCLOSURE_CHANGED",
+                          "FULLTEXT_UNAVAILABLE"]},
+        "severity": {"enum": ["high", "medium", "low", "info"]},
+        "from_version": {"type": "integer", "minimum": 1},
+        "to_version": {"type": "integer", "minimum": 1},
+        "detail": {
+          "type": "object",
+          "description": "Always has a human-readable `summary`; other keys depend on `code`.",
+          "required": ["summary"],
+          "properties": {"summary": {"type": "string"}}
+        },
+        "evidence": {"type": "array", "items": {"type": "string"},
+                     "description": "Quoted text from the papers (removed sentence, old/new title, ...)"}
+      }
+    }
+  }
+}

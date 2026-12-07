@@ -1,0 +1,60 @@
+name: preprint-drift
+description: >
+  Run preprint-drift on a list of arXiv ids and upload the JSON and Markdown reports as a build artifact.
+  It never opens issues or posts anywhere.
+inputs:
+  ids:
+    description: arXiv ids or URLs, separated by spaces, commas or newlines
+    required: true
+  watch:
+    description: Comma-separated watch terms counted in every version (optional)
+    default: ""
+  fail-on-drift:
+    description: Fail the step when any paper shows headline drift (exit code 1)
+    default: "false"
+  python-version:
+    description: Python version to use
+    default: "3.12"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install preprint-drift
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+    - name: Run on each id (one at a time, 3 s apart)
+      shell: bash
+      env:
+        IDS: ${{ inputs.ids }}
+        WATCH: ${{ inputs.watch }}
+        FAIL_ON_DRIFT: ${{ inputs.fail-on-drift }}
+      run: |
+        mkdir -p preprint-drift-reports
+        status=0
+        first=1
+        for id in $(echo "$IDS" | tr ',' ' '); do
+          if [ "$first" -eq 0 ]; then sleep 3; fi
+          first=0
+          watch_args=()
+          if [ -n "$WATCH" ]; then watch_args=(--watch "$WATCH"); fi
+          safe=$(printf '%s' "$id" | tr -c 'A-Za-z0-9.-' '_')
+          set +e
+          preprint-drift "$id" "${watch_args[@]}" --quiet \
+            --json "preprint-drift-reports/$safe.json" --md "preprint-drift-reports/$safe.md"
+          rc=$?
+          set -e
+          # 0 = no drift, 1 = drift (only a failure if asked), 3 = single version, 2 = real error
+          case "$rc" in
+            0|3) ;;
+            1) if [ "$FAIL_ON_DRIFT" = "true" ]; then status=1; fi ;;
+            *) echo "preprint-drift failed for $id (exit $rc)"; status=1 ;;
+          esac
+        done
+        exit "$status"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: preprint-drift-reports
+        path: preprint-drift-reports/

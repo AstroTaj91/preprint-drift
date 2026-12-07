@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "preprint-drift"
+version = "0.1.0"
+description = "Report what changed in the headline of an arXiv paper between versions."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Taj Sarin, Tempus Innovation Corp." }]
+dependencies = ["requests", "beautifulsoup4", "pypdf"]
+
+[project.optional-dependencies]
+test = ["pytest", "jsonschema"]
+
+[project.scripts]
+preprint-drift = "preprint_drift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# Network tests are skipped by default; run them with:  pytest -m network tests/test_live.py
+addopts = "-m 'not network'"
+markers = ["network: hits the live arXiv site (slow, polite, off by default)"]
