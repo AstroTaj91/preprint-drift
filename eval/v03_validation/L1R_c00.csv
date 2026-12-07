@@ -1,0 +1,121 @@
+item,label,reason
+1,yes,Formula count changed; three new quiver polynomial formulas claim dropped; citations changed
+2,yes,Disparity numbers changed 1.65x to 1.84x; FairShare ratio 0.72 to 0.68
+3,no,Only LaTeX formatting differences
+4,no,Identical
+5,no,Identical
+6,no,Rewording and added clarification of model purpose
+7,yes,Conjecture scope narrowed to symmetry-preserving deformations; exclusions stated
+8,yes,Unitarity claim changed: non-unitary for most BCs; recovered for AdS2
+9,no,Grammar and plural wording only
+10,no,Identical
+11,no,Identical
+12,no,Identical
+13,no,Identical
+14,yes,Entire claim replaced: trivial-sector fix versus U(1)_A and strong CP result
+15,no,Only dropped abbreviation EoS
+16,no,Identical
+17,no,Identical
+18,yes,Findings replaced by four specific new findings; original conclusion changed
+19,no,Identical
+20,no,Word swap displays to exhibits
+21,no,Identical
+22,no,Spelling correction only
+23,no,Identical
+24,no,Identical
+25,no,Identical
+26,no,Identical
+27,no,Identical
+28,no,Minor rewording; FFLO state to FFLO behavior
+29,no,Identical
+30,no,Identical
+31,no,Identical
+32,no,Added justification for five types; claims unchanged
+33,no,Identical
+34,no,Identical
+35,no,Identical
+36,no,Reframed lecture notes as survey; added detail only
+37,no,Identical
+38,yes,LLaMA changed to Mistral; on par with LLaVA changed to superior
+39,no,Identical
+40,yes,Results changed: elliptic integrals claim removed; improved equations claim added
+41,yes,Cross-section scope changed; regularity for very soft potentials now given
+42,no,Identical
+43,yes,Decay asymptotic strengthened to Theta; second component size sharpened; algorithm description changed
+44,no,Identical
+45,no,Identical
+46,no,Identical
+47,no,Identical
+48,no,Identical
+49,no,Identical
+50,no,Identical
+51,no,Only method name added
+52,no,Added global resetting result and rewording; earlier claims stand
+53,yes,Entirely different result: transverse Ising theorem replaced by spin liquid mechanism
+54,no,Note on corrected tables; abstract findings stated unchanged
+55,no,Identical
+56,no,Identical
+57,no,Added explanatory sentence only
+58,yes,Twisted conductor formula and general Weil-Deligne results removed
+59,no,Identical
+60,no,Formatting markup removed; ThinkFree renamed ThinkingFree
+61,no,Rephrased uniqueness claim; same result
+62,no,Identical
+63,yes,Results changed; very irreducible bundles claims dropped; rank statement altered
+64,no,Identical
+65,yes,Main results replaced: FAR criterion and four-mode obstruction results
+66,no,Added context and detail; earlier claims stand
+67,no,Identical
+68,no,Identical
+69,no,Identical
+70,no,Identical
+71,no,Identical
+72,no,Identical
+73,no,Identical
+74,no,Identical
+75,yes,Result changed: explicit r-matrix replaced by kernel and dynamical Poisson algebra
+76,no,Identical
+77,no,Minor rewording
+78,yes,Query scope weakened: rule-based router, not general natural language
+79,no,Identical
+80,no,Identical
+81,yes,Sentence on discussing a theory parameter and limits removed
+82,no,Identical
+83,yes,Roles of x and y swapped in the bound statement
+84,no,Added by-product bounds only
+85,yes,Three model structure examples and Quillen equivalence results removed
+86,no,Identical
+87,no,Identical
+88,no,Identical
+89,no,Identical
+90,no,Rewording only
+91,no,Reframed in graphene; same transmission claims
+92,no,Identical
+93,no,Identical
+94,no,Identical
+95,no,Identical
+96,yes,Coupling limits and mass ranges changed; hydrostatic argument replaced
+97,no,Identical
+98,no,Linearized qualifier only
+99,no,Added detail; original claim stands
+100,no,Identical
+101,no,Identical
+102,no,Identical
+103,no,Added example; minor rewording
+104,yes,Correlation changed from accreted mass to donor mass transfer rate
+105,no,Renamed replete to saturated
+106,no,Identical
+107,no,Wording nonzero saturation floor to floor
+108,no,Identical
+109,no,Identical
+110,no,Added illustrative example only
+111,no,Identical
+112,no,Identical
+113,no,Identical
+114,no,Identical
+115,no,Identical
+116,yes,Final results replaced: new family of examples and Dehn filling claims
+117,no,Identical
+118,no,Identical
+119,no,Identical
+120,no,Added example; earlier claims stand

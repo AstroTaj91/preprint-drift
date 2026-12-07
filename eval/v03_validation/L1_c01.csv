@@ -1,0 +1,121 @@
+item,label,reason
+121,yes,Abstract rewritten; main results and claims replaced
+122,no,Same claims; wording or added detail only
+123,no,Same claims; wording or added detail only
+124,yes,Scope changed from projective to proper varieties
+125,no,Same claims; wording or added detail only
+126,no,Same claims; wording or added detail only
+127,no,Same claims; wording or added detail only
+128,no,Same claims; wording or added detail only
+129,no,Same claims; wording or added detail only
+130,no,Same claims; wording or added detail only
+131,no,Same claims; wording or added detail only
+132,no,Same claims; wording or added detail only
+133,no,Same claims; wording or added detail only
+134,no,Same claims; wording or added detail only
+135,no,Same claims; wording or added detail only
+136,no,Same claims; wording or added detail only
+137,no,Same claims; wording or added detail only
+138,yes,Claimed zeta(3) result and specific gaps removed or replaced
+139,no,Same claims; wording or added detail only
+140,no,Same claims; wording or added detail only
+141,no,Same claims; wording or added detail only
+142,no,Same claims; wording or added detail only
+143,no,Same claims; wording or added detail only
+144,no,Same claims; wording or added detail only
+145,no,Same claims; wording or added detail only
+146,no,Same claims; wording or added detail only
+147,no,Same claims; wording or added detail only
+148,yes,discuss became establish; added no-closed-analogue claim
+149,no,Same claims; wording or added detail only
+150,yes,Conditions and estimate statements changed (single frequency vs separates direction)
+151,no,Same claims; wording or added detail only
+152,no,Same claims; wording or added detail only
+153,no,Same claims; wording or added detail only
+154,yes,Essential commutativity characterization and applications removed
+155,no,Same claims; wording or added detail only
+156,yes,2-CSP and k-colouring scope narrowed; oracularizable result replaced
+157,yes,D meson yields dropped; added wave-function-width conclusion
+158,no,Same claims; wording or added detail only
+159,no,Same claims; wording or added detail only
+160,no,Same claims; wording or added detail only
+161,no,Same claims; wording or added detail only
+162,no,Same claims; wording or added detail only
+163,no,Same claims; wording or added detail only
+164,no,Same claims; wording or added detail only
+165,no,Same claims; wording or added detail only
+166,no,Same claims; wording or added detail only
+167,no,Same claims; wording or added detail only
+168,no,Same claims; wording or added detail only
+169,no,Same claims; wording or added detail only
+170,yes,OTOC result changed from early growth to time independent
+171,no,Same claims; wording or added detail only
+172,yes,Rectifiability statement changed to Borel subsets
+173,yes,Added linear independence condition to necessity result
+174,no,Same claims; wording or added detail only
+175,no,Same claims; wording or added detail only
+176,no,Same claims; wording or added detail only
+177,no,Same claims; wording or added detail only
+178,no,Same claims; wording or added detail only
+179,no,Same claims; wording or added detail only
+180,no,Same claims; wording or added detail only
+181,no,Same claims; wording or added detail only
+182,no,Same claims; wording or added detail only
+183,no,Same claims; wording or added detail only
+184,no,Same claims; wording or added detail only
+185,no,Same claims; wording or added detail only
+186,no,Same claims; wording or added detail only
+187,no,Same claims; wording or added detail only
+188,no,Same claims; wording or added detail only
+189,yes,"p-values, intrareader agreement and conclusion changed"
+190,no,Same claims; wording or added detail only
+191,no,Same claims; wording or added detail only
+192,no,Same claims; wording or added detail only
+193,no,Same claims; wording or added detail only
+194,no,Same claims; wording or added detail only
+195,no,Same claims; wording or added detail only
+196,no,Same claims; wording or added detail only
+197,yes,Mass range for 5 sigma changed 120-240 to 100-350 GeV
+198,no,Same claims; wording or added detail only
+199,no,Same claims; wording or added detail only
+200,no,Same claims; wording or added detail only
+201,yes,Added 2024 falsification results and changed conclusions
+202,no,Same claims; wording or added detail only
+203,no,Same claims; wording or added detail only
+204,no,Same claims; wording or added detail only
+205,no,Same claims; wording or added detail only
+206,no,Same claims; wording or added detail only
+207,no,Same claims; wording or added detail only
+208,yes,Tensor contribution changed 5.9e-11 to 12.4e-11
+209,no,Same claims; wording or added detail only
+210,no,Same claims; wording or added detail only
+211,no,Same claims; wording or added detail only
+212,yes,Added compact support and beta range assumptions
+213,yes,Exponent changed from 1/16 to 1/31
+214,no,Same claims; wording or added detail only
+215,no,Same claims; wording or added detail only
+216,no,Same claims; wording or added detail only
+217,no,Same claims; wording or added detail only
+218,no,Same claims; wording or added detail only
+219,yes,Dimension range changed d>=1 to d>=2; extra results added
+220,no,Same claims; wording or added detail only
+221,no,Same claims; wording or added detail only
+222,no,Same claims; wording or added detail only
+223,yes,Flux quantization claims greatly weakened to hypothesis
+224,no,Same claims; wording or added detail only
+225,yes,Weakened from demonstrates first to suggests; scope changed
+226,no,Same claims; wording or added detail only
+227,no,Same claims; wording or added detail only
+228,no,Same claims; wording or added detail only
+229,no,Same claims; wording or added detail only
+230,yes,Transport coefficient claims removed; collision cases narrowed
+231,no,Same claims; wording or added detail only
+232,no,Same claims; wording or added detail only
+233,yes,Claims and conclusions rewritten; new CP-restoration claim
+234,no,Same claims; wording or added detail only
+235,no,Same claims; wording or added detail only
+236,no,Same claims; wording or added detail only
+237,no,Same claims; wording or added detail only
+238,yes,Reframed to EFT; new results and constraints; chameleon claim removed
+239,no,Same claims; wording or added detail only
+240,no,Same claims; wording or added detail only

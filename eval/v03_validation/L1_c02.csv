@@ -1,0 +1,121 @@
+item,label,reason
+241,no,Identical or only wording/formatting/added context
+242,no,Identical or only wording/formatting/added context
+243,yes,Scope changed: four-derivative action without b-field became b-field-dependent terms
+244,no,Identical or only wording/formatting/added context
+245,no,Identical or only wording/formatting/added context
+246,yes,Removed claim global optimization achieved first time; framing changed
+247,yes,Removed deep-learning motivation and edge-of-chaos claim; added toy model result
+248,yes,Domain and critical temperature formulas changed (mu_0^3 to mu_0)
+249,yes,Result strengthened: blueprint became shown generality; added self-similar flow result
+250,yes,Final claims changed from parallelizable/complete description to accuracy of energy estimates
+251,no,Identical or only wording/formatting/added context
+252,no,Identical or only wording/formatting/added context
+253,no,Identical or only wording/formatting/added context
+254,no,Identical or only wording/formatting/added context
+255,no,Identical or only wording/formatting/added context
+256,no,Identical or only wording/formatting/added context
+257,no,Identical or only wording/formatting/added context
+258,no,Identical or only wording/formatting/added context
+259,yes,Decay channels added; delta m definition sign changed; conclusion changed
+260,yes,Added regulator mass resolving infrared issue; unsolved-problem claim removed
+261,no,Identical or only wording/formatting/added context
+262,no,Identical or only wording/formatting/added context
+263,no,Identical or only wording/formatting/added context
+264,no,Identical or only wording/formatting/added context
+265,no,Identical or only wording/formatting/added context
+266,no,Identical or only wording/formatting/added context
+267,no,Identical or only wording/formatting/added context
+268,no,Identical or only wording/formatting/added context
+269,no,Identical or only wording/formatting/added context
+270,no,Identical or only wording/formatting/added context
+271,yes,Error scaling claim changed from square root to power 2/3; bounds added
+272,no,Identical or only wording/formatting/added context
+273,no,Identical or only wording/formatting/added context
+274,no,Identical or only wording/formatting/added context
+275,no,Identical or only wording/formatting/added context
+276,no,Identical or only wording/formatting/added context
+277,no,Identical or only wording/formatting/added context
+278,yes,Removed result on covariant circuits via slant product
+279,no,Identical or only wording/formatting/added context
+280,no,Identical or only wording/formatting/added context
+281,no,Identical or only wording/formatting/added context
+282,yes,"Main results replaced: groupoid construction and automorphism claim removed, cocycle result added"
+283,no,Identical or only wording/formatting/added context
+284,no,Identical or only wording/formatting/added context
+285,no,Identical or only wording/formatting/added context
+286,no,Identical or only wording/formatting/added context
+287,yes,"Bounds, series scope and orbit-size result changed; conjecture claim reworded and extended"
+288,no,Identical or only wording/formatting/added context
+289,no,Identical or only wording/formatting/added context
+290,yes,Rigidity resolution of Gromov conjecture replaced by observation combining known inequalities
+291,no,Identical or only wording/formatting/added context
+292,no,Identical or only wording/formatting/added context
+293,no,Identical or only wording/formatting/added context
+294,no,Identical or only wording/formatting/added context
+295,no,Identical or only wording/formatting/added context
+296,no,Identical or only wording/formatting/added context
+297,no,Identical or only wording/formatting/added context
+298,yes,Reciprocity substitution changed from 1-t to -t-1
+299,no,Identical or only wording/formatting/added context
+300,no,Identical or only wording/formatting/added context
+301,no,Identical or only wording/formatting/added context
+302,no,Identical or only wording/formatting/added context
+303,no,Identical or only wording/formatting/added context
+304,no,Identical or only wording/formatting/added context
+305,no,Identical or only wording/formatting/added context
+306,no,Identical or only wording/formatting/added context
+307,no,Identical or only wording/formatting/added context
+308,yes,Spectral-range eigenvalue-shifting claim and general polynomial dynamics claim removed
+309,no,Identical or only wording/formatting/added context
+310,yes,"Contributions changed: minimax special case, hardness results, new IGFM method added"
+311,yes,Dimension-two characterization removed; new counterexample and other results substituted
+312,no,Identical or only wording/formatting/added context
+313,no,Identical or only wording/formatting/added context
+314,no,Identical or only wording/formatting/added context
+315,no,Identical or only wording/formatting/added context
+316,no,Identical or only wording/formatting/added context
+317,yes,Removed KL-divergence overlap control contribution; applicability statement changed
+318,no,Identical or only wording/formatting/added context
+319,yes,Added tachyon mass setup restricting scope of bounds
+320,no,Identical or only wording/formatting/added context
+321,no,Identical or only wording/formatting/added context
+322,yes,Dark matter mechanism changed from SIMP to freeze-in via Higgs portal
+323,no,Identical or only wording/formatting/added context
+324,no,Identical or only wording/formatting/added context
+325,no,Identical or only wording/formatting/added context
+326,yes,Removed small g-factor relevance and tetra/penta-layer specifics
+327,no,Identical or only wording/formatting/added context
+328,no,Identical or only wording/formatting/added context
+329,no,Identical or only wording/formatting/added context
+330,no,Identical or only wording/formatting/added context
+331,no,Identical or only wording/formatting/added context
+332,no,Identical or only wording/formatting/added context
+333,yes,Removed claim of direct signature of 3D PNS convective transport
+334,no,Identical or only wording/formatting/added context
+335,no,Identical or only wording/formatting/added context
+336,no,Identical or only wording/formatting/added context
+337,no,Identical or only wording/formatting/added context
+338,no,Identical or only wording/formatting/added context
+339,no,Identical or only wording/formatting/added context
+340,no,Identical or only wording/formatting/added context
+341,no,Identical or only wording/formatting/added context
+342,no,Identical or only wording/formatting/added context
+343,no,Identical or only wording/formatting/added context
+344,no,Identical or only wording/formatting/added context
+345,no,Identical or only wording/formatting/added context
+346,no,Identical or only wording/formatting/added context
+347,no,Identical or only wording/formatting/added context
+348,no,Identical or only wording/formatting/added context
+349,no,Identical or only wording/formatting/added context
+350,no,Identical or only wording/formatting/added context
+351,no,Identical or only wording/formatting/added context
+352,no,Identical or only wording/formatting/added context
+353,yes,"Scope narrowed: k-rectifiability, Euclidean and Heisenberg results removed"
+354,no,Identical or only wording/formatting/added context
+355,no,Identical or only wording/formatting/added context
+356,no,Identical or only wording/formatting/added context
+357,no,Identical or only wording/formatting/added context
+358,no,Identical or only wording/formatting/added context
+359,no,Identical or only wording/formatting/added context
+360,yes,Helicity/energy-density timing claim changed; prolongation claim weakened

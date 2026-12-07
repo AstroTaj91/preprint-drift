@@ -1,0 +1,361 @@
+arxiv_id,pool,latest_version,comments
+2504.03583,positive,2,"15 pages, 7 figures, submitted to IEEE for possible publication; Section I includes more applications, comparisons, and enumerated list of novel contributions; removed numerical analysis of TV terms in Section II, added more general discussion; updated Algorithm 1 and corresponding text; third experiment of Section V-C replaced with new experiment"
+2402.08414,positive,3,"58 pages + appendices, 28 images. v2: minor changes, typos corrected. v3: published version, appendices D,E,F removed for conciseness"
+2403.12009,positive,2,"This is the first version of our paper, we gladly expect feedback and corrections if there is any mistake within our paper"
+2607.17301,positive,2,"v2: corrected inaccuracies, 38 pages; v1: 35 pages"
+2306.13880,positive,3,"45 pages, 2 figures, typos corrected, published version"
+2306.02981,positive,2,(thanks to Adrian Andrada and Alejandro Tolcachier for pointing out a mistake in the previous version)
+2504.18505,positive,2,"22 pages, 9 figures. V2: Expanded, typos corrected"
+2401.08312,positive,2,"39 pages. v2: added some additional comments and references, corrected some typos"
+2309.06576,positive,3,"14 pages, typo corrected, the manuscript has been accepted for publication in the EPJ Plus"
+2609.21090,positive,2,"Latex, 31 pages; v2 misprints corrected"
+2602.20917,positive,6,87 pages. Corrected an error in Section 2.5.2
+2609.14527,positive,2,"43 pages, 9 figures, Extended version of the OOPSLA 2023 paper, submitted to the Journal of Functional Programming. v2: corrected the accent in the title metadata; paper unchanged"
+2312.09347,positive,2,"63 pages, minor typos corrected"
+2307.09353,positive,2,38 pages. Updated version accepted for publication. A couple of typos have been corrected
+2307.14379,positive,2,"13 pages + 6 pages of appendices, 5 figures. Changes: Typos in eqn. 22, 23 and 41 corrected, figure 2 revised, added references, minor typos corrected"
+2508.14978,positive,2,"23 pages, 4 figures typos corrected, referenced added"
+2607.06581,positive,2,"This is a 676 page book which is the expanded version of the database available in the TeX source of arXiv:2409.06086 which should be uploaded so as to have all the continued fractions available in a CAS. Comments, corrections, and especially additions are more than welcome. New version has corrected hundreds of typos, thanks to Francesco del Re"
+2507.04564,positive,2,"Latex, 16 pages. Minor misprints are corrected, one item is added to the Reference list"
+2404.18427,positive,3,"16 pages, no figure, to appear in Physics of the Dark Universe, typos are corrected"
+2411.00715,positive,2,"31 pages, 9 figures, 12 tables, Neural Information Processing Systems (NeurIPS) 2024; added references, corrected typos"
+2312.15007,positive,2,"A mistake with the first version, it should be m>2"
+2306.08969,positive,2,"36 pages, 7 figures. v2: typos corrected and refs added. Version published on JHEP"
+2509.10014,positive,2,"14 pages. Updated version, some typos and gaps have been corrected"
+2406.11262,positive,2,"Add more results using task tokens, expand the introduction and related work FIX: error in LLM-as-judge evaluation that was over-inflating the results"
+2409.00219,positive,2,"Comments welcome! Edit #1: Last version. Corrected typos, minor mistakes, and added more info in Section 2.4 following referee report"
+2608.04180,positive,2,Accepted at the AMIA 2026 Annual Symposium. Author list corrected to match the accepted version
+2303.15751,positive,4,"16 pages, 12 figures. New section of the impurity model with two figures added, new appendix added, references updated, and some typos corrected. Version to appear in Nuclear Physics B"
+2406.00467,positive,6,"Accepted to ApJ Supplement Series, 28/01/2025. Few misprints and misspellings found during the production are corrected, such as one bracket in eq. (85) and two brackets \} at the bottom of p. 79"
+2311.12340,positive,2,"24 pages, 7 figures, v2: corrected evolution of perturbations to include terms from transforming the decay rate to the Newtonian gauge"
+2610.38786,positive,2,"v2: results regenerated after defect fixes. Two defective disturbance generators removed (now nine disturbances on the plant, seven on the simulator). Autoencoder rerun after an attack-labelling fix. Cross-process rank comparison now uses the per-disturbance aggregation stated in the method; ranking correlation reported as a positive association. Cost, regime and alarm-budget claims narrowed"
+2607.16173,positive,2,"8 pages, 5 figures, 3 tables. v2: corrected Eq. (7) (residual covariance;implementation unaffected), added the persistent-map update rule, the query-parser grammar, and an aggregation-quantile ablation"
+2606.01392,positive,2,"27 pages, 3 figures. v2: We incorporated the anonymous referee's suggestions and corrected previously unidentified typos and minor mistakes"
+2505.03846,positive,2,The article contains serious scientific errors and cannot be corrected by updating the preprint
+2402.09481,positive,3,Corrected the proof of Theorem 9 and several minor typos. 26+12 pages (9 figures)
+2607.05974,positive,2,"23 pages, 2 figures, v2 current status: corrected errors; improved and added several parts; the analysis on the boundary zeros for n=2 of v1 has been deferred to a subsequent work"
+2403.11937,positive,2,16 pages. Some minor errors corrected
+2405.20995,positive,4,"21 pages, 4 figures. Matches with the version published in Universe, minor typos corrected"
+2602.00724,positive,2,10 pages with 4 figures; accepted in Publications of the Astronomical Society of Australia; typos corrected
+2506.17801,positive,2,"48 pages; some typos corrected and references added. In particular, we have relaxed Hypothesis 1 on the symbol, which now allows us to include the pure power case fKdV at low dispersion 0<α<1"
+2311.04995,positive,2,"The proofs of the theorems are made more detailed. Typos corrected, references added"
+2502.09782,positive,3,"We would like to withdraw our paper due to a significant error in the experimental methodology, which impacts the validity of our results. The error specifically affects the analysis presented in Section 4, where an incorrect dataset preprocessing step led to misleading conclusions"
+2407.10602,positive,3,"15 pages, several typos of v1 corrected"
+2509.25038,positive,2,"The manuscript contains errors in the formulation and proof of some of the major results, particularly in the number-field Dold congruence and norm-descent statements. A substantially revised version with corrected statements will be prepared separately"
+2603.23601,positive,2,"10+7 pages, 6 figures; corrected typos; reformatted for submission to Quantum"
+2511.05455,positive,2,"60 pages, 2 figures; v2 changes: minor typos corrected; additional references included; matches published version"
+2509.26226,positive,3,ICLR 2026 camera-ready version. 25 pages. Corrected author name
+2301.01730,positive,3,"Ver. 3: 19 pages. Error corrected in Ref. [9]. Minor changes (abstract, etc.) to make it resemble the published version"
+2309.02782,positive,2,Major restructuring: strengthened main result on Rankin--Selberg L-functions and removed results on character twists. Comments welcome!
+2401.00278,positive,2,"The paper is being withdrawn as it was originally an undergraduate research project and, upon reflection, it appears not sufficiently exhaustive for the intended academic discourse. The withdrawal is intended to maintain the high standards of research and scholarship in the field"
+2402.12909,positive,2,"32 pages, 2 figures, corrected some typos"
+2304.11553,positive,3,"118 pages, 3 figures (v2: included comparison to work of Krummel--Wickramasekera; v3: minor error fixed in Section 8)"
+2306.03752,positive,3,13 pages + appendix + bibliography; in the new version a missing reference in the Appendix has been added and the funding information has been corrected
+2605.24094,positive,2,"5 pages, 2 figures, 1 table (Main text) + 1 page, 1 figure (End Matter) + 5 pages, 1 figure (Supplemental Material). V2: Implemented new boson production channels, removed pressure bounds from hydrostatic equilibrium and replaced them with an analysis of muonic-force backreaction on the muon population"
+2405.01173,positive,2,"14 pages, 2 figures; Some more decay modes and references included and numerical errors corrected. Version accepted for publication in the Physics Letters B"
+2507.18211,positive,2,62 pages. The assumption on the cross section is weakened. The statement of Lemma 1.2 and the proof of Lemma 1.4 are modified. The polynomial weights in Lemma 5.3 are corrected. The statement (2) of Lemma 5.4 is corrected
+2606.25649,positive,2,"The results on compactness of commutators of projections in the earlier version contained errors, particularly Theorem 2.6 and its consequences. The article has been thoroughly revised, with the errors and corresponding references removed. The present version establishes correct results on finite-rank commutators of projections and compactness of products of projections"
+2307.06273,positive,2,"35 pages, 9 figures. Contribution to the Encyclopedia of Condensed Matter Physics Second Edition. V2: corrected typos and clarified the symmetries yielding the SOC Hamiltonian in eq. 10"
+2306.15087,positive,2,"Accepted to ACL 2023 (main conference). This version corrects a bug found in evaluation code after publication. General findings have not changed, but tables 5 and 6 and figure 1 have been corrected"
+2603.17379,positive,2,"17 pages, 11 figures. Major revision with corrected numerical results and expanded analytical derivations"
+2303.13628,positive,2,43 pages. Typos and errors corrected. Two more Figures added. arXiv admin note: substantial text overlap with arXiv:2108.10852
+2306.02394,positive,5,"15 pages, misprints corrected, discussion extended. Matches with published version. arXiv admin note: text overlap with arXiv:2304.10371"
+2501.09699,positive,4,"REVTEX, 39 pages, 3 figures, 3 tables. v4: references added, (4.13) corrected, minor improvements (results unchanged)"
+2302.05951,positive,2,corrected the runtime of the algorithm based on expander decompositions
+2601.06486,positive,2,"The multi-user interference-related typo in Eqn. (15) is corrected, and simulations are renewed. Presented at Asilomar Conference on Signals, Systems, and Computers, 2025, 5 pages, 4 figures"
+2303.07164,positive,2,"LaTeX: 37 pages, 10 figures; V2: comments added, typos corrected"
+2601.11639,positive,3,"Correct inconsistencies in title capitalization, fix tiny error of one formula and modify it's formatting"
+2405.06036,positive,2,"Accepted version to be published in PRD, typos corrected, cites added"
+2607.13531,positive,2,"26 pages. v2 removes the incorrect claim that the formalization found a gap in the Angluin-Aspnes-Eisenstat (2008) approximate-majority proof: the flawed inequality was internal to our formalization, not their argument. It also corrects the attribution of zeta(3)'s CRN-computability to the Fermi-Dirac integral route. Abstract revised"
+2604.26950,positive,2,"32 pages; simplified proofs, improved exposition, corrected minor typos (results unchanged)"
+2607.13287,positive,2,"34 pages, 4 figures, typos corrected, notation improved"
+2511.10267,positive,4,"Revised to address omissions identified during Lean 4 checks, including clarification of the large-time and small-error regimes used in the asymptotic complexity analysis. The main conclusions remain valid under the clarified assumptions"
+2310.19357,positive,3,Minor typos corrected. 66 pages
+2412.09800,positive,3,"14 pages, 2 figures, 3 tables; corrected typos, added GitHub link, added acknowledgments; editorial changes to improve clarity, corrected typos, replaced GitHub link with repository citation"
+2601.00520,positive,4,28 pages; typos in v4 corrected; proof of Proposition 4.6 corrected; physical applications discussed; assumption that coupling constant be non-negative in Theorem 1.2 removed and proof of no crossings on Γ_1 (for any coupling constant) in section 5 updated
+2410.15014,positive,2,"Typos are corrected, and we emphasize that the main estimate is in fact an $L^{1}$-apriori estimate on complex Monge-Ampere operators"
+2412.02024,positive,4,Published version with typos corrected
+2601.15988,positive,2,"9 pages, to appear, minor typos corrected"
+2412.17583,positive,3,"43 pages, 3rd version (improvement of the error term in the main theorem; appendix added)"
+2606.19577,positive,4,7 pages; Corrected a few misprints
+2611.18317,positive,2,Corrected cross-reference formatting; no mathematical changes. Comments welcome
+2406.08319,positive,3,"This version has minor improvements in the formulation of some mathematical results; also, a few typographical errors have been corrected"
+2601.21072,positive,2,"Accepted for publication in Astronomy and Astrophysics(12 pages, 16 figures, 5 tables). Language editor corrected version"
+2401.14229,positive,2,13 pages. Added references and further discussion of method and results. Figure 15 corrected. Results unchanged
+2511.19138,positive,3,"38 pages, 13 figures. Fixed multiple incorrect references caused by a recurring \cref issue"
+2603.25104,positive,4,"59 pages, 20 figures; (1) Made Theorem 2.7 more complete and elaborate with more detailed properties of the traveling wave profiles; (2) Added a formal proof of Theorem 2.7 at the end of Section 7; (3) Improved writing and presentation throughout Section 7; (4) Corrected a non-essential typo in Lemma 7.5; (5) Added a figure of multiple numerically computed traveling wave profiles in Appendix C"
+2602.06936,positive,2,Corrected version
+2503.23346,positive,2,"12 pages, conference proceedings of the Corfu Summer Institute 2024 ""School and Workshops on Elementary Particle Physics and Gravity"" (CORFU2024) 12 - 26 May, and 25 August - 27 September, 2024 Corfu, Greece. v2: MITP affiliation added, corrected ACT reference, other minor corrections"
+2311.12414,positive,3,"26 pages, 1 figure; v2: 27 pages, some clarifications, typos corrected, references added; v3: 28 pages, some more clarifications and corrections, references added"
+2303.00100,positive,4,"24 pages. Corrected a small error in the proof of Theorem 1.15 from previous versions, updated references"
+2605.23800,positive,2,corrected errors and added references
+2611.16484,positive,2,9 pages. Updated publication information and corrected conference location
+2410.21223,positive,2,"v2: 65 pages, 7 figures. Corrected a major error in Lemma 3.9 and in the application of Lemma 6.2 to the main theorem. Result no longer includes 2-CSPs other than 3-colouring, but we are able to recover all of the boolean CSP cases. The error was in using mappings between algebras to show reductions; we replace this with commutativity gadgets"
+2409.18789,positive,3,"Fixed mistake in the first pair of examples, added references. Updated to match version to be published"
+2602.08766,positive,3,Some typos in Figs.2-4 have been corrected
+2605.30321,positive,3,Corrected incorrect citation
+2409.00646,positive,3,"There is an error in equation 2.14. For equation 2.14 to hold, the function $u$ should be cylindrical"
+2410.10625,positive,3,"grammars and typos corrected, ref. changed, sectioning changed trying to follow reviewers suggestions, numerical results unchanged"
+2602.17618,positive,3,"68 pages + appendix, 10 figures. v3: typos corrected and references added"
+2508.12848,positive,3,This paper has been withdrawn following its merger with arXiv:2610.23441v1. The combined version is available as arXiv:2610.23441v2
+2502.05533,positive,2,"41 pages. Submitted to Bulletin des sciences mathématiques. There was an error concerning the functions related to $β$ in Section 4, which is now fixed, but led to several changes, including the main results. Theorem 2.15 is new and concerns a duality relation"
+2611.01481,positive,2,43 pages. Introduction and comparison with earlier work rewritten. New preliminaries with digit-transition matrices and an example mod 2. Corollary 1.3 sharpened. Missing step added to the proof of Lemma B.4. Remarks added or corrected. Notation unified in Section 7 and Appendix B. Other results and proofs unchanged except for wording. Ancillary files unchanged except SHA256SUMS
+2406.12511,positive,3,"Final version (typos in eqs 19, 20 corrected)"
+2505.23999,positive,2,The statements of the main theorems were found to be incorrect. The Dehn twist along the meridinal curve is not extendible even topologically
+2408.12377,positive,3,"33 pages, 18 figures; v2: typo corrected; v3: improvements of presentation; published version"
+2610.20373,positive,2,27 Pages. Revised version; improved exposition and corrected minor errors
+2512.24627,positive,3,"Revised version. This version presents the construction of the prequantum groupoids $\mathbf{T}_c$ only, for arbitrary connected parasymplectic diffeological spaces. The incorrect claim of the previous version, concerning the group of automorphisms of $\mathbf{T}_ω$, has been removed. The symmetry analysis, is deferred to a subsequent work"
+2611.33545,positive,2,Corrected a typographical error in the first author's surname. No changes to the scientific content
+2508.00052,positive,2,"17 pages (including supplementary material), 6 figures, 2 tables. Improved optimization and clarified the cost function; extended simulations to (L=64); restricted positivity constraints to finite range; removed the post-processing correction factor; broadened the models studied; and added theoretical justification for the shadow ansatz and inversion constant"
+2606.31393,positive,3,"31 pages. Version 3: Corrected the statement of the Schwarz lemma, replaced one hypothesis in some theorems with the weaker $φ$-saturation condition, and defined the Kobayashi $φ$-pseudo-distance in full generality"
+2611.17417,positive,2,"v2: minor changes, Fig.1 added, typos corrected"
+2606.06019,positive,3,"43 pages, 8 figures. v2: Minor edits. References added. v3: Minor edits. Typos corrected, references updated. Version that appears in Universe (more or less)"
+2608.12364,positive,2,Error in Equation 14 has significantly changed the conclusions of the paper
+2408.05549,positive,2,"35 pages + appendices, 2 figures; v2: made clarifications, updated references, corrected typos"
+2510.19397,positive,3,"10 pages, 2 figures; substantially rewritten in v3. The QFT-based correlation criterion in v2 remains a useful necessary test for ruling out universality, but its claimed sufficiency was incorrect. We establish an exact Fourier-absorption criterion, with new nonuniversality results, a constructive four-mode factorization, and approximation bounds"
+2310.03493,positive,3,"37 pages, LaTeX, a few typos corrected (published version)"
+2406.19960,positive,2,"14 pages, 2 figures. Several comments and clarifications, a new panel in Fig.1, and references added, typos corrected, version accepted for publication in Phys. Rev. D"
+2402.11982,positive,2,"10 pages, 1 figure. This version (V2) differs from the first version (V1) in: one reference corrected, five references omitted"
+2306.15077,positive,3,"10 pages, 5 figures. v3: typos and factors of 2 corrected. Matches published version"
+2512.23629,positive,3,"22 pages, 5 figures; v2: typos corrected; v3: matches published version"
+2301.05219,positive,2,"17 pages, v2, corrected wrong references"
+2406.15092,positive,2,Typo is corrected
+2508.03887,positive,2,"16 pages, 4 figures. changes: the exposition has been improved throughout the paper, new figures have been added, and a minor error in a lemma has been corrected"
+2608.26007,positive,2,Issues related to absolute convergence have been fixed; constant in main theorem has been corrected; Link to Lean formalization of part of the local calculations has been added
+2604.12462,positive,2,27 pages. An unnecessary summation is removed from the last section
+2407.00318,positive,6,"21 pages, 4 figures, published in Phys.Lett.B, typos are corrected in the formulas (4.41) and (4.42)"
+2503.15088,positive,3,"23 pages, 4 figures, We corrected an inconsequential error in the proof of lemma 5.6. by compressing Lemmas 5.6, 5.7 and 5.8 into Lemma 5.6"
+2412.09848,positive,3,"31 pages, 10 figures; v3: Add Figure 10 and Table 2 in the final section. Some gaps and typos are corrected. To appear in Transformation Groups"
+2310.16034,positive,2,"6 pages, 5 figures. Simplified Abstract. Correction added to Equation 20. Included additional citations. Corrected a dotted line in Figure 2. The definition of the impact parameter is now self-consistent in Figure 4. Larger labels in Figure 5"
+2306.07155,positive,2,Corrected typographical errors and made minor notational adjustments
+2411.11502,positive,2,"This version should be merged with the final version (arXiv:2411.11508). I'm not sure why we have two versions in history, but now it should be corrected"
+2510.02529,positive,2,"This work has been merged into the manuscript, ""Weighted Null Space Fitting (WNSF): A Link Between the Prediction Error Method and Subspace Identification"" [arXiv:2411.00506]"
+2504.19809,positive,2,"49 pages, 14 figures. A few clarifying paragraphs have been added; misprints have been corrected"
+2309.10903,positive,4,"Corrected some typos, added DOI"
+2405.00914,positive,4,arXiv admin note: This submission has been withdrawn by arXiv administrators due to inappropriate text reuse from external sources
+2301.07801,positive,2,"Fixed a mistake in the construction of the model structures in sections 5-6 of v1; the revised versions now appear as part of the paper ""Double categorical equivalences"" (arXiv:2509.23181). Final version to appear in Transactions of the AMS"
+2303.12843,positive,2,"18 pages, no figures, LaTex; v2: Typos corrected and references updated. Final version to appear in Fortschritte der Physik"
+2307.07850,positive,2,"15 pages, no figures, LaTex; v2 typos corrected"
+2311.12535,positive,2,"10 pages, 5 figures; references corrected, Physical Review template applied"
+2301.01255,positive,2,"A Section of ""Conclusions"" is added. Some mathematical expressions on p. 23 are corrected. Other changes after ""peer reviewing"" have been made. New references are added. This paper reviews some of the content of previous works arXiv:1610.08689 [math-ph], 2107.08846 [math-ph], and 2210.07698 [math-ph], providing new contributions that expand the results of these references. 37 pages"
+2604.22668,positive,2,Major revisions in v2: fixed error in proof of convergence (Section 3) and reduction of control problem to length-minimisation (Section 4). 27 pages
+2404.07396,positive,3,"77 pages, added falsification exercises in section `Post Scriptum:...' with new figures; new title 61 pages, 26 figures; corrected typos"
+2503.09483,positive,4,Accepted for publication in the proceedings of the EUSIPCO 2025 conference; corrected typo in equation (3)
+2404.18474,positive,2,"48 pages, 11 figures, minor typo is corrected"
+2601.12332,positive,2,The proofs of Theorem 3.9 and Lemma 4.1 are incorrect
+2511.10293,positive,4,Corrected the dominating measure to have both atomic and nonatomic parts. Fixed typos. Function extrema and zeroes; Optimization; Poisson point process; Random counting measures; Riemann's zeta function
+2504.01226,positive,3,"Added Corollaries 3.30 and 3.33 Corrected Corollary 1.3, addition of a self-duality condition"
+2305.07563,positive,2,Accepted for publication in Astrophysical Journal. Corrected error in Table 10 and associated Fig 7 in which RP and BP values for the 3 CALSPEC standards had been transposed
+2606.09616,positive,2,Accepted for publication in ApJ. On typo corrected and DOI added
+2409.20285,positive,2,"5 pages, 5 figures; V2: typo corrected in eq. 3.2a"
+2603.11272,positive,3,Error in the calculations
+2508.20128,positive,2,"56 pages, published version, appendix added as the supplementary materials, typos corrected"
+2308.02384,positive,2,"Eq. 18 corrected, now in Eq. 19, discussion on S-parameter added, version accepted for publication in PRD"
+2404.00817,positive,2,"25 pages, 14 figures Corrected calculation errors in Section 8; corrected minor typos"
+2405.03180,positive,2,"16 pages, 9 figures, associated Github link: https://github.com/j4sabuda/Braced-Fourier-Continuation-and-Regression -6/30/2024 update corrected and reworded erroneous figure references, minor typos"
+2308.11064,positive,2,v2 features minor corrections and expanded proofs. Added section 10 to detail a comparison with other existing and possible p-adic Ax-Lindemann theorems. Section 4 is rewritten to remove an incorrect statement (Lemma 4.1.1 of v1); the main results are unaffected
+2407.21329,positive,3,"5 pages, 2 figures, 1 table, typos corrected, version to appear in NPB"
+2608.07680,positive,2,The paper has been withdrawn due to a conflict of interest between the co-authors and the advisor involved in this work
+2605.17156,positive,2,"22 pages, 7 figures, 10 tables. Neural decoder for surface code quantum error correction. Submitted to Quantum"
+2602.16077,positive,2,"34 pages, 20 figures, 4 tables; corrected typos in Fig. 19 and duplicated affiliations"
+2511.01601,positive,2,"Typos corrected, appendix on elliptic curves added. 38 pages"
+2502.18164,positive,2,"Extended introduction, added details on the fixed-point argument and corrected some typos"
+2609.24871,positive,2,The authors have identified errors in the manuscript that affect some of the results and require substantial revision. We therefore withdraw the manuscript while these issues are being corrected
+2411.12545,positive,2,"13 pages, 8 figures, added references, corrected authors list in metadata"
+2608.00046,positive,2,corrected author list metadata formatting
+2402.04714,positive,4,Further typos are corrected
+2311.05684,positive,3,"50 pages; v2: Added references. Added discussion in Section 5 regarding equivalent representatives of the anomalies. Added comparison with previously published results and explicit expressions for the fermionic contributions to the anomalies; v3: typos corrected, published in JHEP"
+2508.13149,positive,3,8 pages + references. v2: Generalized the results to include the *non-uniform* magnetic field and Berry curvature; improved presentation. v3: Corrected numerical error for \tilde Σ_a^{(k)} in Table 1; Added Fig. 1; improved presentation
+2409.13080,positive,3,"31 pages; v3 fixed typos, streamlined derivation of results in section 4; v2 minor typos corrected"
+2604.19611,positive,2,"31 pages, 18 figures. Major changes in V2: the proof of Corollary 5.7 in Version 1 contained a mistake. Now changed into Proposition 5.7 and Corollary 5.8. Theorem 6.1 was broken down into two, and the case of pretzels with a=-2 was deleted as not correctly stated. More details were included in the proof of the nonalternating case. A hyperbolic example for wrapping number was added. Submitted"
+2312.13366,positive,2,"7 pages, 4 figures in main text; 7 pages, 2 figures in supplementary material. Update: Fig. 2(c) incorrectly processed data was corrected, Fig. 4 was extended and guides to the eye were updated, added various clarifications, including a section about the ""open core"" DFT method in the supplement"
+2410.02206,positive,2,The paper was fully revisited. Two new sections were added. Several typos were corrected
+2406.03087,positive,3,"Corrected axes labels on Figs 8-11, slightly reorganized content with 13 pages, 11 figures, and 5 tables"
+2601.09641,positive,3,"Withdrawn by the authors. An audit of the simulation code found an error in the satellite beam-gain model (off-boresight angle computed incorrectly) and a non-standard clutter model, which together produced the reported urbanârural disparity. With these corrected, the main conclusions do not hold."
+2506.19819,positive,3,"17 pages, 7 figures, typos corrected"
+2310.10519,positive,2,The article has been split in two parts. This is Part 1; results unchanged. Part 2 is removed and posted as a separate paper
+2603.19925,positive,2,"This paper has been withdrawn by the authors due to identified issues in the evaluation protocol in Section Exp. , which may affect the interpretation of the experimental results. The authors are preparing a substantially revised version addressing these issues"
+2308.04773,positive,2,"Published at Phys. Rev. D. 28 pages, 8 figures, 11 tables. More compacted version. Appendix removed. Updated bibliography"
+2606.18074,positive,2,"27 pages, 7 figures. Code available at https://github.com/QWE123665/Tensor-based-Second-order-Causal-Discovery Replacement: Corrected typo in author's name"
+2503.08262,positive,2,"Included more references of works in adjacent areas. Discussed in more details the nature of SRLG in experiment dataset. Corrected writing style. in IEEE Transactions on Networking, 2025"
+2602.00990,positive,2,"26 pages, 7 tables. v2: intrareader agreement now compares the same nodule across rounds and is lower with cine images; deep-learning comparator results and between-round p-values (two-sided patient-level bootstrap) recomputed; table misprints corrected; ACR TI-RADS spongiform rule applied; kappa, multireader ROC and size-independent analyses and literature review added. Main finding unchanged"
+2312.12084,negative,3,"25 pages, Comments are welcome, new section 5 added, proof of Lemma 3.10 simplified, typos fixed"
+2606.03964,negative,2,"15 pages, 1 figure, Typos fixed"
+2512.05001,negative,2,"5 pages, 5 figures. Version 2: more references added"
+2312.08812,negative,3,"Revised, New references added, 34 pages"
+2507.06368,negative,3,"5 pages, extensive supplementary material attached. v2: updated references, minor typos fixed. v3: published on PRD with title""Selection toolkit for standard and non-standard GUTs"""
+2508.17629,negative,2,Minor changes made based on the referee report. To appear in the SIAM Journal on Applied Algebra and Geometry. May differ slightly from the published version
+2304.02548,negative,5,16-18 pages; added connection to Firey's worn stones (v2) and clarifying comments concerning the scope of the results (v3). We greatly improved the presentation of the construction of set-dependent Borel measures (v4). Added IMRN DOI and fixed some grammar typos (v5)
+2402.18965,negative,2,"22 pages, 4 figures, minor revisions, references added"
+2308.09550,negative,3,28 pages. Comments welcome; v2 minor changes; v3 final accepted version to appear in JPAA
+2507.03319,negative,2,"v2: improve phrasing of statements, extend discussion, fix typos"
+2609.32866,negative,2,"Minor changes, references added"
+2507.06147,negative,2,"19 pages, no figures; v2: minor changes, references added"
+2310.11197,negative,4,"v1: 25 pages, 7 figures; v2: 25 pages, 7 figures, references added, minor corrections; v3: 32 pages, 8 figures, chapter 5 added; v4: 32 pages, 8 figures, acknowledgments updated"
+2311.16859,negative,3,"67 pages, 22 figures. (v3) Incorporated referee comments and thesis corrections. Fixed gap in proof of Proposition 3.16 (now 3.45). Added new section comparing $f_{n,d}$ and $Φ_{n,d}$. Expanded arguments, improved exposition, minor changes throughout. Accepted version, to appear in Quantum Topology"
+2611.13809,negative,2,18 pages. Minor changes on the last version
+2510.18975,negative,2,"25 pages + Appendices, references added"
+2312.04284,negative,3,"28 pages, 15 figures, many diagrams; v3: minor revision, matching published version"
+2305.03687,negative,3,"12 pages, 8 figures; minor changes and adding of a figure"
+2507.06454,negative,4,"7 pages, 4 figures; v2: references added; v3: model updated; v4: published version"
+2401.04718,negative,2,Correct typos in the caption of Figure 1; Change the project website address. Project page: https://jeanne-wang.github.io/jumpcutsmoothing/
+2307.05277,negative,2,"20 pages, 2 figures; v2: minor changes and added graphics, accepted manuscript"
+2503.12225,negative,2,Minor revision
+2411.13143,negative,2,43 pages. Fixed several typos
+2511.09160,negative,2,Minor changes to match published version
+2611.26115,negative,2,"26 pages, v2: new consequence on the unirationality of Enriques surfaces; new Example 5.9; some minor changes"
+2301.07375,negative,3,11 pages. Minor revision. A new version with more details will be published in the American Mathematical Monthly
+2312.12266,negative,3,"52 pages + appendices, 9 figures. A few comments and references added. JHEP published version"
+2407.08373,negative,3,"29 pages. Updates: several improvements in the geometrical approach, minor typos amended"
+2507.09319,negative,3,"Minor revision, mostly editorial changes. Abstract simplified, Introduction reorganised"
+2411.02226,negative,2,Fixed some typos
+2306.06510,negative,2,ICML 2022; typo corrections
+2601.20187,negative,3,Typos fixed. Final version. 8 pages
+2504.02634,negative,2,"Contribution to the European Strategy for Particle Physics Update 2025-2026. This document is submitted on behalf of the Physics, Experiments and Detectors pillar of the FCC Project, including those who signed the FCC Feasibility Study Report, and those who contributed to the FCC documents referenced herein. (v2 - correct author affiliation, and implement minor changes to appendix.)"
+2504.01574,negative,2,"14 pages including appendix. This version (relative to v1) fixes an important mix-up in the abstract, along with some minor changes"
+2301.05121,negative,3,68 pages; typos fixed bibliography updated and more detail on construction of gPAM model reinstated
+2506.24047,negative,2,"23 pages, no figures, one table of models added, 5 references added, introduction slightly modified, to appear in Classical and Quantum Gravity"
+2506.18992,negative,3,"Version accepted in PDU. Physical discussion improved and references added. 15 pages, 6 figures, REVTeX 4.2, this article is a continuation of arXiv:2506.12139"
+2307.01001,negative,2,"minor changes, accepted for publication in Archiv der Mathematik"
+2606.24309,negative,2,"63 pages, fixed email typo, added missing reference"
+2404.05031,negative,2,"34 + 3 pages, 8 figures; added conditions for tree-level exchanges with an appendix for models in the mixed Higgs-$R^2$ inflation; references added; version matched with publication"
+2309.07591,negative,2,"13 pages, 6 figures. Clarifications and references added"
+2507.01375,negative,5,"57 pages, 22 figures. Published in Environmetrics. New version to fix typos"
+2501.17250,negative,4,"26 pages, fixed typos and Example 4"
+2310.17452,negative,3,"24 pages, 6 figures, 10 tables; typo correction in photon propagator in (26) and in respective Feynman rules in Tables V, VI and Eq.(A.4), with no effect on numerical results and conclusions; clarification added on HECO-photon vertex Feynman rule below (26)"
+2510.16430,negative,4,"30 pages, v4: minor corrections (typos)"
+2401.06053,negative,3,"v3: minor changes, final version, to appear in Inventiones Mathematicae"
+2403.07316,negative,2,"In this version, included a connection to geometric vertex decomposability in the end. Modified the statement of Lemma 3.3, and proof of Theorem 1, along with other minor changes. Set to appear in the Electronic Journal of Combinatorics"
+2503.03918,negative,2,"Revised version, minor changes and correction of typos"
+2303.03931,negative,4,"Final version to appear in the EPJC, 42 pages, 24 figures, references added"
+2402.17584,negative,2,"8 pages, 3 figures; V2: discussion added, references added, version to appear in Phys. Rev. D"
+2307.00414,negative,2,Comments are welcome! v2: some references added
+2308.11701,negative,3,"60 pages, 1 figure; v2: references added and very minor changes; v3: published version"
+2407.08837,negative,2,Minor revision in Physics of the Dark Universe
+2311.12105,negative,3,"1+63 pages, 3 figures. v2,v3: minor changes, references added"
+2508.08195,negative,4,"41 pages, comments welcome! v2: minor typo fixes. v3: fixed email, v4: final published version"
+2506.21207,negative,2,"Minor corrections and formatting for APS submission. 11 pages, 4 figures, to be published in APS Physical Review - Accelerator and Beams"
+2508.11378,negative,2,Revised version. Minor revision after refereeing. Accepted for publication in Astroparticle Physics April 2026
+2308.10945,negative,2,"25 pages, 7 figures; v2: refs added, minor changes. Matches the published version"
+2403.14331,negative,2,"28 Pages, 1 figure and 3 tables. version 2: References added, Published in Nuclear Physics B"
+2510.19652,negative,4,"39 pages plus appendices, v4: references added for section 6, minor typo fixed in section 2.1"
+2308.04281,negative,2,"32 pages, 2 figures, minor changes"
+2403.03321,negative,6,Fixed typos. Identical to the journal version except for a few editorial changes
+2312.05553,negative,2,"Contribution to the proceedings of RADCOR2023, Crieff, Scotland, UK. V2: references added"
+2607.15000,negative,2,v2 corrects a typo in the author metadata
+2410.18173,negative,4,"24 pages + appendices, 4 figures, v4: modified discussion on validity regime of the supergravity approximation, fixed typos"
+2309.12495,negative,3,"53 pages, v3: fixed typos and made minor edits to improve clarity. To appear in Bulletin of the American Mathematical Society"
+2406.01666,negative,2,"25 pages, 14 figures, 3 tables. Accepted for publication in ApJ V2: Minor changes to Figures 7, 8, and 9, and to the text"
+2308.15147,negative,5,"66 pages; v2: clarifications and reference added; v3: definition of geometric T-duality improved, reference added; v4: various improvements, corrections and clarifications, v5: typos fixed; Final version to be published in Communications in Mathematical Physics"
+2406.02581,negative,2,"Minor changes: added references, clarified use of classical solvers over PINNs, minor notation changes. 39 pages, 18 figures"
+2303.00724,negative,3,"74 pages, 3 figures. Fixed typos, to appear in Annals of Probability"
+2410.03283,negative,5,"Minor revision for this version. 36 pages, 6 figures"
+2407.02076,negative,2,"22 pages, revtex macros used. V2: ancillary file updated correcting a typo"
+2411.09748,negative,3,"10 pages, two-column revtex; v2: fixed typos, to appear in Phys. Rev. D; v3: more typos fixed"
+2303.07851,negative,3,"v3: 50 pages, 5 figures, Fixed typos. arXiv admin note: text overlap with arXiv:2012.06801 by other authors"
+2508.20035,negative,2,"14 pages, minor changes. It matches the version published in Phys. Lett. B"
+2410.13093,negative,4,"65 pages, LaTeX; final version (with typos fixed, clarifications and references added); to appear in Annals of Mathematics"
+2511.22437,negative,2,"Minor revision, journal reference added"
+2312.17733,negative,2,"9 pages + references, 6 figures; minor changes, version published in Phys. Lett. B"
+2305.08903,negative,2,"26 pages, 9 figures. Updated with minor changes and clarifications to match the published version"
+2304.04790,negative,3,"v3: References added, 68+10 pages"
+2310.12207,negative,3,"v1: 19 pages + 8 pages appendices, v2: reference added, v3: published version"
+2306.06951,negative,2,"Expository article, 22 pages. Only some changes in formatting were made. To appear in Contemporary Mathematics"
+2403.09521,negative,2,27 pages; references added
+2510.17780,negative,2,More references added
+2407.17255,negative,3,"v1: 13 pages, 5 figures; v2: references added; v3: 14 pages, 7 figures, clarificartions and references added"
+2608.05473,negative,2,"21 pages, 4 figures; minor revision and references added; comments are welcome!"
+2511.02169,negative,2,"v2, 32 pages, 14 figures, minor revisions for correcting a few typos, matched the published version in JHEP"
+2305.01016,negative,7,"26 pages plus appendices, v7 typo fixed"
+2403.17079,negative,2,"14 pages; significant changes to Section 3, minor changes to the rest of the article. To appear in PAMS"
+2606.29694,negative,3,27 pages. Beckner inequalities added. Minor revision and reorganization
+2608.16175,negative,2,Fix some typos
+2502.00122,negative,2,Minor changes made based on the two referee reports. To appear in Discrete & Computational Geometry
+2406.11304,negative,4,"44 pages; v4: sign convention on covariant derivative changed, following ftn. 11 of arXiv:2403.16456; v3: published version, abstract shortened and typos fixed; v2: minor additions"
+2412.11522,negative,2,Final version with minor changes from the previous submission
+2511.17723,negative,4,19 pages. References added since version 3. See version 2 for an extended abstract submitted to FPSAC 2026
+2509.11408,negative,5,"24 pages. Ver 2.: 25 pages. Added relevant bibliography, added examples, typos fixed. Ver 3: there were bad signs. Ver 3: minor corrections and improved bibliography. Ver 4: 26 pages, improved grammar and bibliography"
+2504.03968,negative,2,"19 pages, 4 figures, added references, fixed typos, expanded section 4"
+2312.05009,negative,3,"16 pages, 11 figues, replaced with accepted version, fixed typos"
+2510.02471,negative,2,v2 has minor changes to the presentation
+2402.00098,negative,3,"v1: 25+16 pages, 13 figures; v2: references added; v3: published version"
+2307.16674,negative,2,32 pages; v2: minor changes
+2505.22707,negative,5,"V1: 19 pages + references. V2: New paragraph in the introduction. V3> Typos fixed. V4: Inclusion of the b-field terms in the action. V5: Inclusion of the boost symmetry. Published version: Phys.Rev.D 113 (2026) 8, 086004"
+2501.09578,negative,2,"20 pages ; v2; sections 3.2 , 3.3 added and minor changes"
+2304.13694,negative,2,Fixed some typos and added more detail to some proofs
+2311.17281,negative,2,Fixed minor typos
+2605.09736,negative,2,"29 pages, 3 figures. Section 6 is expanded, references added. Matches the published version"
+2412.02747,negative,2,"32 pages, 4 figures; version accepted for publication in JHEP. Title changed to match the series of papers with arXiv:2501.16423. Typos fixed in the text"
+2306.01068,negative,3,updated affiliation and funding
+2506.08492,negative,2,"v2: 61 pages, minor revision. Accepted for publication by the Journal of Topology"
+2301.02349,negative,2,"13 pages; 5 figures; references added, typos were fixed"
+2407.06236,negative,7,"12 pages, 6 figures, 3 tables. Surrounding discussion elaborated, introduction and conclusions reorganized, abstract re-written accordingly and some additional references added following review (see https://scipost.org/submissions/scipost_202502_00016v2/). Results unchanged"
+2305.10288,negative,2,"32 pages, 12 figures, 1 appendix. v2: references added, published version"
+2503.18561,negative,4,"27 pages, 5 figures. Submitted to the Journal of Functional Programming (JFP). This version updates the formatting to the new Episciences jfp-epi document class"
+2603.12495,negative,2,"v2: minor changes addressing referee's comments; a bug with cleveref in texlive 2025 was also fixed. 30 pages, 14 figures"
+2406.01301,negative,2,"9 pages, 2 figures, LaTex, 2 typos are eliminated in last bracket of (2.5), two brackets are added into (2.6), and relation μ= 1 is inserted into the sentence before (4.50)"
+2503.07656,negative,2,Accepted by ICLR2025; Fix Typo
+2302.07127,negative,2,"32 Pages, AMS Article Style. Revised Preprint, Submitted to Bulletin des Sciences Mathématiques. Includes corrections of some errata and typos, removal of one old Subsection, addition of one new Section and addition of some new material. Supersedes Version 1. Any comments are most welcome"
+2403.14533,negative,2,"20+2 pages, 7 figures. Some typos are fixed and new references are added"
+2503.07117,negative,2,"The document contains the paper (pdflatex, 17 pages), and 10 pdf figures. Minor changes with respect to v1. Final version"
+2401.01246,negative,7,"Final version, 27 pages (main text 12 pages), 1 figure. Source code available at https://github.com/wmkirby1/krylov-analysis-paper-numerics. Typos fixed"
+2405.19390,negative,2,"26 pages, 14 figures, references added"
+2512.04318,negative,3,"69 pages, 16 figures, uses Latex, replaced with version to appear in JHEP. Typo in eq. 9.22 fixed, figures 1 and 2 clarified"
+2407.13177,negative,2,v1: 31 pages + appendices; v2: minor revisions and references added
+2309.07238,negative,3,"17 pages. Version 2: typos fixed, minor improvements in several places. Version 3: a couple of minor issues fixed, final journal version"
+2606.05656,negative,2,"45 pages; v2: minor changes, typos fixed, references added"
+2503.07932,negative,2,Comments are welcome--minor changes in the presentation from v1
+2512.15563,negative,3,"12 pages. v3: Simplified proof of Proposition 3.1, other small changes. v2: Added references, fixed typos"
+2303.02027,negative,3,32 pages. v3 incorporates journal revisions and corrects the introductory integrability assumption to require integrability only at infinity; fixes minor typos. Main results unchanged
+2502.18475,negative,4,Published at NeurIPS 2025. Change with respect to the published version: fixed minor typos and simplified the proof of Theorem 3.3
+2512.20256,negative,2,"v2: Minor revision, with some streamlining: 52 pages. (v1: 57 pages.)"
+2403.15729,negative,3,updated title to have no latex formatting and added acknowledgements
+2305.13383,negative,3,"21 pages. v2, minor revision: added i) an option to hadronize the FIP decay products and ii) two case studies. v3: matches version published in PRD"
+2402.03371,negative,2,"21 pages, 8 figures, typos corected"
+2509.02539,negative,3,"37 pages, 1 figure. References added; typos fixed. Version to appear in JCAP"
+2402.04834,negative,2,"13 pages, 7 figures. Comments are welcome. Version2: minor modifications + typos"
+2505.04719,negative,2,"25 pages, 1 figure. v2: an example of an anomalous group action in 2d has been added. References added"
+2504.17536,negative,2,44 pages including 16 pages of main text and 2 pages of bibliography. This is the full version with proofs of the MFCS'25 article: the main text of the article is identical to the MFCS'25 version up to minor changes
+2512.24045,negative,2,"42 pages, invited review paper, typos fixed, Conclusions extended, two new references added, to be published in IJMPA"
+2507.23739,negative,2,"SO(10) example revisited, References added"
+2502.15657,negative,2,v2 with fixed formatting for URLs and hyperlinks
+2302.06086,negative,3,"To appear at 45th International Conference on Software Engineering (ICSE 2023), camera-ready version, tiny typo fixed"
+2308.16839,negative,2,"24 pages, 4 figures; comments welcome. v2: improved discussion on extending to more generic monodromy data, fixed minor typos"
+2501.12506,negative,2,"18 pages; fixed typos, improved exposition, and added an application"
+2605.18497,negative,2,References update and typos correction. Comments very welcome!
+2302.11863,negative,4,"One more revision requested by SciPost Journal editor in charge, references added, 23 pages, one figure"
+2305.01585,negative,2,"81 page, 2 figures, fixed minor typos"
+2604.15546,negative,2,"12 pages, 7 figures. Prepared for Encyclopedia of Nuclear Physics, references added and small corrections"
+2303.03567,negative,2,fixed typos;
+2310.12316,negative,3,"86 pages, 7 figures. V3: first main result is extended to the case of $Ω^\pm$ being just Borel subsets. Correction of minor typos"
+2603.19359,negative,3,"32 pages, 7 figures, 1 table;v2:minor changes, references updated;v3:typos fixed, matches published version in PRD"
+2505.21186,negative,3,"32 pages, 1 figure, 2 tables. v2: minor changes, references added, introduction expanded, v3: final version, to appear in Annales de l'Institut Fourier"
+2410.21013,negative,4,Typos and grammatical corrections
+2402.05910,negative,3,"18 pages, 2 figures, v2 added citation and fixed typos, v3 clarified wording"
+2404.03001,negative,4,"This DESI Collaboration Key Publication is part of the 2024 publication series using the first year of observations (see https://data.desi.lbl.gov/doc/papers). Minor changes in v4, version accepted for publication in JCAP"
+2609.12869,negative,2,"25 pages, 3 figures, 6 tables; V2: further references added"
+2308.03025,negative,2,19 pages; Proposition 2.7 was rewritten; Other minor changes
+2311.02449,negative,2,"37 pages, contribution to the Encyclopedia of Mathematical Physics, 2nd Edition; v2: references added"
+2310.05626,negative,3,"25 pages + appendix, 5 tables; v2: references added; v3: typos fixed, references added, published version"
+2605.06254,negative,2,"19 pages, minor changes"
+2303.08794,negative,2,"15 pages, 9 figures. Minor changes, added some clarifying remarks. Comments are welcome!"
+2405.11254,negative,2,"v1: 35 pages, 18 figures, v2: references added, minor changes"
+2502.09894,negative,2,"55 pages, 1 appendix. Watch a 4-minute video abstract here: https://youtu.be/Ja-TPYNBujM ; v2: slight rewriting of subsec. 4.1, fixed minor typos"
+2411.09290,negative,3,Fixed some typos
+2312.14597,negative,2,"15 pages, 9 figures, ws-ijmpa style; v2: introduction extended, references added, corresponds to published version"
+2512.17600,negative,2,This new version only corrects some typos
+2406.05713,negative,2,Correction of typos in Section 2 and 6. Improved quality of plots with some modifications to clarify the content
+2507.07511,negative,2,"6 pages, 3 figures; fixed typos"
+2304.00427,negative,2,"7 pages, 3 figures, plus references and appendices Updated to correct mis-ordering of maps in Figure 2 and typo in compactness formula"
+2607.19454,negative,2,8 pages. Typos Fixed
+2506.00377,negative,4,Only formatting has been changed
+2507.07986,negative,3,"changed formatting, added code"
+2502.12240,negative,2,"v1: 13 pages + appendices, 13 figures; v2: references added"
+2311.00628,negative,2,"16 pages, references added, version accepted in the journal"
+2309.06498,negative,2,"24 pages, 6 figures; v2: fixed typos, matches version published in PRD"
+2407.17913,negative,3,"published version, minor changes"
+2602.08494,negative,2,"18 pages, minor changes with respect to the previous version. Accepted for publication in Canadian Mathematical Bulletin"
+2411.19665,negative,3,"Minor revision. 24 pages, 1 figure"
+2304.04724,negative,3,"46 pages, fixed typos and minor issues"
+2306.04588,negative,2,"10 pages, 2 figures, 9 tables. More references added. Accepted by Phys. Rev. D"
+2408.16570,negative,5,Minor corrections; references added

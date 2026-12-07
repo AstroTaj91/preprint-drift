@@ -1,0 +1,121 @@
+item,label,reason
+241,no,Abstracts identical
+242,no,Identical text
+243,yes,Scope changed from absence of b-field to b-field dependent terms
+244,no,Identical apart from markup
+245,no,Identical
+246,yes,Removed claim of first-time global optimization by deterministic method
+247,yes,Removed deep-learning motivation and edge-of-chaos result; added toy model claim
+248,yes,Changed formula for T_c and log argument (mu_0 powers)
+249,yes,Blueprint now claimed to show same result holds; applications added
+250,yes,Removed claims of parallelizability efficient simulability and more complete description
+251,no,Identical
+252,no,Identical
+253,no,Identical
+254,no,Identical
+255,yes,Removed statement that tree shape and size stay fixed
+256,no,Wording only
+257,no,Identical
+258,no,Added qualifier on models; numbers unchanged
+259,yes,Changed mass-difference formula sign and added final-state channels
+260,yes,Added regulator mass; agreement with data now conditional on it
+261,no,Identical
+262,no,Identical
+263,no,Identical
+264,no,Identical
+265,no,Wording only
+266,no,Identical
+267,no,Identical
+268,no,Identical
+269,no,Identical
+270,no,Identical
+271,yes,Square-root scaling replaced by 2/3 power; linear claim recast as bounds
+272,no,Identical
+273,no,Identical
+274,no,Identical
+275,no,Identical
+276,no,Identical
+277,no,Identical
+278,no,Identical
+279,no,Identical
+280,no,Identical
+281,no,Identical
+282,yes,Obstruction quantum-system and automorphism claims replaced
+283,no,Identical
+284,no,Identical
+285,no,Identical
+286,no,Identical
+287,yes,Bounds method and no-smoothness claim changed; Rowland-Yassawi comparison removed
+288,no,Identical
+289,no,Identical
+290,yes,Rigidity result claim replaced by conjecture-follows observation
+291,no,Model name correction only
+292,no,Identical
+293,no,Identical
+294,no,Identical
+295,no,Wording only
+296,no,Identical
+297,no,Identical
+298,yes,Substitution changed from t to 1-t to -t-1
+299,no,Identical
+300,no,Identical
+301,no,Identical
+302,no,Identical
+303,no,Identical
+304,no,Identical
+305,no,Identical
+306,no,Identical
+307,no,Identical
+308,yes,Optimality claims widened and spectral-range claim dropped; new growth-order condition
+309,no,Identical
+310,no,Added contributions only; earlier claims kept
+311,yes,Removed n=2 boundary-zero characterization and foliation claim
+312,no,Identical
+313,no,Identical
+314,no,Identical
+315,no,Identical
+316,no,Identical
+317,yes,Removed KL-divergence overlap contribution; application statement changed
+318,no,Identical
+319,no,Added tachyon setup; bounds unchanged
+320,no,Identical
+321,no,Identical
+322,yes,Dark matter mechanism changed to freeze-in via Higgs portal
+323,no,Identical
+324,no,Added features only; earlier claims kept
+325,no,Added scope and scalability wording; numbers unchanged
+326,yes,Field made spatially varying; Berry and AB phase and relevance claims changed
+327,no,Identical
+328,no,Identical
+329,no,Identical
+330,no,Identical
+331,no,Added holographic remark only
+332,no,Identical
+333,yes,Removed claim of first 3D signature of convective transport
+334,no,Added DMI study; earlier claims kept
+335,no,Identical
+336,no,Identical
+337,no,Identical
+338,no,Identical
+339,no,Identical
+340,no,Same NTT precision claim reworded
+341,no,Identical
+342,no,Identical
+343,no,Casing change only
+344,no,Identical
+345,no,Identical
+346,no,Identical
+347,no,Identical
+348,no,Identical
+349,no,Identical
+350,no,Identical
+351,no,Identical
+352,no,Identical
+353,yes,Removed Euclidean k-rectifiability and Heisenberg results from abstract
+354,no,Rewording only; claims preserved
+355,no,Identical
+356,no,Identical
+357,no,Identical
+358,no,Identical
+359,no,Identical
+360,yes,Removed second-order response claim and no-scalar-metric qualifier
