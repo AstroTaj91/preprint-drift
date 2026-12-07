@@ -67,3 +67,25 @@ Labeller models: Sonnet 5.5 (L1) and Haiku 5.5 (L2); tie-breaker Opus 5.5 (L3).
   papers, and one paper whose export-mirror version list was stale; (3) A2 was committed with the labels, not before
   them; (4) the cleared-cache determinism rerun is not yet done; (5) the ledger cause "other" could be read as
   "our_error" (the tool's design, not a bug, produced the misses). Scoring code: eval/results/score_e1.py.
+
+### A3 (7 Dec 2026, ~09:20 Da Nang): v0.2 validation test, registered before v0.2 is built, before the fresh sample is drawn, and before any tool run on it
+Claim tested: preprint-drift v0.2.0, frozen at a recorded commit before the run, detects substantive first-to-latest
+abstract changes with recall >= 0.80 and false-alarm rate <= 0.20 on a fresh sample. E1 stays as published (KILLED);
+this is a new test of a new version, not a rerun of E1.
+1. **Sample**: the same two pools as E1 (eval_build/pools.json: 13,245 positive, 9,510 negative), minus the 80 E1
+   papers. numpy default_rng(20261208), one generator; positive pool permuted first, then negative; first 60 of each
+   (120 papers). Drawn and fetched (v1 and latest abstract, export.arxiv.org/abs, 3.2 s apart) by an agent that never
+   runs, imports or reads the tool. The latest version number is pinned at draw time.
+2. **Labels** (frozen and committed before the tool runs on the sample): exactly the E1 question and instructions.
+   Labellers work in a folder that holds ONLY the blind input file (items shuffled with seed 778, no ids, no pool,
+   no comments) and the instructions; the item-to-id key is kept elsewhere. L1 Sonnet 5.5, L2 Haiku 5.5, tie-break
+   L3 Opus 5.5 on disagreements. Papers move between classes by label, not pool.
+3. **Run**: the frozen v0.2.0 on all 120, first vs pinned latest version, with a fresh empty cache directory;
+   record headline_drift (any HIGH flag first->latest).
+4. **Pass**: recall >= 0.80 on label-yes papers AND false-alarm rate <= 0.20 on label-no papers. Point estimates
+   decide; Wilson 95% intervals reported. Otherwise KILLED.
+5. **Secondary (reported, never change the verdict)**: frozen v0.1.0 on the same 120 (for comparison); per-flag
+   breakdown; kappa L1-L2; bootstrap (1,000 resamples) of how often each threshold flips; false alarms on label-no
+   papers whose abstract changed; v0.2 in-sample numbers on the 80 E1 papers, labelled as development.
+Zeus p_hold and the Kill Swarm card are logged before the sample is drawn and before any development result of v0.2
+is seen.

@@ -124,3 +124,59 @@ by pair with evidence quoted (truncate long evidence to 300 chars), then the dis
 ## Report back (under 200 words)
 What you built, test count and result, anything in this spec you did not do or changed and why, and what you
 did not run.
+
+---
+
+# Spec amendment v0.2 (lead: Zeus, 7 Dec 2026, ~09:20 Da Nang)
+Why: the pre-registered E1 test was KILLED on recall (15/21). All 6 misses were scope narrowings inside abstract
+sentences that still matched their old version closely (ratio often >= 0.9), so they were rated "reworded, low".
+Development set: the 80 E1 papers (eval/labels_frozen.csv; cached records in ~/.cache/preprint-drift). Any number
+measured on them is IN-SAMPLE and is reported only as development. The claim "v0.2 works" is decided by the
+separate, pre-registered v0.2 validation test on a fresh sample (PROTOCOL.md A3), which the builder never sees.
+
+## New flags (on every matched abstract sentence pair: REWORDED, RESTRUCTURED-with-best-match, and pairs with ratio > 0.95 that are not identical)
+"Claim sentence" = the older sentence contains a claim cue (word-bounded, case-insensitive), e.g. show, prove,
+demonstrate, establish, find/found, obtain, derive, conclude, confirm, predict, imply, coincide, equal, satisfy,
+achieve, outperform, "for the first time", "we present the first", theorem, result(s). The builder keeps one
+documented list. Severity of each new flag: HIGH in a claim sentence, MEDIUM otherwise.
+- `ABSTRACT_SCOPE_NARROWED`: the newer sentence adds restricting content that the older one lacked:
+  (a) a restricting phrase (only, solely, provided, assuming, under the assumption, unless, except, restricted to,
+      limited to, in the case of, whenever, if and only if, where/when/with + a new clause or phrase that was not
+      in the older sentence); or
+  (b) modifier words inserted directly before a kept noun phrase (word-level alignment, e.g. "a regular ring" ->
+      "a complete local regular ring").
+  Evidence: both sentences plus the inserted words.
+- `ABSTRACT_ALTERNATIVE_DROPPED`: the older sentence has a coordinated list ("X or Y", "X and Y", "X, Y and Z",
+  "X/Y") and one item's content words are absent from the newer sentence AND from the newer abstract.
+- `ABSTRACT_CLAIM_WEAKENED`: a strength word in the older sentence is gone from the newer one (every, all, any,
+  each, always, never, general, arbitrary, canonical, unique, uniquely, universal, necessarily, exactly,
+  completely, fully, entirely, optimal, "the first", "for the first time"), OR a hedge is added (may, might,
+  could, possibly, likely, approximately, partially, in some cases, to some extent). The builder keeps one
+  documented list and may trim it if it causes false alarms on the development set, stating which words and why.
+
+## Precision fixes
+- Single generic words (verbs, gerunds, adjectives such as construct, employing, applicable, evaluate, distinct,
+  minimum) never give a HIGH `HEADLINE_TERM_DROPPED`; extend the generic list and/or require that a single-word
+  high term is a technical token or noun-like. Multi-word technical terms keep current behaviour.
+- Consistent renaming: when an old term is replaced by the same new term in every matched sentence that held it
+  (e.g. "integration" -> "composition" throughout), emit `TERM_RENAMED` (low) instead of a dropped-term flag.
+- Asymptotic notation (O(1), O(n log n), Theta(...)) is math, not a number; "O(1)" <-> "constant" is equivalent.
+- `ABSTRACT_NEGATION_CHANGED` stays HIGH only for a polarity flip: the negated clause's content words are still
+  present in the newer sentence. A negated clause deleted outright is left to the other flags.
+- Existing HIGH flags (sentence removed, number changed, term dropped from full text) keep their behaviour unless
+  one of the fixes above applies.
+
+## Rules for the builder
+- Rules must be general language rules. No word, phrase or threshold may be chosen to fit one development paper;
+  every list entry must make sense for any field. The auditor checks this.
+- Tests use invented sentences only (never real arXiv text), including at least 3 positive and 3 negative cases
+  per new flag, and synthetic paraphrases that must NOT raise any new HIGH flag.
+- Add `dev/score_dev.py`: runs the tool on the 80 development papers from the local cache (offline) and prints a
+  confusion table for v0.1 behaviour (git tag v0.1.0-eval logic is not needed; use the stored E1 reports in
+  /home/claude/drift/e1/reports for v0.1) and for v0.2, plus per-flag hit and false-alarm counts. Output written
+  to dev/dev_results.md and clearly titled "IN-SAMPLE DEVELOPMENT RESULTS - not a validation".
+- E0 must still pass: arXiv:2611.34924 v1->v3 still gives headline_drift true with the same high flags.
+- Bump version to 0.2.0 (pyproject, __init__, report tool.version). Update README "Flags" table and AGENTS.md.
+- Must NOT: read anything under /home/claude/drift/v02_validation/ or /home/claude/drift/labels*/; run git; touch
+  eval/; weaken or delete existing tests (list any changed test and why); make network calls beyond the cache
+  (if a cache miss forces a fetch, use the tool's polite fetcher, export.arxiv.org only, and say so).
