@@ -1,0 +1,5 @@
+item,label,reason
+39,yes,"Recovery claim strengthened: ""good recovery"" became ""excellent sparse recovery results""."
+81,yes,"""Satisfactory quality"" became claimed superiority; convergence now ""under mild conditions""."
+86,yes,Scope narrowed from general (d+1) dimensions to d>=3; ensemble dependence added.
+101,yes,"Diameter claim weakened to ""typical diameter""; new bivariate normal rate added."

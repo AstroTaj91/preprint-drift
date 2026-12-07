@@ -134,3 +134,21 @@ Secondary analyses added from the objections. None changes the pass rule in A3.4
   hoc): a word-number change ("two examples" -> "an example"), a strengthened claim, a prepositional narrowing ("in the
   ... limit of"), and others with only medium flags.
 - Files: eval/v02_validation/results/.
+
+### Trace audit and errata (7 Dec 2026, after the result)
+- **Trace audit (fresh Fable 5.2): REPORT WITH FLAGS.** Every headline number reproduced; event order confirmed from
+  commit times (UTC): A3 02:08:12 < card 02:09:22 < forecast 02:10:01 < sample draw 02:10:27 < labels 02:25:51 <
+  freeze 03:07:50 < run 03:08:03 < scoring-script commit 03:10:26 < results 03:58:40; all 120 v0.2 and v0.1 reports
+  reproduced offline. Report: eval/v02_validation/results/trace_audit_fable.md.
+- **Erratum, label-stability check:** the first scoring script fell back to the frozen label for every rerun flip, so
+  the "verdict unchanged" line in the Outcome was true by construction and A3.1 was not carried out. Done properly
+  after the audit: the 4 items where the L1 rerun disagreed with L2 went to a fresh blind Opus 5.5 tie-break
+  (L3b.csv); it labelled all 4 the same as the frozen labels, so the rerun-based label set equals the frozen set and the
+  verdict (26/33, 7/87) is unchanged.
+- **Erratum, times:** the clock times written in the prose of A3.1 and A4 were estimates and run 12–43 minutes late;
+  the commit timestamps above are authoritative.
+- **Disclosure, dev-informed words:** v0.2's entire gain over v0.1 on this sample (one paper) came through a claim cue
+  the lead added after reviewing development misses; without those entries v0.2 scores 25/33 and 7/87.
+- **Fragility:** the baseline's margin depends on difflib settings (autojunk off: 26/33, 4/87); the test's recall
+  interval (±0.135) is wider than A3.1's ±0.12, so the test has limited power; 67 of 120 pairs are identical, and
+  "any abstract change" scores 33/33 recall with 20/87 false alarms; labels are LLM-only (kappa 0.84 on changed pairs).
