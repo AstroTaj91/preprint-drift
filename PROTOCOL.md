@@ -152,3 +152,17 @@ Secondary analyses added from the objections. None changes the pass rule in A3.4
 - **Fragility:** the baseline's margin depends on difflib settings (autojunk off: 26/33, 4/87); the test's recall
   interval (±0.135) is wider than A3.1's ±0.12, so the test has limited power; 67 of 120 pairs are identical, and
   "any abstract change" scores 33/33 recall with 20/87 false alarms; labels are LLM-only (kappa 0.84 on changed pairs).
+
+### A5 (7 Dec 2026, afternoon Da Nang): v0.3 validation test, registered before the v0.3 build, the sample draw and any run
+Claim: preprint-drift v0.3.0 (multi-resolution scorer, SPEC v0.3), frozen at a recorded commit before the run, has
+recall >= 0.80 and false-alarm <= 0.20 for substantive first-to-latest abstract changes on a fresh sample.
+1. Sample: pools.json minus the 200 papers already used (E1 80, v0.2 validation 120); numpy default_rng(20261209),
+   positive pool permuted first, then negative; first 180 of each (360 papers; expected about 95 label-yes from past
+   yield of 27%). Drawn and fetched by an agent blind to the tool, as in A3.1. Latest version pinned at draw time.
+2. Labels: as A3.2 (same instructions; blind folder with only the shuffled file, seed 779; L1 Sonnet 5.5, L2 Haiku 5.5,
+   L3 Opus 5.5 tie-break; L1 rerun with its own tie-break for stability), frozen and committed before any tool run.
+3. Run: frozen v0.3.0 in --abstract-only mode (its verdict is defined on abstracts and titles only), fresh cache.
+4. Pass: recall >= 0.80 AND false-alarm <= 0.20, point estimates; Wilson intervals reported. Otherwise KILLED.
+5. Secondary (never change the verdict): baseline ratio < 0.95 on cleaned and raw abstracts; frozen v0.2.0 (full mode,
+   if time allows); "any change" rule; pool split; label-stability verdict; bootstrap; ROC of drift_score.
+6. If label-yes count is below 80, the test still runs and the paper states the lower power.

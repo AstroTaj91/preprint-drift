@@ -180,3 +180,48 @@ documented list. Severity of each new flag: HIGH in a claim sentence, MEDIUM oth
 - Must NOT: read anything under /home/claude/drift/v02_validation/ or /home/claude/drift/labels*/; run git; touch
   eval/; weaken or delete existing tests (list any changed test and why); make network calls beyond the cache
   (if a cache miss forces a fetch, use the tool's polite fetcher, export.arxiv.org only, and say so).
+
+---
+
+# Spec amendment v0.3: multi-resolution drift (lead: Zeus, 7 Dec 2026, afternoon Da Nang)
+Why: v0.2 failed its validation (recall 26/33) and a one-line baseline (whole-abstract SequenceMatcher ratio < 0.95)
+beat both v0.1 and v0.2 (29/33, 6/87). Word rules alone see too little; change magnitude alone cannot see a one-word
+narrowing ("two examples" -> "an example"). v0.3 reads the change at several resolutions at once and combines them
+with one small, transparent, fitted scorer.
+
+## Resolutions (features, each computed on cleaned abstracts, plus the title)
+Cleaning first: strip LaTeX commands and macro fragments, URLs, DOIs, arXiv ids, emails, markup; normalise whitespace,
+quotes, dashes, case. (All 7 v0.2 false alarms came from such tokens read as dropped terms.)
+- R1 character: 1 - SequenceMatcher ratio of the cleaned abstracts (autojunk off).
+- R2 word: fraction of content-word stems (stop words removed) added or removed, both directions.
+- R3 sentence: count of old sentences with no match (removed), new sentences with no match (added), and claim
+  sentences (v0.2 claim cues) whose content changed.
+- R4 claim atoms: the multiset of "atoms" in claim sentences: numbers (digits and number words: one..twenty,
+  dozens, hundred(s), thousand(s), single, double, twice, half), units with their numbers, quantifiers and strength
+  words, hedges, negations, comparatives and superlatives (better, faster, first, largest, state-of-the-art ...),
+  modal strength (prove/show vs suggest/indicate), and scope phrases ("in the ... limit", "for ...", "under ...",
+  "with ...", "aged/older/younger than ...", "only", post-noun "that/which/whose" restrictions). Feature: number of
+  atoms added, removed or changed between versions, and whether any changed atom is a number.
+- R5 title: title changed (cleaned ratio < 0.98) and title content words dropped.
+- Keep all v0.2 flags as explanations.
+
+## Verdict
+- drift_score = logistic(w . features), at most 10 features, fitted on the 200 development papers (E1 80 + v0.2
+  validation 120, both already spent), L2-regularised, with feature standardisation; coefficients and threshold are
+  stored in the package as plain numbers with the fitting script and data in dev/.
+- headline_drift = drift_score >= threshold, where the threshold is chosen inside 5-fold stratified cross-validation
+  (seed 20261207) to maximise recall subject to false-alarm <= 0.12 on held-out folds (a safety margin below 0.20).
+- Identical cleaned abstracts and titles always give drift_score 0 and headline_drift false.
+- The verdict depends only on the abstracts and titles. Body-level flags are kept as explanations and never change
+  the verdict. An `--abstract-only` mode fetches only the abs pages; it must give the identical verdict and score.
+- Report: drift_score, headline_drift, the ranked list of the atoms and flags that contributed most, and a one-line
+  plain-English "what changed" summary built from them (no LLM).
+
+## Rules for the builder
+- Report cross-validated recall and false-alarm (out-of-fold, with Wilson intervals) on the 200 papers, the same for
+  the baseline (ratio < 0.95) for comparison, and the fitted coefficients. In-sample numbers are labelled in-sample.
+- Simple and readable: standard library plus numpy only for the fit (no scikit-learn needed); no LLM, no network model.
+- Tests on invented text only; existing tests must keep passing except where v0.3 changes the verdict definition
+  (list each such test and why).
+- Same prohibitions as v0.2: never read /home/claude/drift/v03_validation/; no git; no network beyond the tool's own
+  polite fetcher on a cache miss.
