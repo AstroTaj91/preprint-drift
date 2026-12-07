@@ -1,0 +1,5 @@
+item,label,reason
+28,no,Only adds new sign-dependence finding; all v1 claims still stand
+95,yes,Scope narrowed: theorem now restricted to characteristic p
+100,yes,"""In line with"" weakened to ""closer agreement""; new orders-of-magnitude claim"
+110,yes,"Removed ""compare five classical schemes""; Gusto mention dropped"
