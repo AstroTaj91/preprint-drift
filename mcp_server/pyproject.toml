@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "preprint-drift-mcp"
+version = "0.1.0"
+description = "MCP server for preprint-drift: lets AI agents check arXiv preprints for headline drift, with a citation on every result."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Taj Sarin, Tempus Innovation Corp." }]
+dependencies = [
+  "preprint-drift @ git+https://github.com/AstroTaj91/preprint-drift.git",
+  "mcp>=1.10",
+  "anyio>=4",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+preprint-drift-mcp = "preprint_drift_mcp.server:main"
+
+[project.urls]
+Repository = "https://github.com/AstroTaj91/preprint-drift"
+Software-DOI = "https://doi.org/10.5281/zenodo.24911940"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
