@@ -89,3 +89,17 @@ this is a new test of a new version, not a rerun of E1.
    papers whose abstract changed; v0.2 in-sample numbers on the 80 E1 papers, labelled as development.
 Zeus p_hold and the Kill Swarm card are logged before the sample is drawn and before any development result of v0.2
 is seen.
+
+#### A3.1 (7 Dec 2026, ~09:40 Da Nang; after the registered forecast p_kill 0.55, ledger 6687b90, and an unregistered objection check, run 47733940225; before the sample exists in full, before labels and before any tool run on it)
+Secondary analyses added from the objections. None changes the pass rule in A3.4.
+- Recall and false-alarm Wilson intervals, and the bootstrap, are reported next to the verdict; if the recall interval
+  is wider than ±0.12 the paper says the test has limited power, whichever way it goes.
+- v0.2 development-set numbers for headline_drift exactly as frozen (HIGH flags only) are recorded before the run.
+- False-alarm rate is also reported by pool (error pool vs typo pool).
+- Label stability: L1 is run a second time on the same blind file; label flips are counted and the verdict is
+  recomputed with the second labels as a sensitivity check.
+- Baseline: "headline_drift = true when the whole-abstract difflib SequenceMatcher ratio between v1 and latest is
+  below 0.95" (threshold fixed now), scored on the same 120 papers. If it matches v0.2 on both rates, the paper says
+  the rule set adds nothing over it.
+- Optional human check (Taj): relabel a random 30 of the 120 (seed 30) from the blind file; agreement with the frozen
+  labels is reported as kappa. Not required for the verdict.
