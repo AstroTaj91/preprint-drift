@@ -7,7 +7,7 @@ import pytest
 
 # Lead (7 Dec 2026): known v0.2.0 limitations after the second and final audit round. Kept as strict xfail so CI stays
 # green and the tests turn into errors if a later version fixes them. Taj chose to freeze v0.2.0 with these open.
-pytestmark = pytest.mark.xfail(strict=True, reason="known v0.2.0 limitation (audit round 2)")
+KNOWN = pytest.mark.xfail(strict=True, reason="known v0.2.0 limitation (audit round 2)")
 
 from preprint_drift.extract import VersionRecord, split_sentences
 from preprint_drift.report import build_report
@@ -30,6 +30,7 @@ def high_codes(old, new):
     ("We find that the treatment helps the patients in our cohort.",
      "We find that the treatment helps the diabetic patients in our cohort."),
 ])
+@KNOWN
 def test_narrowing_inside_definite_noun_phrase_is_still_high(old, new):
     """HIGH (recall regression introduced by fix c). A modifier after the/this/these/its/our is now always
     MEDIUM, so 'the graphs' -> 'the planar graphs' in a claim sentence no longer gives headline drift. It was
