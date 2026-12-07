@@ -179,3 +179,20 @@ recall >= 0.80 and false-alarm <= 0.20 for substantive first-to-latest abstract 
   never read them. 76 yes is below the planned ~95 (230 of 360 abstracts are identical); A5.6 applies.
 - Pass line on this sample: recall >= 61/76 and false alarms <= 56/284.
 - Run: frozen v0.3.0 --abstract-only on the 360, first vs pinned latest, fresh empty cache; then the A5.5 secondaries.
+
+### Outcome of the v0.3 validation test (7 Dec 2026, ~16:40 Da Nang; commit times authoritative)
+- **PASSED.** Frozen v0.3.0 (ed2604b; src identical at e9d7507), --abstract-only, 360/360 reports, fresh cache:
+  recall 67/76 = 0.88 (Wilson 95% 0.79–0.94); false alarms 20/284 = 0.07 (0.05–0.11). With rerun-based labels:
+  65/74 = 0.88 and 22/286 = 0.08, also passing. Bootstrap: recall below 0.80 in 1.7% of 1,000 resamples; false alarms
+  above 0.20 in 0%.
+- **Run interruptions:** the cloud environment restarted three times (after 87, 211 and 289 papers). Each time the same
+  script resumed, skipping existing reports (all JSON valid) with the tool source unchanged; run_meta.txt logs each start
+  (07:36, 08:07, 08:47, 09:17 UTC; end 09:34 UTC).
+- **Secondary (A5.5):** raw ratio < 0.95 baseline 64/76, 25/284 (also passes); cleaned-ratio baseline 62/76, 24/284;
+  **"any abstract change" rule 76/76, 54/284 = 0.19, which also passes the bar**, because 230 of 360 abstracts are
+  identical. Among the 54 label-no papers whose abstract changed, v0.3 false-alarms on 20 (0.37) versus 54 (1.00) for
+  the any-change rule. ROC AUC of drift_score 0.969. False alarms by pool: error 14/129, typo 6/155. Kappa L1–L2 0.87;
+  L1 rerun flipped 9 labels before tie-breaks (4 after).
+- **Plain reading:** v0.3 meets the pre-registered bar on a fresh sample and beats both ratio baselines on both rates,
+  but the bar itself is weak on samples where most abstracts never change; the informative comparison is precision
+  among changed abstracts, where v0.3 is far better than "any change" and modestly better than the ratio baseline.
