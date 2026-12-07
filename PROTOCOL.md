@@ -103,3 +103,19 @@ Secondary analyses added from the objections. None changes the pass rule in A3.4
   the rule set adds nothing over it.
 - Optional human check (Taj): relabel a random 30 of the 120 (seed 30) from the blind file; agreement with the frozen
   labels is reported as kappa. Not required for the verdict.
+
+### A4 (7 Dec 2026, ~10:50 Da Nang): v0.2.0 frozen, before any tool run on the validation sample
+- Frozen tool: commit 4a43bd0 (code identical to what runs). Build: Opus 5.5; audits: Fable 5.2, two rounds (26 then
+  3 failing tests; all round-1 cases fixed with audit tests unchanged; one round-2 HIGH case, a modifier inserted inside
+  a definite noun phrase, kept as a strict-xfail known limitation). Taj chose to freeze at the two-round limit.
+- Development (in-sample, 80 E1 papers): recall 18/21, false alarms 1/59 as shipped; 16/21 and 0/59 without the list
+  entries added after reviewing development misses (almost, nearly; construct, compute, classify, characterize,
+  determine). Fable's invented stress corpus: false alarms 0/44, recall 22/26 (optimistic: the builder fixed against it).
+- Validation sample and labels committed at eb71353 (33 yes / 87 no) before this freeze; the builder and auditor never
+  read them.
+- Lead disclosures: (1) while checking the label files the lead read two labellers' one-line reasons for two
+  validation items; no rule was added after that. (2) In the round-2 brief the lead told the auditor that post-noun and
+  prepositional narrowings stay uncovered in this release; this can only lower v0.2's validation score. (3) The label
+  commit eb71353 carries Taj's name as git author, though an agent made it.
+- Run: frozen v0.2.0 on the 120, first vs pinned latest version, fresh empty cache directory; then v0.1 (574f619) on
+  the same cache, offline, for comparison. Scoring script committed with the results.
