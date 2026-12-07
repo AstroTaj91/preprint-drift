@@ -1,0 +1,81 @@
+item,label,reason
+1,no,Identical or wording/formatting/added detail only
+2,no,Identical or wording/formatting/added detail only
+3,no,Identical or wording/formatting/added detail only
+4,no,Identical or wording/formatting/added detail only
+5,no,Identical or wording/formatting/added detail only
+6,no,Identical or wording/formatting/added detail only
+7,no,Identical or wording/formatting/added detail only
+8,no,Identical or wording/formatting/added detail only
+9,no,Identical or wording/formatting/added detail only
+10,yes,Sufficient-only criterion for n>=3; bounds and results restated or changed
+11,yes,"Abstract entirely rewritten; BLEU/ROUGE results removed, new findings"
+12,no,Identical or wording/formatting/added detail only
+13,yes,Absence of intersections weakened; inconsistent involution finding added
+14,no,Identical or wording/formatting/added detail only
+15,yes,Results changed: true generalized SUGRA examples; Killing vector findings added
+16,no,Identical or wording/formatting/added detail only
+17,no,Identical or wording/formatting/added detail only
+18,no,Identical or wording/formatting/added detail only
+19,no,Identical or wording/formatting/added detail only
+20,no,Identical or wording/formatting/added detail only
+21,no,Identical or wording/formatting/added detail only
+22,yes,Upper-limit bound replaced by proven limit with chi(M); main claim changed
+23,no,Identical or wording/formatting/added detail only
+24,no,Identical or wording/formatting/added detail only
+25,no,Identical or wording/formatting/added detail only
+26,no,Identical or wording/formatting/added detail only
+27,no,Identical or wording/formatting/added detail only
+28,yes,Saturation result now qualified with tensionless brane
+29,yes,0.5% multi-photon figure removed; claims reframed
+30,yes,Strong performance strengthened to outperforms baselines; sample count added
+31,no,Identical or wording/formatting/added detail only
+32,no,Identical or wording/formatting/added detail only
+33,no,Identical or wording/formatting/added detail only
+34,no,Identical or wording/formatting/added detail only
+35,yes,"Functors left/right, linear groups, ideals changed; corack comparison removed"
+36,no,Identical or wording/formatting/added detail only
+37,no,Identical or wording/formatting/added detail only
+38,no,Identical or wording/formatting/added detail only
+39,no,Identical or wording/formatting/added detail only
+40,no,Identical or wording/formatting/added detail only
+41,yes,One region became one pair of regions; description corrected
+42,no,Identical or wording/formatting/added detail only
+43,yes,Abstract replaced; different main results and removed commutator necessity claim
+44,no,Identical or wording/formatting/added detail only
+45,no,Identical or wording/formatting/added detail only
+46,no,Identical or wording/formatting/added detail only
+47,no,Identical or wording/formatting/added detail only
+48,no,Identical or wording/formatting/added detail only
+49,yes,"Main results replaced; window/photon-budget numbers removed, new theorems"
+50,no,Identical or wording/formatting/added detail only
+51,no,Identical or wording/formatting/added detail only
+52,yes,Scope narrowed from back-door or front-door to back-door only
+53,no,Identical or wording/formatting/added detail only
+54,yes,Claim weakened to (almost) always; theoretical framing changed
+55,yes,Numerical results changed or removed; verification claims and findings altered
+56,no,Identical or wording/formatting/added detail only
+57,no,Identical or wording/formatting/added detail only
+58,no,Identical or wording/formatting/added detail only
+59,no,Identical or wording/formatting/added detail only
+60,no,Identical or wording/formatting/added detail only
+61,no,Identical or wording/formatting/added detail only
+62,no,Identical or wording/formatting/added detail only
+63,no,Identical or wording/formatting/added detail only
+64,no,Identical or wording/formatting/added detail only
+65,no,Identical or wording/formatting/added detail only
+66,yes,Upper limit range changed from 4.2 to 4.3e-8
+67,no,Identical or wording/formatting/added detail only
+68,no,Identical or wording/formatting/added detail only
+69,yes,Removed spectra-as-presheaf-category result and no-localization claim
+70,no,Identical or wording/formatting/added detail only
+71,no,Identical or wording/formatting/added detail only
+72,no,Identical or wording/formatting/added detail only
+73,yes,Scope changed to complete local regular ring; mixed characteristic result added
+74,yes,Claim changed to quadratic HDDT related to DFT+ up to redefinitions
+75,no,Identical or wording/formatting/added detail only
+76,no,Identical or wording/formatting/added detail only
+77,yes,"Results changed: trap assumption, upper invariant law, contact process result"
+78,no,Identical or wording/formatting/added detail only
+79,no,Identical or wording/formatting/added detail only
+80,no,Identical or wording/formatting/added detail only

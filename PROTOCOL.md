@@ -59,3 +59,11 @@ Labeller models: Sonnet 5.5 (L1) and Haiku 5.5 (L2); tie-breaker Opus 5.5 (L3).
   terms, numbers, sentences, negation) as drift gives recall 18/21 = 0.86 and false-alarm 12/59 = 0.20 on this same
   sample. Any such rule needs a new pre-registration and a fresh sample.
 - Kill Swarm: p1-m13-drift-eval resolved killed (cause: other), kill-swarm 193d5c9.
+- **Pre-publication trace audit (zeus-self-audit, fresh Opus): REPORT WITH FLAGS.** Headline numbers recomputed
+  exactly; the sample redrawn from the seed matched. Flags: (1) the first labellers' folder also held the item-to-id key;
+  an isolated relabel (two fresh labellers, Sonnet and Haiku, only the blind file) agreed with the frozen labels on all
+  76 items where the two agreed, and scoring on those 76 gives recall 14/18 = 0.78 and false-alarm 2/58 = 0.03, so the
+  verdict is unchanged (files eval/relabel_isolated_R*.csv); (2) 6 PDF and 4 abstract-only version records across 7
+  papers, and one paper whose export-mirror version list was stale; (3) A2 was committed with the labels, not before
+  them; (4) the cleared-cache determinism rerun is not yet done; (5) the ledger cause "other" could be read as
+  "our_error" (the tool's design, not a bug, produced the misses). Scoring code: eval/results/score_e1.py.

@@ -1,0 +1,81 @@
+item,label,reason
+1,no,identical
+2,no,only code name typography HBT+HERONS to HBT-HERONS
+3,no,identical
+4,no,rewording of main results sentence only
+5,no,identical
+6,no,identical
+7,no,identical
+8,no,identical
+9,no,identical
+10,yes,scope and results changed: necessity fails n>=3; homogeneity; dimension bound reframed
+11,yes,entirely different claims: reasoning-trace leakage replaces BLEU/ROUGE results
+12,no,minor wording only
+13,yes,conclusion changed: intersections now absent; inconsistent involution found and fixed
+14,no,identical
+15,no,added context and detail; earlier claims stand
+16,no,identical
+17,no,identical
+18,no,spelling and punctuation only
+19,no,identical
+20,no,identical
+21,no,identical
+22,yes,upper-bound limsup replaced by exact limit with chi(M); new results
+23,no,identical
+24,no,identical
+25,no,identical
+26,no,identical
+27,no,identical
+28,yes,twice Bekenstein-Hawking result now qualified by tensionless brane
+29,yes,0.5% multi-photon figure removed; claims reframed to broadband single-photon emission
+30,yes,added 8.8M samples; performance strengthened to outperforms baselines
+31,no,wording and added evaluation detail; claims stand
+32,no,identical
+33,no,novelty phrasing softened to well known; results unchanged
+34,no,added detail and extensions; original claim stands
+35,yes,canonical Leibniz algebra changed to left/right; groups changed; corack comparison dropped
+36,no,identical
+37,no,terminology swap integration to composition and state to data
+38,no,identical
+39,no,LaTeX formatting only
+40,no,identical
+41,no,minor phrasing corrections; conclusions unchanged
+42,no,identical
+43,yes,main results replaced: weight factorization; commutator necessity claim removed
+44,no,identical
+45,no,identical
+46,no,identical
+47,no,identical
+48,no,identical
+49,yes,rewritten; specific 6.91 to 3.23 ns result and zero-admission claim removed
+50,no,identical
+51,no,adds intramolecular scope mention; claims stand
+52,yes,front-door criterion removed from scope
+53,no,identical
+54,yes,always find weakened to almost always; framing changed
+55,yes,specific numbers and mechanism claims changed or removed; new 14-arm claim
+56,no,identical
+57,no,added section detail; earlier claims stand
+58,no,identical
+59,no,identical
+60,no,identical
+61,no,identical
+62,no,added detail on threshold replacement; wording fixes
+63,no,identical
+64,no,added exactness detail; earlier claims stand
+65,no,identical
+66,yes,upper limit range changed from 4.2 to 4.3 e-8
+67,no,identical
+68,no,identical
+69,yes,spectra presheaf equivalence and no-Bousfield-localization claim removed
+70,no,averaged value to average only
+71,no,identical
+72,no,identical
+73,yes,renamed BCM-thresholds; ring scope narrowed; mixed characteristic result added
+74,yes,main result changed from DFT+ via both mappings to quadratic HDDT relation
+75,no,formatting only
+76,no,typography Na I only
+77,yes,rewritten with new results on trap assumption and contact process
+78,no,identical
+79,no,added detail on optimal approximation; claims stand
+80,no,identical

@@ -1,0 +1,81 @@
+item,label,reason
+1,no,Identical abstracts
+2,no,Notation change only HBT+HERONS to HBT-HERONS; numbers unchanged
+3,no,Identical abstracts
+4,no,Wording only; formulas and fixed-point result unchanged
+5,no,Identical abstracts
+6,no,Identical abstracts
+7,no,Identical abstracts
+8,no,Identical abstracts
+9,no,Identical abstracts
+10,yes,Rationality now only sufficient; degree and dimension claims reframed
+11,yes,Numerical BLEU and ROUGE results removed; abstract now makes different claims
+12,no,Drops the word new and minor wording; results retained
+13,yes,Self-intersection claim reversed as inconsistent involution; smooth result added
+14,no,Identical abstracts
+15,yes,Generalized supergravity claim qualified; scope of true GSE models changed
+16,no,Identical abstracts
+17,no,Identical abstracts
+18,no,Wording and spelling only; decoherence results unchanged
+19,no,Identical abstracts
+20,no,Identical abstracts
+21,no,Hyphenation only; all discrimination results unchanged
+22,yes,Upper bound became exact limit with new value 8 pi (chi minus V)
+23,no,Identical abstracts
+24,no,Identical abstracts
+25,no,Identical abstracts
+26,no,Wording only; infinitesimal braiding results unchanged
+27,no,Identical abstracts
+28,yes,Twice-entropy claim restricted to tensionless brane; first-time claim dropped
+29,yes,Multi-photon emission 0.5 percent result removed from abstract
+30,yes,Strong performance became outperforms baselines; new 8.8M figure added
+31,no,Adds wide-area network context; protocol bounds and claims stand
+32,no,Identical abstracts
+33,no,Wording only; same Kerr-Schild claims retained
+34,no,Adds extensions and detail; original hypercontractivity claim stands
+35,yes,Single functor became left and right functors; comparison sentence removed
+36,no,Identical abstracts
+37,no,Terminology changed from integration to composition; claims unchanged
+38,no,Identical abstracts
+39,no,Notation change only; same results and interpretation
+40,no,Identical abstracts
+41,yes,Description changed from one asymptotic region to one pair of regions
+42,no,Identical abstracts
+43,yes,Abstract replaced; variable-exponent extrapolation claims removed
+44,no,Identical abstracts
+45,no,Identical abstracts
+46,no,Identical abstracts
+47,no,Identical abstracts
+48,no,Identical abstracts
+49,yes,Photon-budget half-width numbers 6.91 to 3.23 ns removed
+50,no,Identical abstracts
+51,no,Scope broadened to intramolecular; intermolecular claim retained
+52,yes,Front-door criterion dropped from claimed scope
+53,no,Identical abstracts
+54,yes,Always-reaches-threshold claim weakened to almost always
+55,yes,Several quantitative results removed or changed in latest abstract
+56,no,Identical abstracts
+57,no,Adds a final section; earlier bump claims stand
+58,no,Identical abstracts
+59,no,Identical abstracts
+60,no,Identical abstracts
+61,no,Identical abstracts
+62,yes,Threshold lifted changed to replaced by smooth increase
+63,no,Identical abstracts
+64,no,Adds validation claims; original reduction claim stands
+65,no,Identical abstracts
+66,yes,Upper limit changed from 4.2 to 4.3 times 10^-8
+67,no,Identical abstracts
+68,no,Identical abstracts
+69,yes,Spectra equivalence result and no-localization sentence removed
+70,no,Wording only; average of resonant modes unchanged
+71,no,Identical abstracts
+72,no,Identical abstracts
+73,yes,Scope changed to BCM-thresholds in complete local regular rings
+74,yes,Claim narrowed to quadratic order up to field redefinitions
+75,no,Identical content; only notation formatting changed
+76,no,Only typography changed; numbers and claims identical
+77,yes,Adds empty-state-trap assumption and new invariant-law results
+78,no,Identical abstracts
+79,no,Adds the word optimally; rates and optimality claims unchanged
+80,no,Identical abstracts

@@ -1,0 +1,81 @@
+item,label,reason
+1,no,Abstracts identical
+2,no,Only typographic hyphen change in method names
+3,no,Identical
+4,no,Rewording only; same formulas and Wallis result
+5,no,Identical
+6,no,Identical
+7,no,Identical
+8,no,Identical
+9,no,Identical
+10,yes,Bryant criterion reframed and degree bound now claimed sharp
+11,yes,Original BLEU and ROUGE results and merging method removed; new trace-leakage focus
+12,no,Only dropped the word new
+13,yes,Self-intersection claim reversed with inconsistent involution explanation added
+14,no,Identical
+15,yes,Supergravity claim narrowed and examples reframed
+16,no,Identical
+17,no,Identical in substance
+18,no,Typographic and wording changes only
+19,no,Identical in substance
+20,no,Identical
+21,no,Wording and hyphenation only
+22,yes,Upper bound became proven limit with new topological value
+23,no,Identical
+24,no,Identical
+25,no,Identical
+26,no,Identical
+27,no,Identical
+28,yes,Twice-entropy result narrowed to tensionless brane case
+29,yes,Multi-photon emission figure of 0.5 percent removed
+30,yes,Strong performance claim strengthened to outperforming baselines
+31,yes,Evaluation scope narrowed to wide-area network setting
+32,no,Identical
+33,no,Reworded lead-in; same claims retained
+34,no,Earlier optimal-time claim kept; only added detail
+35,yes,One functor became two left and right; affine groups narrowed to linear
+36,no,Identical
+37,no,Terminology changed but same claims stand
+38,no,Identical
+39,no,Only formatting of spin notation changed
+40,no,Identical
+41,yes,Topology description changed from one region to a pair
+42,no,Identical
+43,yes,Original variable-exponent extrapolation claim replaced by unrelated weight factorization
+44,no,Identical
+45,no,Identical
+46,no,Identical
+47,no,Identical
+48,no,Identical
+49,yes,Specific half-width figures and explicit-distribution claim removed
+50,no,Identical
+51,no,Added intramolecular scope; earlier claims unchanged
+52,yes,Front-door criterion dropped from scope
+53,no,Identical
+54,yes,Always qualified to almost always; exception scope changed
+55,yes,Accuracy numbers and model list changed; new variants added
+56,no,Identical
+57,no,Added section only; earlier claims stand
+58,no,Identical
+59,no,Identical
+60,no,Identical
+61,no,Identical
+62,yes,Threshold said lifted in v1 but replaced by smooth increase in latest
+63,no,Identical
+64,no,Added exactness result; earlier claims stand
+65,no,Identical
+66,yes,Upper limit changed from 4.2 to 4.3 times 10 to the minus 8
+67,no,Identical
+68,no,Identical
+69,yes,Spectra example and its claim removed
+70,no,Average replaces sum wording only
+71,no,Identical
+72,no,Identical
+73,yes,Regular ring narrowed to complete local regular ring; mixed characteristic result added
+74,yes,Combined-mapping claim replaced by quadratic-order relation
+75,no,Identical
+76,no,Identical
+77,yes,Infinite-start construction made conditional on empty state being a trap
+78,no,Identical
+79,no,Rewording; same rates and optimality claims
+80,no,Identical
