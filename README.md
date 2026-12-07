@@ -67,16 +67,28 @@ cache miss), `3` only one version exists (nothing to compare; a report is still 
 | `ABSTRACT_SENTENCE_RESTRUCTURED` | low | No similar sentence (< 0.6) but at least half of its content words survive: merged, split or restructured, not removed. |
 | `ABSTRACT_SENTENCE_ADDED` | low | Newer abstract sentence with no counterpart. |
 | `ABSTRACT_SENTENCE_REWORDED` | low | Best similarity 0.6 to 0.95. Evidence shows both. |
-| `HEADLINE_TERM_DROPPED` | high / medium | A key term of the older abstract is gone from the newer abstract. High only if also gone from the newer body text (full text without references and acknowledgments) **and** both versions used the same full-text route; otherwise medium (with a `note` when the routes differ). Reordering a phrase is not a drop. Up to 12 per comparison, longest phrases first. |
+| `ABSTRACT_SCOPE_NARROWED` | high / medium | (v0.2) In a matched sentence pair, the newer sentence adds restricting content: a restricting phrase (only, solely, provided that, assuming, under the assumption, unless, except, restricted to, limited to, in the case of, whenever, if and only if), a restrictive where/when/with phrase with new words, or new modifier words directly before a kept noun ("a regular ring" -> "a complete local regular ring"). `detail.inserted` lists them. |
+| `ABSTRACT_ALTERNATIVE_DROPPED` | high / medium | (v0.2) An item of a coordinated list ("X or Y", "X, Y and Z", "X/Y") in the older sentence is gone from the newer sentence and from the whole newer abstract, while another item stays. `detail.dropped`. |
+| `ABSTRACT_CLAIM_WEAKENED` | high / medium | (v0.2) A strength word (every, all, any, each, always, never, general, arbitrary, canonical, unique, universal, exactly, completely, fully, entirely, optimal, "for the first time", ...) is gone, or a hedge (may, might, could, possibly, likely, approximately, partially, in some cases, to some extent) is added. `detail.removed_words`, `detail.hedges_added`. |
+| `TERM_RENAMED` | low | (v0.2) A key term was replaced by the same new word in every matched sentence that held it, in at least two sentences ("integration" -> "composition" throughout). Reported instead of `HEADLINE_TERM_DROPPED`. |
+| `HEADLINE_TERM_DROPPED` | high / medium | A key term of the older abstract is gone from the newer abstract. High only if also gone from the newer body text (full text without references and acknowledgments) **and** both versions used the same full-text route; otherwise medium (with a `note` when the routes differ). Reordering a phrase is not a drop. A single general word (a verb, gerund, adjective or adverb such as construct, employing, applicable, evaluate, distinct, minimum) is never high on its own (v0.2). Up to 12 per comparison, longest phrases first. |
 | `WATCH_TERM_CHANGED` | high / medium / low | Your `--watch` term count changed. Counted with and without references/acknowledgments (both reported); severity uses the body-only count. High if it went from above 0 to 0 on the same readable route (never when a side is `abs-only`); medium (with a `note`) if the route changed; low otherwise. |
-| `NUMBER_CHANGED` | high | A number in an abstract sentence (prose or inline math, including `\pm` uncertainties) is missing from its counterpart. Trailing zeros (1.4 and 1.40), en-dash minus signs and `per cent`/`percent`/`%` are normalised first. High because it is a headline result, whether or not the old value appears elsewhere. |
-| `ABSTRACT_NEGATION_CHANGED` | high | A negation (not, no, cannot, fail to, does not, did not, absence of, without) was added or removed between matched abstract sentences. |
+| `NUMBER_CHANGED` | high | A number in an abstract sentence (prose or inline math, including `\pm` uncertainties) is missing from its counterpart. Trailing zeros (1.4 and 1.40), en-dash minus signs and `per cent`/`percent`/`%` are normalised first; asymptotic notation (O(1), O(n log n), \Theta, \Omega) is math, not a number, and O(1) counts as the same as "constant" (v0.2). High because it is a headline result, whether or not the old value appears elsewhere. |
+| `ABSTRACT_NEGATION_CHANGED` | high / low | A negation (not, no, cannot, fail to, does not, did not, absence of, without) was added or removed between matched abstract sentences. High only for a polarity flip: the negated clause's content words are still in the other sentence (`detail.polarity_flip`). A negated clause deleted or added outright is low (v0.2). |
 | `SECTION_REMOVED` / `SECTION_ADDED` | medium / low | Section headings, compared after dropping numbering. |
 | `EQUATIONS_REMOVED` | medium / low | Display equations (HTML route) that vanished. Medium if 3 or more, or 10% or more. |
 | `COMMENTS_CHANGED` | info | The arXiv comments field differs; evidence is the new text. |
 | `AI_DISCLOSURE_PRESENT` | info | AI-related phrases found in some version (once per report). Reported, not judged. |
 | `AI_DISCLOSURE_CHANGED` | medium | The set of such phrases differs between two versions. |
 | `FULLTEXT_UNAVAILABLE` | info | A version fell back to the abstract page only. |
+
+The three v0.2 sentence flags run on every matched sentence pair (reworded, near-identical, and restructured
+sentences with their best match), using a word-level alignment (difflib on lightly stemmed tokens). They are
+**high** when the older sentence is a claim sentence (it contains a claim cue such as show, prove, demonstrate,
+establish, find, obtain, derive, conclude, confirm, predict, imply, coincide, equal, satisfy, achieve,
+outperform, theorem, result, "for the first time") and **medium** otherwise; a restructured sentence matched
+with similarity under 0.6 is always medium because its alignment is unreliable. The word lists are in
+`src/preprint_drift/claims.py`.
 
 All comparisons use one normalisation: Unicode NFKC (fixes ligatures), lower case, hyphens and dashes between
 words become spaces (a minus sign before a number is kept), thousands separators are removed, whitespace inside
@@ -105,6 +117,11 @@ On 80 multi-version arXiv preprints with blind labels (PROTOCOL.md, eval/), the 
 **3 false alarms in 59** papers without one (0.05, 0.02 to 0.14). The registered pass marks were recall at least
 0.80 and false alarms at most 0.20, so **the accuracy claim failed on recall**. All six misses were narrowings of
 scope that the tool flags only at medium severity; read medium flags before concluding "no drift".
+
+v0.2 adds the scope, alternative and weakening flags for those cases. Its numbers on the same 80 papers are in
+`dev/dev_results.md` (run `python dev/score_dev.py`); they are **in-sample development results, not a
+validation**, because the v0.2 rules were built on those papers. The v0.2 accuracy claim is decided by a
+separate pre-registered test on a fresh sample.
 
 ## Limits
 

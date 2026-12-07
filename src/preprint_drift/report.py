@@ -18,6 +18,9 @@ _VERDICT = {
     "ABSTRACT_SENTENCE_REMOVED": ("abstract sentence", "abstract sentences", "removed"),
     "HEADLINE_TERM_DROPPED": ("headline term", "headline terms", "dropped"),
     "WATCH_TERM_CHANGED": ("watch term", "watch terms", "vanished"),
+    "ABSTRACT_SCOPE_NARROWED": ("claim scope", "claim scopes", "narrowed"),
+    "ABSTRACT_ALTERNATIVE_DROPPED": ("listed alternative", "listed alternatives", "dropped"),
+    "ABSTRACT_CLAIM_WEAKENED": ("claim", "claims", "weakened"),
 }
 # only used when none of the codes above is among the high flags, so the verdict is never empty
 _VERDICT_EXTRA = {

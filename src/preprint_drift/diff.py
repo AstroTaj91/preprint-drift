@@ -11,6 +11,7 @@ from collections import Counter
 from dataclasses import asdict, dataclass, field
 from difflib import SequenceMatcher
 
+from . import claims
 from .extract import _THOUSANDS, VersionRecord, count_term, norm_text, stem
 
 HIGH, MEDIUM, LOW, INFO = "high", "medium", "low", "info"
@@ -80,8 +81,58 @@ now today day days year years time times long short
 GENERIC = frozenset((_STOP + _ACADEMIC).split())
 STOP = frozenset(_STOP.split())
 
+# v0.2: single words that are general academic verbs or adjectives in any field. They stay key terms (so a
+# multi-word phrase such as "minimum latency" is unchanged), but a single one of them alone never makes a HIGH
+# HEADLINE_TERM_DROPPED. The spec named construct, employing, applicable, evaluate, distinct and minimum (seen
+# as development false alarms); the rest are the same kind of word, added so the rule is not tied to those six.
+_GENERIC_SINGLE = """
+construct constructs constructed employ employs employed utilize utilizes utilized utilise exploit exploits
+exploited perform performs performed compute computes computed determine determines determined assess
+assesses assessed evaluate evaluates evaluated estimate estimates estimated quantify quantifies quantified
+characterize characterizes characterized address addresses addressed tackle provide enable
+distinct minimum maximum minimal maximal applicable relevant efficient robust accurate precise typical common
+broad wide rich strong weak simple complex multiple various numerous crucial essential relevant suitable
+appropriate generic arbitrary explicit implicit direct indirect natural
+"""
+GENERIC_SINGLE = frozenset(_GENERIC_SINGLE.split())
+# endings of gerunds, participles, adjectives and adverbs; a single word with one of them is not noun-like
+_NON_NOUN_ENDINGS = ("ing", "ed", "able", "ible", "ive", "ous", "ful", "less",
+                     "ally", "ively", "ously", "ently", "antly", "edly")
+# a word whose every occurrence follows one of these is being used as a verb ("we construct", "to employ")
+_VERB_CONTEXT = frozenset("we they i to can may will would could should must also which that not".split())
+
+
+def noun_like(word: str, old_abstract: str) -> bool:
+    """Can a single dropped word be a HIGH headline term? Not if it is a general verb/adjective, has a
+    gerund/participle/adjective/adverb ending, or is only ever used as a verb in the older abstract."""
+    if word in GENERIC_SINGLE or stem(word) in GENERIC_SINGLE:
+        return False
+    if any(word.endswith(e) and len(word) - len(e) >= 3 for e in _NON_NOUN_ENDINGS):
+        return False
+    toks = claims.tokens(old_abstract)
+    at = [i for i, t in enumerate(toks) if t == word]
+    return not (at and all(i > 0 and toks[i - 1] in _VERB_CONTEXT for i in at))
+
 
 _MATH = re.compile(r"\$[^$]*\$")
+# Asymptotic notation (O(1), O(n log n), \Theta(n), \Omega(...), o(1)) is math, not a number. Matched on the
+# raw text, because case matters: Theta(n) is an order, theta(t) is usually an angle.
+_ASYM = re.compile(r"(?:\\mathcal\{O\}|\\tilde\{O\}|(?<![A-Za-z\\])[Oo]|\\Theta|\\Omega|Θ|Ω)\s*"
+                   r"\((?:[^()]|\([^()]*\))*\)")
+
+
+def drop_asymptotic(text: str) -> str:
+    return _ASYM.sub(" ", text or "")
+
+
+def constant_order(text: str) -> bool:
+    """Does the raw text say 'constant order', as O(1) / Theta(1) or as the word 'constant'?
+    The two are treated as the same statement."""
+    if re.search(r"\bconstant\b", text or "", re.IGNORECASE):
+        return True
+    return any(re.search(r"\(\s*1\s*\)$", m.group(0)) for m in _ASYM.finditer(text or ""))
+
+
 _NUM_UNIT = re.compile(r"(?<![\w.\\])(-?\d+(?:\.\d+)?)(?:\s*(%|[A-Za-z]+))?")
 COVERAGE_MIN = 0.5      # content coverage below this (and no similar sentence) = content lost
 SLACK = 2               # a phrase may be reordered / interrupted by up to this many extra words
@@ -110,7 +161,7 @@ def canon_num(num: str) -> str:
 
 def _numbers(sentence: str) -> "list[str]":
     """Canonical numbers of a sentence: in the prose and inside inline math (subscripts excluded)."""
-    n = norm_text(sentence)
+    n = norm_text(drop_asymptotic(sentence))
     out = [canon_num(m.group(1)) for m in _NUM_UNIT.finditer(_MATH.sub(" ", n))]
     for m in _MATH.finditer(n):
         out += [canon_num(x.group(0)) for x in _MATH_NUM.finditer(_SUBSCRIPT.sub("", m.group(0)))]
@@ -183,7 +234,8 @@ def key_terms(abstract: str) -> "list[Term]":
         if len(key) >= 2:                                      # skip bare symbols like $x$
             add(tok, "math", key)
 
-    shown = _MATH.sub(" | ", _THOUSANDS.sub("", abstract))     # numbers keep the author's case in the label
+    # numbers keep the author's case in the label; asymptotic notation such as O(1) is not a number
+    shown = _MATH.sub(" | ", _ASYM.sub(" | ", _THOUSANDS.sub("", abstract)))
     for m in _NUM_UNIT.finditer(shown):                        # (c)
         num, unit = m.group(1), m.group(2)
         label = num if (not unit or unit.lower() in STOP) else f"{num} {unit}"
@@ -206,6 +258,8 @@ def key_terms(abstract: str) -> "list[Term]":
 
 def term_present(t: Term, text: str, tokens: "list[str] | None" = None, abstract: bool = False) -> bool:
     """Is the term in `text` (normalised; phrases may be reordered or interrupted by a word or two)?"""
+    if (t.kind == "math" or t.text == "constant") and constant_order(t.text) and constant_order(text):
+        return True        # O(1) and "constant" say the same thing
     if t.kind == "math":   # not a prefix of a longer number: \sigma_8=0.8 is not found in \sigma_8=0.86
         start = r"(?<![\w.])" if t.key[:1].isalnum() else ""
         return re.search(start + re.escape(t.key) + r"(?!\d|\.\d)", norm_text(text)) is not None
@@ -270,6 +324,26 @@ def negations(sentence: str) -> int:
     return len(_NEG.findall(_MATH.sub(" ", norm_text(sentence).replace("n't", " not"))))
 
 
+def _negated_clauses(sentence: str) -> "list[list[str]]":
+    """For each negation cue: the content words (stemmed) of the clause it governs, i.e. up to 6 words after
+    the cue, stopping at punctuation. An elliptical cue ("one of which does not.") gives an empty list."""
+    n = _MATH.sub(" ", norm_text(sentence).replace("n't", " not"))
+    out = []
+    for m in _NEG.finditer(n):
+        rest = re.split(r"[.,;:()]", n[m.end():], maxsplit=1)[0]
+        out.append([stem(w) for w in re.findall(r"[a-z]{2,}", rest)[:6] if w not in STOP])
+    return out
+
+
+def polarity_flip(old_s: str, new_s: str) -> bool:
+    """A real polarity flip: the side with the extra negation negates a clause whose content words (at least
+    half of them) are still present in the other sentence ("we find X" <-> "we do not find X"). A negated
+    clause that was deleted or added outright is not a flip."""
+    more, other = (old_s, new_s) if negations(old_s) > negations(new_s) else (new_s, old_s)
+    have = set(content_stems(other))
+    return any(c and sum(w in have for w in c) / len(c) >= 0.5 for c in _negated_clauses(more))
+
+
 def match_sentences(old_s: "list[str]", new_s: "list[str]") -> "list[tuple[int, int, float]]":
     """One-to-one pairing of older and newer sentences: every pair with similarity >= REMOVED_BELOW is a
     candidate, scored by the mean of SequenceMatcher ratio and content-word overlap (Jaccard of stems);
@@ -313,10 +387,11 @@ def compare(old: VersionRecord, new: VersionRecord, watch=()) -> "list[Flag]":
     pairs = match_sentences(old_s, new_s)
     paired_old = {i for i, _, _ in pairs}
     paired_new = {j for _, j, _ in pairs}
+    word_level: "list[tuple[str, str, bool]]" = []   # sentence pairs that get the v0.2 word-level checks
     for i, s in enumerate(old_s):
         if i in paired_old:
             continue
-        ratio, _ = _best(s, new_s)
+        ratio, best_new = _best(s, new_s)
         cov = content_coverage(s, new.abstract)
         if cov < COVERAGE_MIN:
             flag("ABSTRACT_SENTENCE_REMOVED", HIGH,
@@ -327,6 +402,8 @@ def compare(old: VersionRecord, new: VersionRecord, watch=()) -> "list[Flag]":
                  "abstract sentence has no close counterpart, but its content words are still in the "
                  "newer abstract (merged, split or restructured)",
                  [s], best_match_ratio=round(ratio, 2), content_coverage=round(cov, 2))
+            if best_new is not None:
+                word_level.append((s, best_new, True))
     for i, j, ratio in pairs:
         s, best = old_s[i], new_s[j]
         if _norm(s) != _norm(best) and ratio < REWORDED_BELOW:
@@ -337,14 +414,29 @@ def compare(old: VersionRecord, new: VersionRecord, watch=()) -> "list[Flag]":
             flag("NUMBER_CHANGED", HIGH, f"number changed in abstract: {n_old} -> {n_new}", [s, best],
                  old_numbers=n_old, new_numbers=n_new)
         if negations(s) % 2 != negations(best) % 2:
-            flag("ABSTRACT_NEGATION_CHANGED", HIGH,
-                 "negation added or removed between matched abstract sentences", [s, best],
-                 old_negations=negations(s), new_negations=negations(best))
+            if polarity_flip(s, best):
+                flag("ABSTRACT_NEGATION_CHANGED", HIGH,
+                     "negation added or removed between matched abstract sentences (polarity flip)", [s, best],
+                     old_negations=negations(s), new_negations=negations(best), polarity_flip=True)
+            else:   # the negated clause itself was deleted or added; the other flags judge that content
+                flag("ABSTRACT_NEGATION_CHANGED", LOW,
+                     "a negated clause was added or removed (not a polarity flip)", [s, best],
+                     old_negations=negations(s), new_negations=negations(best), polarity_flip=False)
+        word_level.append((s, best, False))
     for j, t in enumerate(new_s):
         if j not in paired_new:
             ratio, _ = _best(t, old_s)
             flag("ABSTRACT_SENTENCE_ADDED", LOW, "abstract sentence is new", [t],
                  best_match_ratio=round(ratio, 2))
+
+    # consistent renames ("integration" -> "composition" in every matched sentence): low, not a dropped term
+    paired_text = [(old_s[i], new_s[j]) for i, j, _ in pairs]
+    renamed = claims.renames(paired_text, old.abstract, new.abstract)
+
+    # v0.2 word-level checks on matched pairs (reworded, near-identical, and restructured with a best match)
+    for s, t, loose in word_level:
+        for code, sev, summary, detail in claims.pair_flags(s, t, new.abstract, GENERIC, loose, renamed):
+            flag(code, sev, summary, [s, t], **detail)
 
     # A route change (html vs pdf vs abstract only) changes how math and text are extracted, so full-text
     # evidence is only trusted for high severity when both versions used the same route.
@@ -357,7 +449,14 @@ def compare(old: VersionRecord, new: VersionRecord, watch=()) -> "list[Flag]":
     new_body = new.body() if full_known else ""
     new_tokens = _words(new_body) if full_known else []
     all_tokens = _words(new.text) if full_known else []
+    new_keys = {stem(w) for w in re.findall(r"[a-z]+", _MATH.sub(" ", norm_text(new.abstract)))}
     for t in _dropped_terms(old.abstract, new.abstract):
+        words = t.text.split() if t.kind == "phrase" else []
+        swaps = {w: renamed[stem(w)] for w in words if stem(w) in renamed}
+        if swaps and all(w in swaps or stem(w) in new_keys for w in words):
+            flag("TERM_RENAMED", LOW, f"abstract term '{t.text}' was renamed consistently",
+                 [t.text], term=t.text, renamed=swaps)
+            continue
         whole = t.kind == "number"
         c_old, c_new = count_term(old.text, t.text, whole), count_term(new.text, t.text, whole)
         c_new_body = count_term(new_body, t.text, whole) if full_known else 0
@@ -365,6 +464,9 @@ def compare(old: VersionRecord, new: VersionRecord, watch=()) -> "list[Flag]":
         in_body = full_known and term_present(t, new_body, new_tokens)   # references/acknowledgments do not count
         sev = HIGH if (same_route and not in_body) else MEDIUM
         extra = {} if old.route == new.route else {"note": route_note}
+        if sev == HIGH and len(words) == 1 and not noun_like(words[0], old.abstract):
+            sev = MEDIUM
+            extra["note"] = "single general word (verb, adjective or gerund); never high on its own"
         flag("HEADLINE_TERM_DROPPED", sev, f"abstract term '{t.text}' is absent from the newer abstract",
              [t.text], term=t.text, kind=t.kind,
              in_newer_full_text=in_text if full_known else None,

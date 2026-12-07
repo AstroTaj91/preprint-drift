@@ -34,6 +34,12 @@ Exit 1 is a normal result, not a failure.
      `counts` and `counts_body_only`, keyed by version number). "Body" means the full text without the
      references/bibliography and acknowledgments; severity uses body-only counts.
    * `evidence` is a list of quoted strings: the removed sentence, old and new title, the new comments, etc.
+   * v0.2 sentence flags (`ABSTRACT_SCOPE_NARROWED`, `ABSTRACT_ALTERNATIVE_DROPPED`, `ABSTRACT_CLAIM_WEAKENED`)
+     have `evidence` = [older sentence, newer sentence] and `detail.claim_sentence` (true makes them high),
+     `detail.loose_pair` (true caps them at medium), plus `inserted`, `dropped`, or `removed_words` and
+     `hedges_added`. Quote the inserted or dropped words when you report them.
+   * `TERM_RENAMED` (low) has `term` and `renamed` (old word -> new word): a consistent rename, not a loss.
+   * `ABSTRACT_NEGATION_CHANGED` has `polarity_flip`; only a flip is high.
 3. `pairs[i].flags` for the version-by-version story (a change added in v2 and reverted in v3 shows in the
    pair but not in `first_to_latest`).
 4. `watch_terms`: term to a list of counts in the same order as `versions` (whole text). `watch_terms_body_only`
@@ -42,8 +48,8 @@ Exit 1 is a normal result, not a failure.
    full text was unreadable (a `FULLTEXT_UNAVAILABLE` flag is also present). Severity caps in the code:
    `HEADLINE_TERM_DROPPED` and `WATCH_TERM_CHANGED` are high only when both versions have readable full text
    from the same route (`html` and `html`, or `pdf` and `pdf`); an `abs-only` side or a route change caps them
-   at medium. `NUMBER_CHANGED` and `ABSTRACT_NEGATION_CHANGED` come from abstract text alone, so they are never
-   capped.
+   at medium. `NUMBER_CHANGED`, `ABSTRACT_NEGATION_CHANGED` and the v0.2 sentence flags come from abstract text
+   alone, so the route never caps them.
 6. `notes` (routes, fallbacks, cache hits) and `versions[i].ai_disclosure` (phrase plus context).
 
 The full structure is in `schema/report.schema.json`. The report never contains the paper's full text.
@@ -51,7 +57,8 @@ The full structure is in `schema/report.schema.json`. The report never contains 
 ## Flag codes
 
 `TITLE_CHANGED`, `ABSTRACT_SENTENCE_REMOVED`, `ABSTRACT_SENTENCE_ADDED`, `ABSTRACT_SENTENCE_REWORDED`,
-`ABSTRACT_SENTENCE_RESTRUCTURED`,
+`ABSTRACT_SENTENCE_RESTRUCTURED`, `ABSTRACT_SCOPE_NARROWED`, `ABSTRACT_ALTERNATIVE_DROPPED`,
+`ABSTRACT_CLAIM_WEAKENED`, `TERM_RENAMED`,
 `HEADLINE_TERM_DROPPED`, `WATCH_TERM_CHANGED`, `NUMBER_CHANGED`, `ABSTRACT_NEGATION_CHANGED`,
 `SECTION_REMOVED`, `SECTION_ADDED`,
 `EQUATIONS_REMOVED`, `COMMENTS_CHANGED`, `AI_DISCLOSURE_PRESENT`, `AI_DISCLOSURE_CHANGED`,
@@ -65,4 +72,6 @@ The full structure is in `schema/report.schema.json`. The report never contains 
 * `AI_DISCLOSURE_*` flags only report phrases found; do not infer how AI was used or whether it was proper.
 * If `drift_score` is high but every high flag is `HEADLINE_TERM_DROPPED` of generic phrases, check the
   evidence before calling it drift; the term extractor is rule-based and can be noisy.
+* The v0.2 sentence flags are word rules, not understanding: a narrowing flag can also mark a sharpened or
+  clarified claim. Show both sentences and let the reader judge; never call it a retraction.
 * Do not copy long passages of a paper into outputs; the report already truncates evidence in Markdown.
