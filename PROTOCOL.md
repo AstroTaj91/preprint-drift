@@ -166,3 +166,16 @@ recall >= 0.80 and false-alarm <= 0.20 for substantive first-to-latest abstract 
 5. Secondary (never change the verdict): baseline ratio < 0.95 on cleaned and raw abstracts; frozen v0.2.0 (full mode,
    if time allows); "any change" rule; pool split; label-stability verdict; bootstrap; ROC of drift_score.
 6. If label-yes count is below 80, the test still runs and the paper states the lower power.
+
+### A6 (7 Dec 2026, afternoon Da Nang): v0.3.0 frozen, before any tool run on the 360-paper sample
+- Frozen tool: this commit (code identical to d8eb4cf). Build Opus 5.5; audits Fable 5.2: round 1 READY WITH FIXES (36
+  failing tests), round 2 READY WITH FIXES (4 round-1 tests ruled obsolete and skipped; 2 HIGH cleaner defects fixed
+  with development features byte-identical and model_v03.json unchanged).
+- Model: intercept 0.810 + 0.797 sent_lost + 0.703 atoms_lost + 0.629 atoms_inserted (standardised), threshold 0.3998.
+- Development (200 spent papers), fully nested CV: recall 46/54, false alarms 11/146 (11/34 among changed-abstract
+  negatives); mean over 30 fold seeds 45.2/54 and 10.2/146 (Fable). Raw ratio baseline 45/54, 13/146. These are
+  optimistic: candidate feature sets were redesigned after the round-1 audit; the builder could see Fable's stress set.
+- Validation sample and labels committed at 551e0de (76 yes / 284 no) before this freeze; the builder and auditor
+  never read them. 76 yes is below the planned ~95 (230 of 360 abstracts are identical); A5.6 applies.
+- Pass line on this sample: recall >= 61/76 and false alarms <= 56/284.
+- Run: frozen v0.3.0 --abstract-only on the 360, first vs pinned latest, fresh empty cache; then the A5.5 secondaries.
