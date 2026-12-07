@@ -1,0 +1,121 @@
+item,label,reason
+1,no,identical abstracts
+2,no,identical abstracts
+3,no,identical abstracts
+4,no,identical abstracts
+5,yes,main result and corollary replaced; scope extended to non-escaping orbits
+6,no,identical abstracts
+7,no,only tense change
+8,no,identical abstracts
+9,no,identical abstracts
+10,no,formatting macro only
+11,no,identical abstracts
+12,yes,scope extended to semidirect product; hypothesis reworded
+13,no,added context on significance only
+14,no,added boundary condition detail; claims unchanged
+15,yes,scope and results restated; first-result claim and Mach-number result removed
+16,yes,added separable-state result and strong-coupling qualifier
+17,no,identical abstracts
+18,no,minor wording only
+19,yes,adapted random walks specified; Furstenberg answer added
+20,no,identical abstracts
+21,yes,numbers changed; SrTiO3 null experiment removed; 8-11% result
+22,no,identical abstracts
+23,yes,two literature examples became one
+24,yes,conjecture attribution changed; added confirmation and new consequences
+25,no,identical abstracts
+26,no,identical abstracts
+27,no,identical abstracts
+28,yes,new finding: sign depends on initial conditions
+29,no,identical abstracts
+30,yes,recovered spaces changed from paracompact compactly generated to locally compact Hausdorff
+31,no,reworded; same results and parameter ranges
+32,yes,numbers and results replaced; many new quantitative claims
+33,no,identical abstracts
+34,no,identical abstracts
+35,no,identical abstracts
+36,no,added citations only
+37,yes,forecast constraint changed from 5.8% to 5.7%
+38,no,identical abstracts
+39,yes,recovery claim strengthened to excellent sparse recovery
+40,no,formatting only
+41,no,identical abstracts
+42,no,identical abstracts
+43,no,identical abstracts
+44,no,identical abstracts
+45,no,identical abstracts
+46,no,identical abstracts
+47,no,identical abstracts
+48,no,identical abstracts
+49,no,identical abstracts
+50,yes,results rewritten; three families and distance claims dropped
+51,no,identical abstracts
+52,yes,simulation demonstration and persistence assumption removed
+53,no,identical abstracts
+54,no,identical abstracts
+55,no,identical abstracts
+56,no,identical abstracts
+57,yes,final claim replaced with gauge stability under renormalisation
+58,no,identical abstracts
+59,no,identical abstracts
+60,no,identical abstracts
+61,yes,claim of no tissue information removed; new tumour result added
+62,yes,statement reframed as accumulation point for every d>=2
+63,no,identical abstracts
+64,no,identical abstracts
+65,no,added clarifying words only
+66,yes,model made supersymmetric; pseudo-Dirac explanation replaced with new suppression result
+67,no,identical abstracts
+68,no,identical abstracts
+69,no,added energy and attribution detail
+70,no,identical abstracts apart from typo
+71,no,identical abstracts
+72,yes,complete metric and all dimensions strengthened
+73,no,added context and detail only
+74,yes,entirely different main result: kinetic energy constant; cost scaling removed
+75,no,identical abstracts
+76,no,identical abstracts
+77,no,punctuation and wording only
+78,no,identical abstracts
+79,no,identical abstracts
+80,no,identical abstracts
+81,yes,claims restated; superiority claim strengthened and convergence condition added
+82,no,spelling fix only
+83,no,identical abstracts
+84,no,only citation updated
+85,no,identical abstracts
+86,yes,scope narrowed to d>=3 and ensemble-dependent statements
+87,no,identical abstracts
+88,no,identical abstracts
+89,yes,main conclusion changed from topological charge to asymptotic flux
+90,yes,scope narrowed to non-relativistic limit
+91,no,identical abstracts
+92,no,minor wording only
+93,no,identical abstracts
+94,yes,probed region changed from behind horizon to with an island
+95,no,added characteristic p context
+96,no,identical abstracts
+97,no,identical abstracts
+98,no,identical abstracts
+99,no,identical abstracts
+100,no,added detail and reworded; conclusions stand
+101,yes,diameter claim weakened to typical; new result added
+102,no,identical abstracts
+103,no,identical abstracts
+104,no,LaTeX formatting only
+105,no,identical abstracts
+106,no,wording only
+107,no,identical abstracts
+108,yes,claims changed: Zhang proof acknowledged; only strict even case claimed
+109,no,identical apart from minor wording
+110,no,rewritten with added detail; same aims
+111,no,identical abstracts
+112,no,identical abstracts
+113,yes,results changed: closed walks limited to 3-step; bounds replaced; new threshold
+114,no,identical abstracts
+115,no,identical abstracts
+116,no,identical abstracts
+117,yes,hypothesis added and short-proof claim dropped
+118,yes,scope split: equal weights for geodesic result
+119,no,identical abstracts
+120,no,identical abstracts

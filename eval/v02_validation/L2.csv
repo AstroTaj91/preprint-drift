@@ -1,0 +1,121 @@
+item,label,reason
+1,no,Abstracts identical
+2,no,Abstracts identical
+3,no,Abstracts identical
+4,no,Abstracts identical
+5,yes,Scope rewritten; fat spider and corollary claims dropped
+6,no,Abstracts identical
+7,no,Only grammar changed
+8,no,Abstracts identical
+9,no,Abstracts identical
+10,no,Macro swap only; claims unchanged
+11,no,Abstracts identical
+12,yes,Scope widened to SL2 semidirect Z2 and Z range
+13,no,Added context; categorification claim kept
+14,no,Added boundary condition and added claim; none removed
+15,yes,Zero-surface-tension and incompressible-limit claims narrowed; first-result claim dropped
+16,yes,Concluding resilience claim dropped; separable-state claim added
+17,no,Abstracts identical
+18,no,Wording only
+19,yes,Scope narrowed to adapted random walks
+20,no,Abstracts identical
+21,yes,Field value 0.66 changed to 0.67; effect size changed to 8-11%
+22,no,Abstracts identical
+23,yes,Number of literature examples changed from two to one
+24,yes,Conjecture attribution and year changed from 1999 to 2000
+25,no,Abstracts identical
+26,no,Abstracts identical
+27,no,Abstracts identical
+28,no,Added result on initial conditions; none removed
+29,no,Abstracts identical
+30,yes,Paracompact compactly generated class replaced by locally compact Hausdorff
+31,no,Wording and added context; numbers and claims stand
+32,yes,Candidate count changed from 200 to 4720
+33,no,Abstracts identical
+34,no,Abstracts identical
+35,no,Abstracts identical
+36,no,Added citation years; claims stand
+37,yes,Forecast constraint changed from 5.8 to 5.7 percent
+38,no,Abstracts identical
+39,yes,Good recovery strengthened to excellent sparse recovery
+40,no,Formatting only
+41,no,Abstracts identical
+42,no,Abstracts identical
+43,no,Abstracts identical
+44,no,Abstracts identical
+45,no,Abstracts identical
+46,no,Abstracts identical
+47,no,Abstracts identical
+48,no,Abstracts identical
+49,no,Abstracts identical
+50,yes,Two of three code families dropped
+51,no,Abstracts identical
+52,yes,Key assumption and simulation demonstration claim removed
+53,no,Abstracts identical
+54,no,Abstracts identical
+55,no,Abstracts identical
+56,no,Abstracts identical
+57,yes,Renormalisation group BRST claim removed
+58,no,Abstracts identical
+59,no,Abstracts identical
+60,no,Abstracts identical
+61,yes,Claim of no tissue information removed; half-decay result added
+62,yes,Local accumulation complexity claim replaced by infinite accumulation point
+63,no,Abstracts identical
+64,no,Abstracts identical
+65,no,Wording only
+66,yes,Supersymmetric scope added and neutrino mechanism changed
+67,no,Abstracts identical
+68,no,Abstracts identical
+69,no,Added energy and mechanism sentence; no claim removed
+70,no,Wording only
+71,no,Abstracts identical
+72,yes,Conformal metric now complete; conjecture result strengthened to all dimensions
+73,no,Wording and added detail; claims stand
+74,yes,Metabolic cost scaling result removed; rewritten around constant kinetic energy
+75,no,Abstracts identical
+76,no,Abstracts identical
+77,no,Wording only
+78,no,Abstracts identical
+79,no,Abstracts identical
+80,no,Abstracts identical
+81,yes,Satisfactory quality strengthened to claimed superiority
+82,no,Abstracts identical
+83,no,Abstracts identical
+84,no,Citation change only
+85,no,Abstracts identical
+86,yes,Dimension range narrowed to d at least 3 and ensembles specified
+87,no,Abstracts identical
+88,no,Abstracts identical
+89,yes,Invariance claim downgraded to conjecture; topological charge result replaced
+90,yes,Result now limited to non-relativistic limit
+91,no,Abstracts identical
+92,no,Wording only
+93,no,Abstracts identical
+94,yes,Behind-horizon probe claim changed to with-island regions
+95,yes,Result restricted to characteristic p
+96,no,Abstracts identical
+97,no,Abstracts identical
+98,no,Abstracts identical
+99,no,Abstracts identical
+100,yes,In-line efficiency claim softened to closer agreement; magnitude added
+101,yes,Diameter result qualified as typical
+102,no,Abstracts identical
+103,no,Abstracts identical
+104,no,Formatting only
+105,no,Abstracts identical
+106,no,Abstracts identical
+107,no,Abstracts identical
+108,yes,Completing remaining cases claim replaced by independent proof
+109,no,Wording only
+110,yes,Comparison of five schemes and Gusto model dropped
+111,no,Abstracts identical
+112,no,Abstracts identical
+113,yes,Bernoulli and compound Poisson bounds dropped; hypotheses changed
+114,no,Abstracts identical
+115,no,Abstracts identical
+116,no,Abstracts identical
+117,yes,Short-proof claim dropped; hypothesis on size of A added
+118,yes,Standard Reeb flow geodesic result restricted to equal weights
+119,no,Abstracts identical
+120,no,Abstracts identical

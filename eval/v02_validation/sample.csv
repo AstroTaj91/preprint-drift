@@ -1,0 +1,121 @@
+arxiv_id,pool,latest_version,comments
+2509.24459,positive,3,"21 pages, 14 figures, 6 tables, corrected typo, published by PRC"
+2305.06685,positive,2,Updated from version 1. The main changes are: A more detailed derivation of the spectral evolution equation that highlights triadic interactions in the RSWEs. Motivating the triadic error as a Dahlquist analysis of the triadic frequency. A comparison of the triadic error and linear dispersive errors. A new spectral coefficient error metric for the two test cases
+2604.15560,positive,3,"v2: Complete revision. Corrected systematic TOI/TIC cross-identification errors present in v1. Rebuilt inference pipeline using verified NASA Exoplanet Archive catalog (4,720 PC-disposition candidates, up from 200). Updated all results, figures, and performance metrics. 8 pages, 4 figures, 6 tables"
+2410.00219,positive,3,Improved some of the main results related to performance of Tukey's median in the adversarial contamination framework; corrected typos and minor errors
+2603.11744,positive,2,Corrected version
+2606.27400,positive,2,"5 pages, 2 figures. v2: Substantially revised following correspondence with K.T. McDonald (Princeton). Reference frame errors corrected; kinetic energy in rotating frame shown to be constant; lab-frame energy budget closed explicitly. Terminology updated from ""fictitious"" to ""inertial forces"". McDonald's independent note on the rolling-wheel mechanics cited as a companion reference"
+2605.22706,positive,3,"19 pages. v3: corrected file from v2 upload, submitted"
+2301.12536,positive,4,Minor errors in earlier versions were corrected
+2507.12710,positive,3,Corrected the proof of Lemma 3.4 and revised the assumptions of Proposition 3.1. Main results unchanged
+2412.20137,positive,2,"40 pages, 2 figures, Version 2: corrected title, abstract and improved introduction. Minor corrections around the paper"
+2404.07862,positive,2,"9 pages, 9 figures; v2. reference added, typo corrected, minor revision"
+2504.16544,positive,2,56 pages; 15 figures; typos corrected
+2402.06198,positive,2,The content of the technical report needs to be updated and retracted to avoid other impacts
+2406.01142,positive,2,"18 pages, more discussions added, typos associated with T222 removed. Accepted for publication in Phys. Lett. B"
+2403.00706,positive,2,"23 pages, 8 figures, 2 table; typos corrected"
+2510.25396,positive,2,"v2: Text and few references added, typos corrected. Published in JHEP"
+2310.19387,positive,3,"Typos in Figure 4 corrected; results, data, and conclusions unchanged and unaffected"
+2302.09435,positive,3,"In this third version, typing errors have been corrected"
+2305.00283,positive,2,"Updated to version accepted in IEEE Trans Nucl Sci. Minor changes to text, fixed plotting error on Fig. 5. Conclusions unchanged"
+2608.29750,positive,2,24 pages. Revised title and positioning; added Zhang citation; clarified error estimates and boundary cases. Main theorem unchanged. Lean 4 formalization and exact-rational Python certificate included as ancillary files
+2406.05584,positive,2,"v2: LaTeX, 26 pages, 2 figures, 2 tables; some typos corrected"
+2305.14738,positive,2,Theorem 1.1 is more detailed. Some typos are corrected. Comments are welcome
+2506.18893,positive,4,"Corrected version; corrigendum to published article to appear. 15 pages, comments welcome"
+2404.00257,positive,2,"Withdrawn because it was submitted without consent of the first author. In addition, this submission has some errors"
+2306.02943,positive,3,"14 pages, re-written and heavily condensed following referee suggestions. Results unchanged. Previous standalone chapter 3 removed as not necessary for main argument"
+2404.02283,positive,3,"New version includes fixed typos, Monte Carlo Standard error for the simulation (added in V2), and some clarifications"
+2511.13708,positive,3,"11 pages, 6 figures, 1 table. Code available at https://github.com/jaykrishnan9121/JWST_Early_Galaxies; v2: expanded discussion regarding Eddington bias and addition of error analysis for luminosity functions; v3: Matches published version"
+2304.05467,positive,2,"6 pages, 4 figures, accepted for IFAC World Congress 2023. Shortened to satisfy submission page limit (removed one numerical example and compressed remaining text)"
+2510.21917,positive,2,"22 pages, 9 figures. v2: Minor revisions: corrected typo, added limit to analytic calculation, expanded discussion. Results and conclusions unchanged"
+2605.30746,positive,2,23 pages + 3 figures; v2: typos corrected
+2608.23069,positive,2,"LaTeX, 12 pages, 18 figures. In the updated version, several typos have been corrected and additional comments have been included. Firstly appeared in Russian, August 20, 2026, see https://www.pdmi.ras.ru/preprint/2026/26-11.html"
+2404.05804,positive,2,"All comments are welcome; typos corrected, Appendix added"
+2301.05927,positive,2,"78 pages, invited review; typos corrected, refs added"
+2606.16259,positive,2,"49 pages, 8 figures, improved presentation, added Sections 1.3.4 and 6 on linear error-correcting codes"
+2611.01835,positive,2,Corrected citations for Moshika-RL and Full-Duplex-Bench
+2402.13689,positive,2,"25 pages. Second version: we correct a mistake concerning the period of the Reeb flow on lens spaces with general weights and affecting in particular Corollary 1.5, which was stated in more generality than what we can actually prove"
+2309.15414,positive,2,Accepted by EC 2024. Improved the error-tolerant results
+2407.11667,positive,7,"44 pages, 5 figures; diagrams improved, misprints corrected, introduction slightly modified"
+2507.17107,positive,2,"The manuscript has been withdrawn due to significant overlap in methodology and results with a prior work (arXiv:2505.11711) that we were not aware of at the time of submission. To maintain academic integrity and avoid redundancy in the literature, we have chosen to withdraw this version"
+2603.15455,positive,3,"15 pages, 2 figures, 2 tables v3: Added Sec. II.C on holomorphy; reformulated Yukawa sector as a supersymmetric superpotential; corrected the Majorana charge algebra to the strictly holomorphic form; updated pseudo-Dirac wording to match companion paper (2603.21264). Numerical results unchanged"
+2611.21022,positive,2,"27 pages, 8 figures, 8 tables. Code and data: doi:10.5281/zenodo.24302646. v2: revised title and author list; corrected the identification of family A in Appendix A (t_3 = 1 - 2 kappa); figures redrawn; abstract shortened"
+2404.04965,positive,2,"18 pages, 9 figures, 1 table. For supplementary material, please contact the corresponding author; corrected ordering of figures 6 and 7"
+2509.02779,positive,3,"28 pages + refs; v2: typos corrected, version to appear in IJMPA; v3: refs added"
+2505.07078,positive,6,"KDD 2026, Datasets & Benchmarks Track (Oral) Corrected the FinAgent results and added FinAgent (GPT-4o-mini) in Table 2; conclusions unchanged"
+2605.07843,positive,2,"Updated version, an incorrect statement was removed and corresponding results adjusted, typos corrected, order of chapters changed"
+2410.04758,positive,2,"41 pages, typos are corrected, and references are added"
+2512.04726,positive,2,"Improved presentation, simplified some arguments, fixed lots of typos, and updated/corrected the bibliography"
+2301.08275,positive,2,"6 Pages, submitted to JOSS for publication, typos corrected"
+2606.18329,positive,2,"34 pages, 17 figures. Missing space in abstract corrected in V2. Otherwise unchanged"
+2405.00421,positive,3,"45 pages. v2-v3: some typos corrected. v1:The preprint arXiv:2312.11254v2(110 pages) will be split into two papers for submission due to the length issue, and this is the second part. arXiv admin note: text overlap with arXiv:2312.11254"
+2602.05227,positive,2,"49 pages, 7 figures; corrected Figure 4.4"
+2305.13313,positive,2,This is version 2. Minor errors have been corrected
+2512.18190,positive,3,"12 pages, 7 figures. v3: replaces v2 (uploaded in error); updated to two-column format; results unchanged"
+2504.11223,positive,2,Removed editing note
+2305.03876,positive,3,v3: this revision corrects a sign error in the formula (4.2) in the published text
+2604.01633,positive,2,20 pages. Corollary 3.7 removed from the first version; subsequent remark renumbered. Comments are welcome
+2509.14314,positive,3,"v1: 31 pages, 2 figures, 1 table. v2: format changed. v3: 26 pages, 2 figures, 1 table; revised presentation, clarified derivations, and corrected typos"
+2507.15170,positive,2,This manuscript is withdrawn in order to be reformulated and divided into two separate papers
+2309.12411,positive,3,"11 pages, 7 Figures, typos corrected and references added"
+2505.15319,positive,2,"16 pages, 4 figures, Submitted in The Astrophysical Journal, The presentation style is refined and some typos are corrected with the results remains the same. The current version accepted for publication in ApJ"
+2606.20790,negative,2,"77 pages, 19 figures; v2: references added, Section 3.1 and Conclusions improved"
+2311.08527,negative,3,Accepted into ICML 2024 - typos etc and extended literature review
+2609.15930,negative,3,16 pages; v2: Details added to AI disclosure; v3: minor changes
+2610.21752,negative,2,28 pages. Minor changes. Comments are welcome!
+2411.02486,negative,2,"50 pages, 13 figures, 24 tables. v2: added appendix on digitization effects, fixed typos"
+2309.02497,negative,2,"65 pages, 14 figures; v2: typo fixed"
+2609.11731,negative,2,32 pages. Minor changes to improve clarity and bibliographical context
+2606.30466,negative,3,"25 pages, 12 figures, comments are welcome; v2 references added.;v3,minor revision on the presentation"
+2602.09524,negative,3,"14 pages, 6 figures, references added"
+2404.05811,negative,2,"minor changes, typos fixed, faithful to the published version"
+2502.19498,negative,2,"26 pages, 4 figures. Major update. Changes: - Post-emission interactions of emitted unstable particles are now taken into account. - A more recent observational $N_{\mathrm{eff}}$ constraint is used for the bounds. - Various minor changes"
+2405.04232,negative,2,"19 pages, 8 figures; references added, final version published in Phys. Rev. D"
+2304.07525,negative,3,"Updated to essentially match journal submission. Includes restructuring of results, typo fixes etc. 19 pages"
+2603.03284,negative,2,"26 pages, 13 figures, 3 tables; references added; matches published version"
+2404.10041,negative,2,20 pages + appendices. References added
+2503.05869,negative,3,"v2: Argument on the stability of the gauge is refined and given in section XV, section XVI is added, and new references are added. v3: comments added and typos fixed"
+2409.17965,negative,2,"48 pages, numerous minor changes and corrections, comments welcome"
+2511.19352,negative,2,"51 pages, comments welcome. v2: minor changes to introduction, references updated"
+2604.19507,negative,2,"18 pages, 3 figures, minor changes and reference added"
+2601.09621,negative,4,"18 pages, 2 figures, v4: references added. v3: new section added (Section 2). v2: comments and references added at the end of Section 1"
+2402.08516,negative,2,"10 pages, 2 tables, 9 figures. Draft updated with new formatting and better description of observed phenomenon. Under review at Materials Horizon Journal"
+2510.24209,negative,2,"24 pages, 5 figures, and 2 tables; v2: major modifications, the physical interpretation of the proposed topological construction clarified, section 4 rewritten to explain more rigorously the asymptotic topological flux as an invariant of spacetime, an appendix on the mathematical origin of the topological tensor added, figures and references added"
+2312.03820,negative,3,"93 pages, 6 figures; v2: improvements and references added; v3: published version"
+2610.02064,negative,2,"50 pages, 5 figures. (Minor changes). The main results of this paper were announced in June 2025"
+2309.15506,negative,2,"37 pages + appendices and 1 ancillary file; v2: typos fixed, match published JHEP version"
+2301.02386,negative,4,Final version with remaining typos fixed; accepted to Inverse Problems
+2509.19982,negative,2,"36 pages, 6 figures, 1 table, published version, references added"
+2311.14066,negative,2,"6 pages, minor changes to text to match version accepted for publication in Phys.Rev.D"
+2503.23067,negative,2,"Comments: 22 pages, 17 figures, Accepted by Research in Astronomy and Astrophysics on 24/3/2025 (Version 1 comments contained a typo in journal name)"
+2506.23526,negative,2,15 pages. Typos fixed. All comments welcome!
+2604.21637,negative,2,Updated formatting and improved spacing. Project website is in https://ljvmiranda921.github.io/multilinguality-at-the-edge/
+2405.12296,negative,2,"29 pages, 12 figures. Minor revision to match published version in Phys Rev D"
+2606.19564,negative,2,"25 pages, 9 figures. v2: References added, comments expanded, results unchanged, version to appear in JHEP"
+2510.22305,negative,2,submitted to ICM proceedings; typo corrections
+2606.15585,negative,2,71 pages. Typos fixed
+2605.16489,negative,2,"v2: minor revision. 10 pages, 3 figures"
+2312.12516,negative,2,"13 pages, 1 figure. V2: 22 pages, 1 figure, fixed typos and improved some discussions"
+2411.13454,negative,2,"12 pages, and 4 figures. v2: References added"
+2510.13588,negative,2,"26 pages, all comments are welcome. V2 fixed minor typos and changed the title to emphasize the Riemannian geometry result"
+2512.02107,negative,3,"47 pages, 1 table; v2: references added and minor improvements, v3: minor clarifications and improvements"
+2402.06327,negative,3,"12 pages, 10 figures, v2: references added, v3: parametrisation of model anisotropy better explained around eqs. 5 and 6, figures reformatted for better readability, content and results unchanged, accepted in Physical Review C"
+2509.01675,negative,2,"20 pages, 4 figures, references added"
+2406.08602,negative,2,"40 pages, 2 figures. Comments are welcomed. It was shown that P(1,2,3) is the only weighted projective plane with no exceptions. The definition of AH_n(d) was updated. Some number of typos were fixed"
+2310.17652,negative,3,Changed title and abstract to more accurately reflect the contents of the paper. Changed to IEEE transactions formatting. Added more complete proofs of all major results. Added more references
+2401.09879,negative,3,"24 pages,v2:references added,v3:published version"
+2406.05176,negative,2,"33 pages + 5 pages appendices. 10 figures. v2: Fixed typos, added citations and clarified the location of the island"
+2409.08200,negative,3,"Minor changes, 51 pages"
+2509.12025,negative,3,"6 pages, minor changes to the second version"
+2504.02295,negative,2,18 pages; minor revision
+2304.12926,negative,3,"10 pages, 8 figures, Minor revision"
+2509.01092,negative,2,fix typo perplexity->log perplexity; added recent papers
+2507.08774,negative,3,"28 pages, 2 figures, comments clarifying the results and two references added; version accepted for publishing"
+2310.04175,negative,2,105 pages; editorial changes in the presentation of the paper and references added
+2409.02357,negative,3,"20 pages, 5 figures. V3: Added a figure and made minor changes based on reviewer's comments"
+2407.03513,negative,3,"(v3) 17 pages, minor changes, accepted in Indagationes mathematicae"
+2305.09033,negative,3,v3: Submitted to Journal of Porous Materials v2: Resubmitted to correct MathJax typos in abstract
+2405.08889,negative,3,"7 pages, 2 figures. v3: Fixed reference typo"
+2404.02153,negative,2,"23 pages, 9 figures, accepted for publication in JCAP. Minor changes and corrections have been made relative to v1"
+2307.04736,negative,3,"19 pages, 14 figures plus references and appendix, v3 includes minor changes requested by peer review"
+2308.09982,negative,5,Minor revision of previous version

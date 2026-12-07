@@ -1,0 +1,121 @@
+item,label,reason
+1,no,identical
+2,no,identical
+3,no,identical
+4,no,identical
+5,yes,abstract rewritten; corollary and finite-order claim removed; new claims added
+6,no,identical
+7,no,"only grammar (have/has been established)"
+8,no,identical
+9,no,identical
+10,no,formatting only
+11,no,identical
+12,yes,scope extended to semidirect product group; q range changed
+13,no,added context on role; same claim
+14,no,added boundary condition detail; claims stand
+15,yes,results restructured; Mach-number boundedness and first-result claims removed
+16,yes,added separable-state result and strong-coupling condition; resilience claim dropped
+17,no,identical
+18,no,trivial wording change
+19,yes,scope narrowed to adapted random walks; nilpotent claim added
+20,no,identical
+21,yes,0.66 changed to 0.67; 10% changed to 8-11%; claims altered
+22,no,identical
+23,yes,two literature examples changed to one
+24,yes,conjecture attribution changed; added confirmation claim
+25,no,identical
+26,no,identical
+27,no,identical
+28,yes,added finding that backreaction sign depends on initial conditions
+29,no,identical
+30,yes,scope changed from paracompact compactly generated to locally compact Hausdorff
+31,no,reworded; same claims and ranges
+32,yes,numbers and results changed substantially
+33,no,identical
+34,no,identical
+35,no,identical
+36,no,added citations; claims unchanged
+37,yes,forecast constraint changed from 5.8% to 5.7%
+38,no,identical
+39,no,reworded; same results
+40,no,formatting only
+41,no,identical
+42,no,identical
+43,no,identical
+44,no,identical
+45,no,identical
+46,no,identical
+47,no,identical
+48,no,identical
+49,no,identical
+50,yes,three code families claims replaced with different claims
+51,no,identical
+52,yes,removed simulated-experiment demonstration and assumption statements
+53,no,identical
+54,no,identical
+55,no,identical
+56,no,identical
+57,yes,added claim about gauge stability under renormalisation; RG claim removed
+58,no,identical
+59,no,identical
+60,no,identical
+61,yes,removed tissue-information and pick-off claims; tumour condition changed
+62,yes,claim changed from infinite accumulation complexity to infinite accumulation point
+63,no,identical
+64,no,identical
+65,no,minor wording
+66,yes,added supersymmetric scope and new O(eps^6) suppression result
+67,no,identical
+68,no,identical
+69,no,added energy and explanation; claims stand
+70,no,identical
+71,no,identical
+72,yes,result strengthened to complete metric and all dimensions
+73,no,reworded; same claims
+74,yes,entirely different claims about work and kinetic energy
+75,no,identical
+76,no,identical
+77,no,punctuation only
+78,no,identical
+79,no,identical
+80,no,identical
+81,no,reframed; same method and result
+82,no,spelling fix only
+83,no,identical
+84,no,reference updated only
+85,no,identical
+86,no,added ensemble detail; claims stand
+87,no,identical
+88,no,identical
+89,yes,topological charge replaced by asymptotic flux; conclusions changed
+90,yes,scope restricted to non-relativistic limit
+91,no,identical
+92,no,identical
+93,no,identical
+94,yes,"behind a horizon" changed to "with an island"
+95,no,added characteristic p; same claim
+96,no,identical
+97,no,identical
+98,no,identical
+99,no,identical
+100,no,added detail; claims stand
+101,no,added new results; earlier claims stand
+102,no,identical
+103,no,identical
+104,no,formatting only
+105,no,identical
+106,no,minor wording
+107,no,identical
+108,yes,complete-proof claim changed to strict even-dimensional inequality; credits another proof
+109,no,identical
+110,no,reworded with added detail
+111,no,identical
+112,no,identical
+113,yes,closed walk case now 3-step; compound Poisson claim removed
+114,no,identical
+115,no,identical
+116,no,identical
+117,yes,added hypothesis on |A|; short proof claim removed
+118,yes,results restricted to equal-weight lens spaces
+119,no,identical
+120,no,identical
