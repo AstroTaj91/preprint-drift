@@ -10,8 +10,9 @@ Steps, in order (all general rules, no per-paper entries):
     names and ASCII forms as their LaTeX spellings; accents removed (Schrödinger = Schr\\"odinger = Schrodinger); typographic quotes and dashes
     unified; LaTeX dashes (`--`, `---`) become a hyphen.
  2. Removed outright: URLs and arXiv's "this http(s) URL" placeholder, DOIs, arXiv identifiers, e-mail
-    addresses (also bare new-style ids), real HTML tags (a known tag list, so "$n<m$ ... $k>j$" survives),
-    bibliographic parentheticals ("(J. Toy Phys. 12, 345)", "(Toy et al. 2020)"), LaTeX comments,
+    addresses (also bare new-style ids), real HTML tags (known names, tag shape only, so "a<b ... c>d" survives),
+    bibliographic parentheticals of citation shape only ("(J. Toy Phys. 12, 345)", "(Toy et al. 2020)"; not
+    "(HR 0.72, 95% C.I. ...)" or "(Fig. 2, ...)"), LaTeX comments,
     citation/reference commands with their argument (\\cite, \\ref, ...), and brackets left empty.
  3. Thousands separators removed (1,200 -> 1200). LaTeX unwrapped: `\\frac{a}{b}` -> `a/b`; any `\\command{X}` -> `X` (\\emph, \\textit, \\mathrm, \\mathbb ...);
     `{\\it X}` -> `X`; Greek letters -> their names; relation symbols -> a short ASCII form (`\\le` -> `<=`);
@@ -45,12 +46,33 @@ _DOI = re.compile(r"\b(?:doi:\s*|https?://(?:dx\.)?doi\.org/)?10\.\d{4,9}/[^\s,;
 _ARXIV = re.compile(r"\barxiv:\s*(?:\d{4}\.\d{4,5}|[a-z\-]+(?:\.[a-z]{2})?/\d{7})(?:v\d+)?"
                     r"|(?<![\d.])\b\d{4}\.\d{4,5}(?:v\d+)?\b(?![.\d])", re.IGNORECASE)   # also a bare 2501.01234
 _EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
-# only real HTML tags; "$n<m$ ... $k>j$" is math and must survive
-_TAG = re.compile(r"</?(?:p|b|i|u|a|em|strong|sup|sub|br|span|div|small|big|tt|code|li|ul|ol|h[1-6])\b[^<>]{0,200}>",
-                  re.IGNORECASE)
-# a bibliographic parenthetical: brackets holding a number and an abbreviation with a period ("J. Toy Phys. 12,
-# 345", "Toy et al. 2020"); it points to another paper like \cite does, so it is not content
-_CITATION = re.compile(r"\((?=[^()]*\d)(?=[^()]*(?:\b[A-Z][a-z]{0,6}\.\s|\bet\s+al\.))[^()]*\)")
+# Only real HTML/XML tags, by their shape: a known tag name right after "<" or "</", then only attributes
+# (name="value") or "/" before ">". "a<b we need 12 steps ... c>d" and "$q<p$ ... $r>s$" are inequalities and stay.
+_TAG_NAMES = r"(?:p|b|i|u|a|em|strong|sup|sub|br|hr|span|div|small|big|tt|code|li|ul|ol|h[1-6]|math|mi|mo|mn|mrow)"
+_TAG = re.compile(r"</" + _TAG_NAMES + r"\s*>|<" + _TAG_NAMES +
+                  r"(?:\s+[A-Za-z_:][\w:.-]*\s*=\s*(?:\"[^\"<>]*\"|'[^'<>]*'|[^\s\"'<>]+))*\s*/?>", re.IGNORECASE)
+# A bibliographic parenthetical points to another paper, like \cite, so it is not content. Only brackets whose WHOLE
+# content has a citation shape are removed:
+#  author-year      "(Toy 2020)", "(Toy et al. 2020)", "(Toy and Ray, 2019a; Lee 2021)"
+#  journal reference "(J. Toy Phys. 12, 345)", "(J. Toy Combin., 1987)": capitalised words, at least one of them
+#                   abbreviated with a period, then only numbers and separators.
+# Brackets with results in them ("(HR 0.72, 95% C.I. ...)", "(S. aureus, 60% ...)", "(Fig. 2, from 40% ...)")
+# have lower-case words or % signs, so they stay.
+_NAME = r"[A-Z][A-Za-z'\-]+"
+_AUTHOR_YEAR = re.compile(_NAME + r"(?:\s+et\s+al\.?|\s+(?:and|&)\s+" + _NAME + r")?,?\s+(?:19|20)\d\d[a-z]?")
+_JOURNAL = re.compile(r"(?=[^()]*\b[A-Z][a-z]{0,8}\.)(?:[A-Z][A-Za-z]{0,14}\.?,?\s+){1,6}"
+                      r"\d[\d\s,;:\-]*(?:no\.\s*\d+)?\.?")
+_BRACKET = re.compile(r"\(([^()]*)\)")
+
+
+def _drop_citations(s: str) -> str:
+    def repl(m: "re.Match[str]") -> str:
+        body = m.group(1).strip()
+        parts = [x.strip() for x in body.split(";")]
+        if all(_AUTHOR_YEAR.fullmatch(x) for x in parts) or _JOURNAL.fullmatch(body):
+            return " "
+        return m.group(0)
+    return _BRACKET.sub(repl, s)
 _UNICODE_GREEK = {chr(c): n for c, n in zip(range(0x3B1, 0x3CA), "alpha beta gamma delta epsilon zeta eta theta "
                   "iota kappa lambda mu nu xi omicron pi rho sigma sigma tau upsilon phi chi psi omega".split())}
 _UNICODE_GREEK.update({chr(c): n for c, n in zip(range(0x391, 0x3AA), "alpha beta gamma delta epsilon zeta eta "
@@ -100,7 +122,7 @@ def clean(text: str) -> str:
     s = unicodedata.normalize("NFKC", s).translate(_QUOTES)
     s = "".join(f" {_UNICODE_GREEK[c]} " if c in _UNICODE_GREEK else
                 f" {_UNICODE_REL[c]} " if c in _UNICODE_REL else c for c in s)   # \u03b1 = $\\alpha$
-    s = _CITATION.sub(" ", s)
+    s = _drop_citations(s)
     s = _COMMENT.sub(" ", s)                     # before \% is un-escaped
     s = _ACCENT.sub(lambda m: m.group(1) or m.group(2), s)
     s = _ESCAPED.sub(r"\1", s).replace("\\$", " ")
@@ -130,4 +152,4 @@ def clean(text: str) -> str:
 def clean_sentences(abstract: str) -> "list[str]":
     """Split the raw abstract (v0.2 splitter: protects math, abbreviations and decimals), then clean each part.
     Bibliographic parentheticals are removed first, so their abbreviation periods cannot split a sentence."""
-    return [c for c in (clean(s) for s in split_sentences(_CITATION.sub(" ", abstract or ""))) if c]
+    return [c for c in (clean(s) for s in split_sentences(_drop_citations(abstract or ""))) if c]
