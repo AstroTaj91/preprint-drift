@@ -1,8 +1,34 @@
 {
   "title": "preprint-drift: flags headline claims that change between preprint versions",
   "upload_type": "software",
-  "description": "Open-source, deterministic tool that fetches every version of an arXiv preprint and flags changes to its headline: removed or reworded abstract sentences, key terms dropped from abstract and body text, changed numbers, titles, section headings, display equations, the comments field and AI-assistance disclosures. JSON output for agents, Markdown for people. Written with Claude (Anthropic) under the author's direction.",
-  "creators": [{"name": "Sarin, Taj", "affiliation": "Tempus Innovation Corp.", "orcid": "0009-0007-4277-7204"}],
+  "description": "Open-source, deterministic tool that compares the first and latest versions of an arXiv preprint and reports whether its headline claim changed. Version 0.3.0 scores title and abstract changes at character, word, sentence and claim-atom level (numbers, quantifiers, hedges, negations, comparatives, scope phrases) and gives a drift score, a headline-drift verdict and a plain-English summary; older word-level flags remain as explanations. It passed its pre-registered test on 360 fresh papers (recall 67/76, false alarms 20/284) with caveats stated in the method paper, including that it is not significantly better than a similarity baseline. Includes an MCP server (preprint-drift-mcp) so AI agents can run it, with a citation block on every result. JSON output for agents, Markdown for people. Written with Claude (Anthropic) under the author's direction.",
+  "creators": [
+    {
+      "name": "Sarin, Taj",
+      "affiliation": "Tempus Innovation Corp.",
+      "orcid": "0009-0007-4277-7204"
+    }
+  ],
   "license": "MIT",
-  "keywords": ["arXiv", "preprints", "research integrity", "meta-science", "AI agents"]
+  "keywords": [
+    "arXiv",
+    "preprints",
+    "research integrity",
+    "meta-science",
+    "AI agents"
+  ],
+  "version": "0.3.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24911957",
+      "relation": "isDescribedBy",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/AstroTaj91/preprint-drift",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
 }
