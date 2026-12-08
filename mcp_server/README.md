@@ -23,7 +23,7 @@ Each result includes a `cite` block:
 
 ```json
 "cite": {
-  "how_to_cite": "Taj Sarin (Tempus Innovation Corp.). preprint-drift, version 0.2.0 [software]. https://doi.org/10.5281/zenodo.24911940",
+  "how_to_cite": "Taj Sarin (Tempus Innovation Corp.). preprint-drift, version 0.3.0 [software]. https://doi.org/10.5281/zenodo.24911940",
   "method_paper": "Taj Sarin (2026). Preprint Drift: tracking how headline claims change between preprint versions. Zenodo. https://doi.org/10.5281/zenodo.24911957",
   "run_id": "pd-f51d20bf7c4d",
   "bibtex": "@software{sarin_preprint_drift, ...}"
