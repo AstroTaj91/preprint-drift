@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Taj Sarin, Tempus Innovation Corp." }]
 dependencies = [
-  "preprint-drift @ git+https://github.com/AstroTaj91/preprint-drift.git",
+  "preprint-drift @ git+https://github.com/AstroTaj91/preprint-drift.git@v0.3.0",
   "mcp>=1.10",
   "anyio>=4",
 ]
